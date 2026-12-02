@@ -1,8 +1,5 @@
 # The Tree of Writing
 
-[![Live](https://img.shields.io/badge/live-datapoems.io-4ad7d1?style=flat-square)](https://datapoems.io/writing/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
-
 An interactive atlas of **164 documented writing systems**. The project traces proposed genealogies from the earliest independent inventions through later alphabets, abugidas, syllabaries, logographies, and modern community-led scripts. It is a static React application built as four linked manuscript plates.
 
 | Plate | Purpose |
@@ -27,7 +24,7 @@ Live: [datapoems.io/writing/](https://datapoems.io/writing/) (canonical), and th
 
 The first two open the appropriate script leaf. The `inventory=1` modifier expands its Unicode character inventory. The link icon at the head of a script leaf copies that URL.
 
-The **Download poster PDF** action on Plate II creates a client-side broadside PDF. It rasterises the already-rendered type specimens rather than trying to substitute text fonts in a PDF layer; this preserves specialist Unicode specimens consistently.
+The **Download poster PDF** action on Plate II creates a client-side broadside PDF. It rasterizes the already-rendered type specimens rather than trying to substitute text fonts in a PDF layer; this preserves specialist Unicode specimens consistently.
 
 ## Data and specimen policy
 
