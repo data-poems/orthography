@@ -7,9 +7,10 @@ of the materials below.
 
 `client/src/data/inventories.ts` derives from the Unicode Character Database's
 `Scripts.txt`, `UnicodeData.txt`, and `PropertyValueAliases.txt`. The source file
-does not record its Unicode version or input checksums. Exact regeneration
-requires identifying those inputs. The Unicode copyright and permission notice is
-in [licenses/UNICODE.txt](licenses/UNICODE.txt), retrieved from
+does not record its Unicode version or input checksums, and the repository does
+not include those inputs or the inventory generator. Exact regeneration requires
+recovering the generator and identifying those inputs. The Unicode copyright and
+permission notice is in [licenses/UNICODE.txt](licenses/UNICODE.txt), retrieved from
 [Unicode](https://www.unicode.org/license.txt) on September 15, 2026.
 
 ## Fonts
@@ -32,8 +33,8 @@ are MIT licensed.
 
 ## Original interface artwork
 
-`client/public/media/writing-mark.svg` is an original geometric branch mark by
-Luke Steuber. The essay's opening uses ordinary text characters rather than
+`client/public/media/writing-mark.svg` is an original geometric branch mark.
+The essay's opening uses ordinary text characters rather than
 photographs of historical inscriptions. Neither is evidence of an ancient
 artifact or a reconstruction of one.
 
