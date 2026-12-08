@@ -124,13 +124,20 @@ export default function OriginMap({
       });
     const pointById = new Map(raw.map((point) => [point.id, point]));
     const routes: RenderRoute[] = transmissionRoutes.flatMap((route, routeIndex) => {
-      const stops = route.stops.map((id) => pointById.get(id));
-      if (stops.some((point) => !point)) return [];
-      const known = stops as RawPoint[];
-      const path = known.reduce((drawing, point, index) => {
-        if (!index) return `M ${point.x.toFixed(1)} ${point.y.toFixed(1)}`;
-        return `${drawing} ${curveBetween(known[index - 1], point, (routeIndex + index) % 2 ? 1 : -1)}`;
-      }, "");
+      const chains = [route.stops, ...(route.branches ?? [])].map((chain) =>
+        chain.map((id) => pointById.get(id)),
+      );
+      if (chains.some((chain) => chain.some((point) => !point))) return [];
+      // A forked corridor is one route: each chain restarts with a move, so no
+      // curve implies a hop between two branches.
+      const path = (chains as RawPoint[][])
+        .map((known) =>
+          known.reduce((drawing, point, index) => {
+            if (!index) return `M ${point.x.toFixed(1)} ${point.y.toFixed(1)}`;
+            return `${drawing} ${curveBetween(known[index - 1], point, (routeIndex + index) % 2 ? 1 : -1)}`;
+          }, ""),
+        )
+        .join(" ");
       return [{ ...route, path }];
     });
 

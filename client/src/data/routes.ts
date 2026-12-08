@@ -10,6 +10,9 @@ export interface TransmissionRoute {
   label: string;
   /** Ordered historical origin records. Each adjoining pair becomes one curve. */
   stops: string[];
+  /** Further chains drawn as part of the same route, for corridors that fork.
+      Each starts at a record already on the route. */
+  branches?: string[][];
   period: string;
   evidence: RouteEvidence;
   note: string;
@@ -65,7 +68,8 @@ export const transmissionRoutes: TransmissionRoute[] = [
   {
     id: "pallava-insular",
     label: "Pallava to island Southeast Asia",
-    stops: ["pallava", "kawi", "javanese", "balinese"],
+    stops: ["pallava", "kawi", "javanese"],
+    branches: [["kawi", "balinese"]],
     period: "c. AD 700–1400",
     evidence: "adaptation",
     note: "Indic-derived forms were adapted in the Kawi tradition and its Javanese and Balinese successors.",
@@ -74,11 +78,12 @@ export const transmissionRoutes: TransmissionRoute[] = [
   {
     id: "han-east-asia",
     label: "Chinese-character textual sphere",
-    stops: ["chinese-traditional", "hanja", "kanji", "chu-nom"],
+    stops: ["chinese-traditional", "hanja"],
+    branches: [["chinese-traditional", "kanji"], ["chinese-traditional", "chu-nom"]],
     period: "from the 2nd century BC",
     evidence: "attested",
     note: "Chinese characters spread across East Asia and were adapted to Korean, Japanese, and Vietnamese written practices.",
-    source: "https://www.cambridge.org/core/books/cambridge-handbook-of-language-standardization/language-modernization-in-the-chinese-character-cultural-sphere/C78FF061927EEED8A7FA001A4E6710AC",
+    source: "https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-18/",
   },
   {
     id: "sogdian-uyghur-mongolian",
