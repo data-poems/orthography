@@ -17,12 +17,14 @@ import {
 } from "@/data";
 import { buildLayout, influenceArcs, labelTransform } from "@/lib/tree-layout";
 import { shortSpecimen, specimenOf } from "@/lib/specimen";
+import { motionMs } from "@/lib/utils";
 
 export interface DendrogramProps {
   selectedId: string | null;
   onSelect: (id: string) => void;
   /** Ids that pass the current filters. Non-matches fade to ghost ink. */
-  matchIds: Set<string>;
+  /** null: no filter is set. An empty set: nothing matched. */
+  matchIds: Set<string> | null;
   /** Timeline cutoff year; nodes originating later are dimmed. */
   cutoffYear: number | null;
   showInfluences: boolean;
@@ -122,11 +124,11 @@ export default function Dendrogram({
         const t = zoomIdentity
           .translate(r.width / 2 - n.x * target, anchorY - n.y * target)
           .scale(target);
-        sel.transition().duration(520).call(z.transform, t);
+        sel.transition().duration(motionMs(520)).call(z.transform, t);
       },
       reset: fit,
       zoomBy: (f: number) => {
-        sel.transition().duration(220).call(z.scaleBy, f);
+        sel.transition().duration(motionMs(220)).call(z.scaleBy, f);
       },
     });
 

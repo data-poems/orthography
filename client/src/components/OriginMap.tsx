@@ -15,6 +15,7 @@ import { familyColors, scriptById, type ScriptNode } from "@/data";
 import { mappedOrigins, type OriginRecord } from "@/data/origins";
 import { transmissionRoutes, type RouteEvidence } from "@/data/routes";
 import { shortSpecimen, specimenOf } from "@/lib/specimen";
+import { motionMs } from "@/lib/utils";
 
 export interface OriginMapHandle {
   focus: (id: string) => void;
@@ -200,10 +201,10 @@ export default function OriginMap({
     selection.call(behavior);
     selection.on("dblclick.zoom", null);
 
-    const reset = () => selection.transition().duration(280).call(behavior.transform, zoomIdentity);
+    const reset = () => selection.transition().duration(motionMs(280)).call(behavior.transform, zoomIdentity);
     registerControls?.({
       reset,
-      zoomBy: (factor) => selection.transition().duration(180).call(behavior.scaleBy, factor),
+      zoomBy: (factor) => selection.transition().duration(motionMs(180)).call(behavior.scaleBy, factor),
       focus: (id) => {
         const point = layout.positions.get(id);
         if (!point) return;
@@ -211,7 +212,7 @@ export default function OriginMap({
         const transform = zoomIdentity
           .translate(size.width / 2 - (point.x + point.dx) * scale, size.height / 2 - (point.y + point.dy) * scale)
           .scale(scale);
-        selection.transition().duration(520).call(behavior.transform, transform);
+        selection.transition().duration(motionMs(520)).call(behavior.transform, transform);
       },
     });
     return () => {
@@ -230,7 +231,7 @@ export default function OriginMap({
     const scale = 3.15;
     select(svg)
       .transition()
-      .duration(460)
+      .duration(motionMs(460))
       .call(
         behavior.transform,
         zoomIdentity
