@@ -137,14 +137,14 @@ export default function Origins() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Find a script, place, or language"
-                  className="atlas-slip h-10 w-full px-3 text-[0.95rem] outline-none focus:border-[var(--rubric)]"
+                  className="atlas-slip h-10 w-full px-3 text-[0.95rem] focus:border-[var(--rubric)]"
                 />
               </label>
               <select
                 value={family}
                 onChange={(event) => setFamily(event.target.value as Family | "all")}
                 aria-label="Limit map to a writing-system family"
-                className="atlas-register h-10 px-3 outline-none focus:border-[var(--rubric)]"
+                className="atlas-register h-10 px-3 focus:border-[var(--rubric)]"
                 style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.08em" }}>
                 <option value="all">All branches</option>
                 {families.map((id) => <option value={id} key={id}>{familyLabels[id]}</option>)}

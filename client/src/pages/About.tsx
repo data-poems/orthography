@@ -35,6 +35,7 @@ export default function About() {
         </div>
       </header>
 
+      <main>
       {/* Opening plate */}
       <div className="relative border-b border-border">
         <div
@@ -228,12 +229,13 @@ export default function About() {
             <dl className="grid gap-1">
               {order.map((f) => (
                 <div key={f} className="flex items-baseline gap-2">
-                  <span
-                    className="h-2 w-2 shrink-0 rounded-full"
-                    style={{ background: familyColors[f] }}
-                  />
-                  <dt className="min-w-0 flex-1 truncate text-[13.5px] text-[var(--ink-mid)]">
-                    {familyLabels[f]}
+                  <dt className="flex min-w-0 flex-1 items-baseline gap-2 text-[13.5px] text-[var(--ink-mid)]">
+                    <span
+                      aria-hidden="true"
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{ background: familyColors[f] }}
+                    />
+                    <span className="truncate">{familyLabels[f]}</span>
                   </dt>
                   <dd
                     className="text-[13px] text-[var(--ink)]"
@@ -260,6 +262,7 @@ export default function About() {
           </p>
         </aside>
       </div>
+      </main>
     </div>
   );
 }

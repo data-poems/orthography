@@ -352,8 +352,7 @@ export default function Dendrogram({
                         setTip(null);
                       }}
                       onClick={() => onSelect(n.data.id)}
-                      tabIndex={-1}
-                      aria-label={n.data.name}
+                      aria-hidden="true"
                     />
                     <circle
                       r={r}

@@ -283,7 +283,7 @@ export default function OriginMap({
         viewBox={`0 0 ${size.width} ${size.height}`}
         className="h-full w-full select-none"
         style={{ touchAction: "none", cursor: "grab" }}
-        role="img"
+        role="group"
         aria-label="World map locating the historical development of writing systems">
         <defs>
           <filter id="map-inkbite" x="-10%" y="-10%" width="120%" height="120%">

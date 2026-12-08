@@ -66,7 +66,7 @@ export default function PlateCartouche({
               <li key={f.id}>
                 <button
                   onClick={() => onSelect(f.id)}
-                  className="group flex w-full items-baseline gap-2 border-l-2 pl-2 text-left"
+                  className="group flex min-h-6 w-full items-baseline gap-2 border-l-2 pl-2 text-left"
                   style={{
                     borderColor: on ? "var(--rubric)" : "transparent",
                     transition: "border-color 160ms var(--ease-out)",

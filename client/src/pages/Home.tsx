@@ -374,7 +374,7 @@ export default function Home() {
                   setFilters((f) => ({ ...f, query: e.target.value }))
                 }
                 placeholder="Search scripts, regions, languages"
-                className="h-11 w-full rounded-[2px] border border-border bg-[var(--vellum-deep)] pl-8 pr-9 text-[0.88rem] outline-none focus:border-[var(--rubric)]"
+                className="h-11 w-full rounded-[2px] border border-border bg-[var(--vellum-deep)] pl-8 pr-9 text-[0.88rem] focus:border-[var(--rubric)]"
                 style={{ fontFamily: "var(--font-body)" }}
               />
               {filters.query && (
