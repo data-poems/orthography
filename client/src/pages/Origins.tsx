@@ -116,6 +116,7 @@ export default function Origins() {
         </div>
       </header>
 
+      <main className="flex flex-1 flex-col">
       <section className="border-b border-border bg-[var(--vellum-wash)]">
         <div className="mx-auto max-w-[96rem] px-5 pb-6 pt-8 sm:px-8 sm:pb-8 sm:pt-12">
           <div className="caption mb-3 text-[10px]">Plate IV · geographic origins</div>
@@ -154,7 +155,7 @@ export default function Origins() {
         </div>
       </section>
 
-      <main className="mx-auto flex w-full max-w-[96rem] flex-1 flex-col px-4 pb-8 pt-4 sm:px-8 sm:pt-6">
+      <div className="mx-auto flex w-full max-w-[96rem] flex-1 flex-col px-4 pb-8 pt-4 sm:px-8 sm:pt-6">
         <div className="atlas-frame pricked relative min-h-[30rem] flex-1 overflow-hidden border border-border bg-[var(--vellum)] sm:min-h-[36rem]">
           <OriginMap
             ids={filtered ? visibleIds : new Set()}
@@ -205,6 +206,7 @@ export default function Origins() {
           </div>
           <span className="caption whitespace-nowrap text-[9px]">{filtered ? `${visibleIds.size} shown` : `${ORIGIN_MAP_STATS.mapped} shown`} · {ORIGIN_MAP_STATS.withheld} withheld</span>
         </footer>
+      </div>
       </main>
 
       {selected && (

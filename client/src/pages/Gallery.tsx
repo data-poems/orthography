@@ -73,7 +73,7 @@ interface Group {
 export default function Gallery() {
   const viewport = useViewport();
   const isPhone = viewport === "phone";
-  const sheetRef = useRef<HTMLElement | null>(null);
+  const sheetRef = useRef<HTMLDivElement | null>(null);
   const [arrangement, setArrangement] = useState<Arrangement>("family");
   const [downloading, setDownloading] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(() => {
@@ -194,6 +194,7 @@ export default function Gallery() {
         </div>
       </header>
 
+      <main>
       {/* ── Titling block ────────────────────────────────────────────────── */}
       <div className="border-b border-border bg-[var(--vellum-wash)]">
         <div className="mx-auto max-w-[92rem] px-5 pb-6 pt-8 sm:px-8 sm:pb-8 sm:pt-12">
@@ -252,7 +253,7 @@ export default function Gallery() {
       </div>
 
       {/* ── The sheet ────────────────────────────────────────────────────── */}
-      <main
+      <div
         id="specimen-sheet-export"
         ref={sheetRef}
         className="mx-auto max-w-[92rem] px-5 pb-24 sm:px-8">
@@ -444,6 +445,7 @@ export default function Gallery() {
             data being wrong.
           </p>
         </footer>
+      </div>
       </main>
 
       {/* ── Detail: a leaf from the right, a sheet from the foot ─────────── */}
