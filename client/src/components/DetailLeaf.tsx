@@ -4,7 +4,7 @@
  * The specimen block is the hero; prose is body text, not marketing.
  */
 import { ArrowUpRight, Check, Link2, Network, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import CharacterInventory from "@/components/CharacterInventory";
 import { specimenOf } from "@/lib/specimen";
 import {
@@ -58,6 +58,19 @@ export default function DetailLeaf({
   onShowInTree?: (id: string) => void;
 }) {
   const [copied, setCopied] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
+  // If opening the leaf removed the control that had focus (the plate's key
+  // to the four inventions unmounts), focus would fall to the page. Catch it
+  // on the leaf's heading instead; otherwise leave focus where the reader is.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      // A cold deep link has had no user activation; leave its focus alone.
+      if (!(navigator.userActivation?.hasBeenActive ?? true)) return;
+      const active = document.activeElement;
+      if (!active || active === document.body) headingRef.current?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [node.id]);
   const line = ancestryOf(node.id).filter((id) => id !== "root" && id !== node.id);
   const kids = childrenOf.get(node.id) ?? [];
   const parent = node.parent ? scriptById.get(node.parent) : undefined;
@@ -91,6 +104,8 @@ export default function DetailLeaf({
               {node.iso && <span className="text-[var(--ink-faint)]">· {node.iso}</span>}
             </div>
             <h2
+              ref={headingRef}
+              tabIndex={-1}
               className={`mt-1.5 leading-[1.05] ${
                 handle ? "text-[1.6rem]" : "text-[2rem]"
               }`}>

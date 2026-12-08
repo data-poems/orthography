@@ -153,7 +153,14 @@ export default function Home() {
     window.history.pushState({}, "", url);
   }, []);
 
+  /** Where focus was when a leaf opened, so closing it can return there. */
+  const openerRef = useRef<HTMLElement | null>(null);
+
   const openScript = useCallback((id: string) => {
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && !active.closest("aside")) {
+      openerRef.current = active;
+    }
     setSelectedId(id);
     writeScriptToUrl(id);
     controlsRef.current?.focus(id);
@@ -162,6 +169,12 @@ export default function Home() {
   const closeScript = useCallback(() => {
     setSelectedId(null);
     writeScriptToUrl(null);
+    const opener = openerRef.current;
+    openerRef.current = null;
+    requestAnimationFrame(() => {
+      if (opener?.isConnected) opener.focus();
+      else document.querySelector<HTMLElement>("[data-focus-fallback]")?.focus();
+    });
   }, [writeScriptToUrl]);
 
   /** Browser Back/Forward follows the reader's inspection trail. */
@@ -237,6 +250,7 @@ export default function Home() {
       <button
         onClick={() => setApparatusOpen(true)}
         aria-label="Search and filter"
+        data-focus-fallback
         className="rail-btn">
         <Search size={15} />
       </button>
