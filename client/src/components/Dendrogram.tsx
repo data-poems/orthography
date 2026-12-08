@@ -137,7 +137,7 @@ export default function Dendrogram({
 
   /* ── Per-node visual state ──────────────────────────────────── */
   const stateOf = (n: ScriptNode) => {
-    const filtered = matchIds.size > 0 && !matchIds.has(n.id);
+    const filtered = matchIds !== null && !matchIds.has(n.id);
     const future = cutoffYear !== null && n.yearStart > cutoffYear;
     const inLineage = lineage.has(n.id);
     const inProgeny = progeny.has(n.id);
@@ -327,7 +327,7 @@ export default function Dendrogram({
                 (st.isActive ||
                   st.inLineage ||
                   labelFits(n) ||
-                  (matchIds.size > 0 && matchIds.has(n.data.id)));
+                  (matchIds?.has(n.data.id) ?? false));
               return (
                 <g
                   key={n.data.id}

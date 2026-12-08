@@ -9,6 +9,7 @@ import {
   statusLabels,
   typologyLabels,
   type Family,
+  type ScriptNode,
   type Status,
   type Typology,
 } from "@/data";
@@ -124,6 +125,8 @@ export default function MarginColumn({
   corpusCount = 164,
   coarse = false,
   hideSearch = false,
+  matches = [],
+  onSelect,
 }: {
   filters: Filters;
   setFilters: React.Dispatch<React.SetStateAction<Filters>>;
@@ -139,6 +142,9 @@ export default function MarginColumn({
   coarse?: boolean;
   /** The phone header owns the search field, so the panel omits its own. */
   hideSearch?: boolean;
+  /** Scripts matching the search text, listed so they can be opened by keyboard. */
+  matches?: ScriptNode[];
+  onSelect?: (id: string) => void;
 }) {
   const toggle = <T,>(set: Set<T>, v: T) => {
     const next = new Set(set);
@@ -181,7 +187,7 @@ export default function MarginColumn({
             value={filters.query}
             onChange={(e) => setFilters({ ...filters, query: e.target.value })}
             placeholder="Phoenician, abugida, Kerala…"
-            className="w-full border-0 border-b border-[var(--ink)]/30 bg-transparent py-1.5 pl-8 pr-7 text-[15px] italic placeholder:not-italic placeholder:text-[var(--ink-faint)]/65 focus:border-[var(--rubric)] focus:outline-none"
+            className="w-full border-0 border-b border-[var(--ink)]/30 bg-transparent py-1.5 pl-8 pr-7 text-[15px] italic placeholder:not-italic placeholder:text-[var(--ink-faint)]/65 focus:border-[var(--rubric)]"
             style={{ transition: "border-color 150ms var(--ease-out)" }}
           />
           {filters.query && (
@@ -193,18 +199,30 @@ export default function MarginColumn({
             </button>
           )}
         </div>
-        {matchCount !== null && (
-          <div className="gloss caption mt-2 text-[10px]">
-            {matchCount} of {corpusCount} scripts shown in ink
-          </div>
+        <div role="status" aria-live="polite" className="gloss caption mt-2 text-[10px]">
+          {matchCount !== null &&
+            `${matchCount} of ${corpusCount} scripts shown in ink`}
+        </div>
+        {onSelect && matches.length > 0 && (
+          <ul aria-label="Matching scripts" className="mt-2 max-h-[14rem] overflow-y-auto border-t border-border">
+            {matches.map((s) => (
+              <li key={s.id}>
+                <button
+                  onClick={() => onSelect(s.id)}
+                  className="flex min-h-6 w-full items-baseline justify-between gap-3 border-b border-border py-1 text-left text-[14px] hover:text-[var(--rubric)]">
+                  <span>{s.name}</span>
+                  <span className="caption shrink-0 text-[9.5px]">{s.period}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
       ) : (
-        matchCount !== null && (
-          <div className="gloss caption px-4 pb-1 pt-3 text-[10px]">
-            {matchCount} of {corpusCount} scripts shown in ink
-          </div>
-        )
+        <div role="status" aria-live="polite" className="gloss caption px-4 pb-1 pt-3 text-[10px] empty:hidden">
+          {matchCount !== null &&
+            `${matchCount} of ${corpusCount} scripts shown in ink`}
+        </div>
       )}
 
       {/* Timeline scrub */}
