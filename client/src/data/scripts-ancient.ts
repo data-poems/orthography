@@ -44,7 +44,7 @@ export const ancientScripts: ScriptNode[] = [
     certainty: "attested",
     family: "mesopotamian",
     typology: "logosyllabic",
-    direction: "ttb-rtl",
+    direction: "ltr",
     status: "historical",
     yearStart: -3400,
     yearEnd: 80,
