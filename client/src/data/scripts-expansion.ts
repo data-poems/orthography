@@ -525,7 +525,6 @@ export const expansionScripts: ScriptNode[] = [
   {
     id: "marchen",
     name: "Marchen",
-    endonym: "སྨར་ཆེན",
     parent: "tibetan",
     influences: ["ranjana"],
     certainty: "attested",

@@ -127,7 +127,6 @@ export const semiticScripts: ScriptNode[] = [
     id: "samaritan",
     fontHint: "'Noto Sans Samaritan', serif",
     name: "Samaritan",
-    endonym: "𐡀𐡁𐡂𐡃",
     parent: "paleo-hebrew",
     certainty: "attested",
     family: "semitic",
@@ -140,8 +139,8 @@ export const semiticScripts: ScriptNode[] = [
     region: "Nablus, West Bank; Holon, Israel",
     iso: "Samr",
     languages: ["Samaritan Hebrew", "Samaritan Aramaic"],
-    sample: "𐎠𐎡𐎢",
-    sampleNote: "Samaritan letters (font support is limited)",
+    sample: "ࠀࠁࠂࠃ",
+    sampleNote: "Samaritan letters alaf, bit, gaman, dalat.",
     users: "several hundred",
     tagline: "The only living descendant of the original Hebrew letterforms.",
     detail: [

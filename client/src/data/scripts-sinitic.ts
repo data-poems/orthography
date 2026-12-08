@@ -323,7 +323,7 @@ export const siniticScripts: ScriptNode[] = [
   {
     id: "nushu",
     name: "Nüshu",
-    endonym: "𛅧𛆁𛈬",
+    fontHint: "'Noto Sans Nushu', serif",
     parent: "chinese-traditional",
     certainty: "attested",
     family: "sinitic",
@@ -337,7 +337,7 @@ export const siniticScripts: ScriptNode[] = [
     iso: "Nshu",
     languages: ["Xiangnan Tuhua"],
     sample: "𛅰𛅱𛅲𛅳",
-    sampleNote: "Nüshu characters (font support is limited)",
+    sampleNote: "The first four Nüshu characters in Unicode order.",
     tagline: "A syllabary used only by women, in one county, for four centuries.",
     detail: [
       "Nüshu, 'women's writing', was used exclusively by women in Jiangyong County, Hunan, who were excluded from the education that taught Chinese characters. They took Chinese characters as raw material and reworked them into a phonetic syllabary of about 400 to 600 rhomboid, thin-stroked characters representing the syllables of the local Xiangnan Tuhua dialect.",
