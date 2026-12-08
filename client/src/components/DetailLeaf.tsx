@@ -24,7 +24,12 @@ import { originByScriptId } from "@/data/origins";
 
 function Versal({ node }: { node: ScriptNode }) {
   // Prefer a glyph from the script itself; fall back to the Latin initial.
-  const glyph = node.endonym?.[0] ?? node.sample?.[0] ?? node.name[0];
+  // Array.from splits by code point; indexing a string would return half of
+  // a surrogate pair for the many scripts encoded above U+FFFF.
+  const glyph =
+    Array.from(node.endonym ?? "")[0] ??
+    Array.from(node.sample ?? "").find((c) => c.trim()) ??
+    node.name[0];
   return (
     <span
       aria-hidden
