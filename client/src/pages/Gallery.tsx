@@ -319,7 +319,7 @@ export default function Gallery() {
                       />
                       {/* The glyph. The only element allowed real size. */}
                       <span
-                        className="flex w-full flex-1 items-center break-words text-[1.9rem] leading-[1.3] sm:text-[2.2rem]"
+                        className="flex w-full min-w-0 flex-1 items-center text-[1.9rem] leading-[1.3] [overflow-wrap:anywhere] sm:text-[2.2rem]"
                         style={{
                           fontFamily: spec.font,
                           color: on ? "var(--rubric)" : "var(--ink)",
