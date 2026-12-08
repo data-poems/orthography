@@ -13,6 +13,16 @@ recovering the generator and identifying those inputs. The Unicode copyright and
 permission notice is in [licenses/UNICODE.txt](licenses/UNICODE.txt), retrieved from
 [Unicode](https://www.unicode.org/license.txt) on September 15, 2026.
 
+I compared the file with the Unicode 18.0 database on December 8, 2026. It
+contains characters first assigned in Unicode 17.0 and none from 18.0, and
+its Latin and Cuneiform inventories match 17.0 exactly, so it was most likely
+built from 17.0 data. It leaves out format (Cf) and space (Zs) characters. It
+also misses ideographs that `UnicodeData.txt` lists only as First/Last ranges:
+6,171 of 7,059 Tangut characters, and 4,932 Han ideographs, chiefly CJK Extensions I
+and J. The Tangut inventory therefore reports 888 assigned characters where
+Unicode 17.0 assigns 7,059. A regenerated inventory needs a generator that
+expands those ranges.
+
 ## Fonts
 
 The bundled Tangut and Old Uyghur fonts are subsets of Noto Serif families by

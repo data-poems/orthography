@@ -47,7 +47,7 @@ pnpm check
 pnpm build
 ```
 
-The repository is a plain Vite + React app: `client/` is the Vite root, `client/src/data/` holds the corpus, and `scripts/` holds the generators and tests. Nothing runs on a server. `client/src/components/ui/` contains only the four interface primitives the plates use.
+The repository is a plain Vite + React app: `client/` is the Vite root, `client/src/data/` holds the corpus, and `scripts/` holds the generators and tests. Nothing runs on a server. `client/src/components/ui/` contains only the three interface primitives the plates use.
 
 Production `vite` `base` is `/writing/` (`VITE_BASE_PATH`). Override with `VITE_BASE_PATH=/` for a root-hosted build.
 
@@ -66,7 +66,7 @@ not a production hosting service.
 - **Specimen coverage:** `node scripts/specimen-coverage.mjs`
 - **Origin-coordinate completeness:** `node --import tsx scripts/validate-origin-research.mjs`
 - **Origin data generation:** `node --import tsx scripts/generate-origin-data.mjs`
-- **Browser acceptance tests:** `node scripts/test-poster-download.mjs` (Plate II PDF) and `node scripts/test-origin-map.mjs` (Plate IV clusters and routes). Both take `ATLAS_URL` (origin plus base path, no trailing slash; default `http://localhost:3000` for `pnpm dev`) and `CHROMIUM_PATH` (default `/usr/bin/chromium`). Against a production build: `pnpm build && pnpm preview`, then `ATLAS_URL=http://127.0.0.1:4173/writing node scripts/test-poster-download.mjs`.
+- **Browser acceptance tests:** `node scripts/test-poster-download.mjs` (Plate II PDF) and `node scripts/test-origin-map.mjs` (Plate IV clusters and routes). Both take `ATLAS_URL` (origin plus base path, no trailing slash; default `http://localhost:3000` for `pnpm dev`), `CHROMIUM_PATH` (default `/usr/bin/chromium`) and optional `CHROMIUM_ARGS`, extra space-separated browser flags. On macOS with Google Chrome, pass `CHROMIUM_ARGS="--use-mock-keychain --password-store=basic"` so headless runs do not ask for keychain access. Against a production build: `pnpm build && pnpm preview`, then `ATLAS_URL=http://127.0.0.1:4173/writing node scripts/test-poster-download.mjs`.
 
 The poster export builds its broadside in an isolated iframe and copies only the Google Fonts stylesheets into it. The app's own sheet uses OKLCH tokens that html2canvas 1.4 cannot parse; in `vite dev` that sheet is inline, so the failure only ever showed in production builds.
 

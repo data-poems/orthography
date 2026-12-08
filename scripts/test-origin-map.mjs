@@ -11,7 +11,8 @@ const ATLAS_URL = (process.env.ATLAS_URL ?? "http://localhost:3000").replace(/\/
 const browser = await chromium.launch({
   headless: true,
   executablePath: process.env.CHROMIUM_PATH ?? "/usr/bin/chromium",
-  args: ["--no-sandbox", "--disable-gpu"],
+  // CHROMIUM_ARGS adds space-separated flags, e.g. macOS keychain switches.
+  args: ["--no-sandbox", "--disable-gpu", ...(process.env.CHROMIUM_ARGS ?? "").split(/\s+/).filter(Boolean)],
 });
 
 try {
