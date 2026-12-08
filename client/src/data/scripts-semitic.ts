@@ -7,6 +7,7 @@ import type { ScriptNode } from "./types";
 export const semiticScripts: ScriptNode[] = [
   {
     id: "proto-sinaitic",
+    iso: "Psin",
     fontHint: "'Noto Sans Phoenician', serif",
     sampleNote: "Proto-Sinaitic is not encoded in Unicode. These are the Phoenician letters aleph, beth, gimel — the direct descendants of its ox-head, house and throw-stick signs.",
     sample: "𐤀𐤁𐤂",

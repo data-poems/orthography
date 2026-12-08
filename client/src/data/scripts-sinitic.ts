@@ -36,6 +36,7 @@ export const siniticScripts: ScriptNode[] = [
   },
   {
     id: "seal-script",
+    iso: "Seal",
     fontHint: "'Noto Serif SC', serif",
     sampleNote: "Not separately encoded in Unicode, being a calligraphic style of Han characters rather than a distinct set.",
     name: "Seal Script",
@@ -378,6 +379,7 @@ export const siniticScripts: ScriptNode[] = [
   },
   {
     id: "khitan-large",
+    iso: "Kitl",
     sampleNote: "The Khitan Large Script is not yet encoded in Unicode, unlike the Small Script.",
     name: "Khitan Large Script",
     parent: "chinese-traditional",
@@ -400,6 +402,7 @@ export const siniticScripts: ScriptNode[] = [
   },
   {
     id: "khitan-small",
+    iso: "Kits",
     sampleNote: "Encoded at U+18B00, but no widely available font covers the block, so the glyphs cannot be shown reliably here.",
     name: "Khitan Small Script",
     parent: "khitan-large",
@@ -423,6 +426,7 @@ export const siniticScripts: ScriptNode[] = [
   },
   {
     id: "jurchen",
+    iso: "Jurc",
     sampleNote: "Not encoded in Unicode. Known chiefly from stelae and a surviving glossary.",
     name: "Jurchen",
     parent: "khitan-small",
@@ -503,6 +507,7 @@ export const siniticScripts: ScriptNode[] = [
   },
   {
     id: "dongba",
+    iso: "Nkdb",
     sampleNote: "Not encoded in Unicode. The Naxi pictographs are still written by dongba priests, but as drawn images rather than a fixed character set.",
     name: "Dongba",
     parent: "root",
