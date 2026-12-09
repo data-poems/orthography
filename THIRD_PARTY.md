@@ -27,7 +27,8 @@ that file byte for byte, which is how the generator was checked against it.
 
 ## Fonts
 
-The bundled Tangut and Old Uyghur fonts are subsets of Noto Serif families by
+The bundled Tangut and Old Uyghur fonts, including the full Noto Serif Tangut
+used by the character-inventory grid, are subsets of Noto Serif families by
 The Noto Project Authors. The Tulu-Tigalari font is a subset of Mallige Unicode
 1.019 by Prahlad Prasad Tantry, because no Noto font covers that script yet. All
 three retain the SIL Open Font License 1.1. Two rare Han ideographs in the Chu Nom

@@ -27,6 +27,15 @@ const GROUP_ORDER = [
   "other",
 ];
 
+/**
+ * Fonts used only by the inventory grid, ahead of the record's own stack. Each
+ * @font-face is limited by unicode-range, so a file is fetched only when a cell
+ * from its range renders: readers who never open an inventory never download
+ * them. The specimen fonts for Tangut and Tulu-Tigalari are tiny subsets of the
+ * characters the atlas shows; the full repertoires live here.
+ */
+const INVENTORY_FONTS = '"Noto Serif Tangut Inventory", "Mallige Unicode Inventory"';
+
 function codepoint(cp: number) {
   return `U+${cp.toString(16).toUpperCase().padStart(cp > 0xffff ? 6 : 4, "0")}`;
 }
@@ -168,13 +177,13 @@ export default function CharacterInventory({
                 in codepoint order. Hover a cell for its Unicode value. Large charts
                 reveal progressively so the leaf remains usable.
               </p>
-              <div style={{ fontFamily: fontHint ?? "serif" }}>
+              <div style={{ fontFamily: `${INVENTORY_FONTS}, ${fontHint ?? "serif"}` }}>
                 {groups.map(([group, characters]) => (
                   <InventoryGroup
                     key={group}
                     group={group}
                     characters={characters}
-                    font={fontHint ?? "serif"}
+                    font={`${INVENTORY_FONTS}, ${fontHint ?? "serif"}`}
                   />
                 ))}
               </div>

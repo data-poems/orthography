@@ -508,7 +508,7 @@
  * Some scripts have no Google Fonts webfont, so their specimens are self-hosted,
  * subset to the codepoints this atlas actually shows. Tangut and Old Uyghur come
  * from the Noto project. Tulu-Tigalari has no Noto font yet, so it uses Mallige
- * Unicode (SIL OFL), subset to the whole Unicode block for the inventory grid.
+ * Unicode (SIL OFL).
  * Jigmo2 (CC0) supplies only the two rare Han ideographs in the Chu Nom and
  * Sawndip names, which no Noto CJK webfont covers.
  * Without these, the specimens render as tofu on every device that lacks system
@@ -527,6 +527,22 @@
 @font-face {
   font-family: "Mallige Unicode";
   src: url("./assets/fonts/tigalari.woff2") format("woff2");
+  unicode-range: U+11380-113FF;
+  font-display: swap;
+}
+/* The "Inventory" families carry a script's whole block for the
+ * character-inventory grid only (see CharacterInventory.tsx); specimens and
+ * tree labels keep the small subsets above, so the large files download only
+ * when an inventory shows those characters. */
+@font-face {
+  font-family: "Noto Serif Tangut Inventory";
+  src: url("./assets/fonts/tangut-full.woff2") format("woff2");
+  unicode-range: U+16FE0, U+17000-18AFF, U+18D00-18D7F;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mallige Unicode Inventory";
+  src: url("./assets/fonts/tigalari-full.woff2") format("woff2");
   unicode-range: U+11380-113FF;
   font-display: swap;
 }
