@@ -55,6 +55,10 @@ export interface OriginMapProps {
   showUse?: boolean;
   bare?: boolean;
   compact?: boolean;
+  /** Space kept clear of the world fit for overlays drawn on the canvas (title, year bar). */
+  insets?: { top: number; right: number; bottom: number; left: number };
+  /** Space kept clear when the camera frames a script, e.g. for an open side panel. */
+  focusPad?: { top: number; right: number; bottom: number; left: number };
   onSelect: (id: string) => void;
   onCorridorSelect?: (id: string) => void;
   onZoomChange?: (k: number) => void;
@@ -169,6 +173,8 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
     showUse = true,
     bare = false,
     compact = false,
+    insets,
+    focusPad,
     onSelect,
     onCorridorSelect,
     onZoomChange,
@@ -239,10 +245,15 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
     const projection: GeoProjection = geoEqualEarth()
       .rotate([-18, 0])
       .fitExtent(
-        [
-          [pad + (compact ? 6 : 24), pad + (compact ? 22 : bare ? 70 : 44)],
-          [width - pad - (compact ? 6 : 24), height - pad - (compact ? 10 : bare ? 40 : 30)],
-        ],
+        insets
+          ? [
+              [pad + insets.left, pad + insets.top],
+              [width - pad - insets.right, height - pad - insets.bottom],
+            ]
+          : [
+              [pad + (compact ? 6 : 24), pad + (compact ? 22 : bare ? 70 : 44)],
+              [width - pad - (compact ? 6 : 24), height - pad - (compact ? 10 : bare ? 40 : 30)],
+            ],
         frame,
       );
     const path = geoPath(projection);
@@ -257,7 +268,7 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
       graticule: new Path2D(path(graticule) ?? ""),
       projected,
     };
-  }, [size, compact, bare]);
+  }, [size, compact, bare, insets?.top, insets?.right, insets?.bottom, insets?.left]);
 
   const detailPath = useMemo(() => {
     if (!geo || !detailLand) return null;
@@ -965,7 +976,7 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
   const fitPoints = useCallback(
     (points: [number, number][], options: { minK?: number; maxK?: number; pad?: Pad } = {}) => {
       if (!points.length || !size.width) return;
-      const pad = options.pad ?? (compact ? { top: 44, right: 70, bottom: 30, left: 30 } : { top: 80, right: 170, bottom: 175, left: 80 });
+      const pad = options.pad ?? focusPad ?? (compact ? { top: 44, right: 70, bottom: 30, left: 30 } : { top: 80, right: 170, bottom: 175, left: 80 });
       const xs = points.map((p) => p[0]);
       const ys = points.map((p) => p[1]);
       const x0 = Math.min(...xs);
@@ -984,7 +995,7 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
       const sy = pad.top + boxHeight / 2;
       transitionTo(zoomIdentity.translate(sx - cx * k, sy - cy * k).scale(k));
     },
-    [size, transitionTo, compact],
+    [size, transitionTo, compact, focusPad],
   );
 
   const zoomCluster = useCallback(
@@ -1026,11 +1037,13 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
         if (points.length > 1) fitPoints(points, { maxK: 9 });
         else if (own) {
           const k = Math.max(transformRef.current.k, compact ? 3.2 : 4.2);
-          transitionTo(zoomIdentity.translate(size.width / 2 - own.px * k, size.height / 2 - own.py * k).scale(k));
+          const cx = focusPad ? focusPad.left + (size.width - focusPad.left - focusPad.right) / 2 : size.width / 2;
+          const cy = focusPad ? focusPad.top + (size.height - focusPad.top - focusPad.bottom) / 2 : size.height / 2;
+          transitionTo(zoomIdentity.translate(cx - own.px * k, cy - own.py * k).scale(k));
         }
       },
     }),
-    [geo, showAncestry, fitPoints, transitionTo, size, compact],
+    [geo, showAncestry, fitPoints, transitionTo, size, compact, focusPad],
   );
 
   /* Pointer interaction on the canvas */

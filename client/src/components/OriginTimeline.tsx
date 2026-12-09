@@ -1,5 +1,7 @@
 /**
- * "Origins by year": a native range input over a quiet per-century histogram.
+ * "Origins by year": a native range input over a quiet per-century histogram,
+ * laid along the foot of the map. Its name and note are for assistive tech;
+ * on screen it is the histogram, the slider, the year and Play.
  * The histogram is context only (no brush); the slider is the control. Play
  * never starts on its own; under reduced motion it steps through eras.
  */
@@ -26,14 +28,12 @@ export default function OriginTimeline({
   onYear,
   playing,
   onPlayingChange,
-  summary,
   compact = false,
 }: {
   year: number;
   onYear: (year: number) => void;
   playing: boolean;
   onPlayingChange: (playing: boolean) => void;
-  summary: string;
   compact?: boolean;
 }) {
   const yearRef = useRef(year);
@@ -92,15 +92,13 @@ export default function OriginTimeline({
 
   return (
     <section aria-labelledby="origins-by-year" className="origin-timeline">
-      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h2 id="origins-by-year" className="caption !text-[var(--ink-mid)] text-[10px]">
-          Origins by year
-        </h2>
-        <p id="origins-by-year-note" className="text-[0.82rem] italic leading-snug text-[var(--ink-faint)]">
-          Shows scripts whose recorded start is at or before the year; a hollow disc has fallen out of use by then.
-        </p>
-      </div>
-      <div className={`mt-2 flex items-center gap-3 sm:gap-4 ${compact ? "flex-wrap" : ""}`}>
+      <h2 id="origins-by-year" className="sr-only">
+        Origins by year
+      </h2>
+      <p id="origins-by-year-note" className="sr-only">
+        Shows scripts whose recorded start is at or before the year; a hollow disc has fallen out of use by then.
+      </p>
+      <div className={`flex items-center gap-3 sm:gap-4 ${compact ? "flex-wrap" : ""}`}>
         <div className={`relative min-w-0 flex-1 ${compact ? "basis-full" : ""}`}>
           <svg
             aria-hidden="true"
@@ -152,12 +150,9 @@ export default function OriginTimeline({
             ))}
           </div>
         </div>
-        <div className={compact ? "flex flex-1 items-baseline gap-3" : "w-[11.5rem] shrink-0 text-right"}>
+        <div className={compact ? "flex flex-1 items-baseline gap-3" : "w-[6.5rem] shrink-0 text-right"}>
           <div className="font-[var(--font-display)] text-[1.55rem] font-semibold leading-none sm:text-[1.8rem]" aria-hidden="true">
             {formatYear(year)}
-          </div>
-          <div className="caption mt-1 whitespace-pre-line text-[8.5px] leading-tight" aria-hidden="true">
-            {summary}
           </div>
         </div>
         <button

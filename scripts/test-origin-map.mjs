@@ -1,11 +1,13 @@
 /**
- * Acceptance test for Plate IV's interaction contract:
+ * Acceptance test for the origins map's interaction contract:
+ *  - with nothing open, the page is the map: no list, legend or prose on it;
  *  - a deep link opens its script, and the list reaches every record;
- *  - search, Enter on a result, and Escape back to the list keep focus sensible;
+ *  - search, Enter on a result, "All origins" and Escape keep focus sensible;
  *  - "Origins by year" is a native slider whose value is announced in words;
  *  - ancestry is drawn on the map only on request;
  *  - a cluster zooms to its region in one action, and World view resets it;
- *  - corridor filtering closes an annotation that is no longer eligible.
+ *  - the key and corridor list live in "How to read this map", and corridor
+ *    filtering closes an annotation that is no longer eligible.
  */
 import { chromium } from "playwright-core";
 
@@ -33,16 +35,41 @@ try {
   await page.locator('[data-glyphs-ready="true"]').waitFor({ timeout: 20_000 });
   await page.getByRole("heading", { level: 2, name: "Cuneiform" }).waitFor();
 
-  // Escape closes the panel and returns focus to the script's row.
-  await page.keyboard.press("Escape");
+  // "All origins" goes back to the list and focuses the script's row.
+  await page.getByRole("button", { name: "All origins" }).click();
   await page.waitForTimeout(100);
   const rowFocus = await page.evaluate(() => document.activeElement?.getAttribute("data-row"));
-  assert(rowFocus === "cuneiform", `Escape should return focus to the list row, got ${rowFocus}`);
+  assert(rowFocus === "cuneiform", `All origins should return focus to the list row, got ${rowFocus}`);
 
   // Every script is reachable from the list: 160 pinned + 4 unpinned.
   const rows = await page.locator("[data-row]").count();
   assert(rows === 164, `Expected 164 list rows, found ${rows}`);
   await page.getByRole("heading", { name: /Unpinned · 4/ }).waitFor();
+
+  // Escape closes the panel, hands focus to the rail, and leaves only the map.
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(100);
+  const railFocus = await page.evaluate(() => document.activeElement?.getAttribute("aria-label"));
+  assert(railFocus === "Search scripts", `Escape should return focus to Search scripts, got ${railFocus}`);
+  assert((await page.locator("[data-row]").count()) === 0, "The list stayed on the page after closing.");
+  const visibleText = await page.evaluate(() => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let text = "";
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const el = node.parentElement;
+      if (!el || el.closest(".sr-only, [aria-hidden='true'] svg, script, style")) continue;
+      const box = el.getBoundingClientRect();
+      if (!box.width || !box.height || getComputedStyle(el).visibility === "hidden") continue;
+      text += node.textContent.trim() + " ";
+    }
+    return text.replace(/\s+/g, " ").trim();
+  });
+  assert(visibleText.length < 160, `Only the title, year axis and marks should show on the map; found: ${visibleText}`);
+
+  // "/" opens search with the field focused.
+  await page.keyboard.press("/");
+  await page.waitForTimeout(100);
+  assert((await page.evaluate(() => document.activeElement?.id)) === "origin-search", "/ should focus the search field");
 
   // Search, then Enter on the first result opens it and focuses the panel.
   await page.getByLabel("Find a script, place or language").fill("devanagari");
@@ -82,19 +109,26 @@ try {
   await page.getByRole("button", { name: "World view" }).click();
   await page.waitForFunction(() => document.querySelector(".origin-map")?.getAttribute("data-zoom") === "1.00", null, { timeout: 4000 });
 
-  // Corridors: open a proposal, then filter proposals out.
-  await page.getByRole("button", { name: "List all" }).click();
+  // Corridors: the list lives in the help dialog; opening one closes it.
+  await page.getByRole("button", { name: "How to read this map" }).click();
+  await page.getByRole("dialog", { name: "How to read this map" }).waitFor();
   await page.getByRole("button", { name: "Aramaic–Brahmi proposal" }).click();
   await page.getByRole("heading", { name: "Aramaic–Brahmi proposal" }).waitFor();
+  assert((await page.getByRole("dialog").count()) === 0, "The help dialog stayed open over the corridor note.");
+  await page.keyboard.press("?");
+  await page.getByRole("dialog", { name: "How to read this map" }).waitFor();
   await page.getByRole("button", { name: "Proposed" }).click();
   await page.waitForTimeout(80);
-  assert((await page.getByRole("heading", { name: "Aramaic–Brahmi proposal" }).count()) === 0, "The filtered corridor note remained open.");
   assert((await page.getByRole("button", { name: "Aramaic–Brahmi proposal" }).count()) === 0, "The filtered corridor stayed in the list.");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(80);
+  assert((await page.getByRole("heading", { name: "Aramaic–Brahmi proposal" }).count()) === 0, "The filtered corridor note remained open.");
+  await page.keyboard.press("?");
   await page.getByRole("button", { name: "Mediterranean alphabet corridor" }).click();
   await page.getByRole("heading", { name: "Mediterranean alphabet corridor" }).waitFor();
 
   assert(!messages.length, messages.join("\n"));
-  console.log("PASS: deep link, list reach, search and focus, ancestry on request, year slider, cluster zoom and reset, corridor filtering.");
+  console.log("PASS: map-only page, deep link, list reach, search and focus, ancestry on request, year slider, cluster zoom and reset, corridor list and filtering.");
 } finally {
   await browser.close();
 }
