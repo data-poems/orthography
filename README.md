@@ -61,6 +61,13 @@ Production `vite` `base` is `/writing/` (`VITE_BASE_PATH`). Override with `VITE_
 `/writing/`, with unknown page paths falling back to `index.html` so direct links
 work. To host at the domain root, build with `VITE_BASE_PATH=/ pnpm build`.
 
+Routes with their own social card also get their own page: the build writes
+`origins.html`, a copy of `index.html` whose Open Graph and Twitter tags point
+at `/writing/origins` and `media/origins-card.jpg`. The server has to try
+`<path>.html` before the fallback so `/writing/origins` returns it; in Caddy,
+`try_files {path} {path}.html /index.html`. `pnpm preview` already does this.
+Social cards are plain screenshots of the page they share, with no added text.
+
 `pnpm preview` serves the production build locally. It is a preview server,
 not a production hosting service.
 
@@ -86,7 +93,8 @@ The default theme pairs a vellum-colored background with dark ink and red accent
 
 The interactive atlas uses Vellum, including older `?theme=midnight` links.
 Midnight is reserved for `?bare=1&theme=midnight` image captures. The blue
-`client/public/media/radial-card-midnight.jpg` is the tile and social preview;
+`client/public/media/radial-card-midnight.jpg` is the tile and social preview
+for every route except `/origins`;
 its tone does not select the app's theme. Vellum styling predates `3449072`,
 the September 7 commit that introduced Midnight.
 
