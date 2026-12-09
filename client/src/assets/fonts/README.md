@@ -37,3 +37,25 @@ python -m fontTools.subset Mallige_Unicode_v2.ttf --unicodes=<the 78 Tulu-Tigala
   --layout-features='*' --flavor=woff2 --no-hinting --desubroutinize \
   --name-IDs=0,1,2,3,4,5,6,13,14 --name-languages='*' --output-file=tigalari.woff2
 ```
+
+## Jigmo2 (two Han ideographs)
+
+`jigmo-han-ext.woff2` holds two glyphs from Jigmo2, the plane-2 file of the
+Jigmo Mincho fonts by Koichi Kamichi, built from GlyphWiki data:
+U+21A38 (𡨸, CJK Extension B, in the Chu Nom name) and U+2DA21 (𭨡, CJK
+Extension F, in the Sawndip name). No Noto CJK webfont covers either. The source
+is `Jigmo-20250912.zip` from the official distribution page,
+<https://kamichikoichi.github.io/jigmo/> (the page's published hash
+`2fb963ee7bba1d23ccfe81b228422f22da9dc574` matches the archive's SHA-1; SHA-256
+`5744c7386d129475d87607ca66d043c8793c65448adeaedc921b6931890e5d0b`). The fonts
+are dedicated to the public domain under CC0 1.0; the archive's license text is
+in [CC0-Jigmo.txt](CC0-Jigmo.txt). Made with fontTools 4.69.1:
+
+```
+python -m fontTools.subset Jigmo2.ttf --unicodes=21A38,2DA21 --layout-features='*' \
+  --flavor=woff2 --no-hinting --desubroutinize \
+  --name-IDs=0,1,2,3,4,5,6,13,14 --name-languages='*' --output-file=jigmo-han-ext.woff2
+```
+
+The Chu Nom and Sawndip font stacks try Noto Serif SC, then Noto Serif TC (which
+has U+5031 in the Sawndip name), then Jigmo2.

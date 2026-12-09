@@ -28,8 +28,10 @@ expands those ranges.
 The bundled Tangut and Old Uyghur fonts are subsets of Noto Serif families by
 The Noto Project Authors. The Tulu-Tigalari font is a subset of Mallige Unicode
 1.019 by Prahlad Prasad Tantry, because no Noto font covers that script yet. All
-three retain the SIL Open Font License 1.1. Their copyright notices, license
-texts and sources are in [`client/src/assets/fonts/`](client/src/assets/fonts/README.md).
+three retain the SIL Open Font License 1.1. Two rare Han ideographs in the Chu Nom
+and Sawndip names come from a subset of Jigmo2 by Koichi Kamichi, which is
+dedicated to the public domain under CC0 1.0. Copyright notices, license texts
+and sources are in [`client/src/assets/fonts/`](client/src/assets/fonts/README.md).
 
 The interface also requests fonts from Google Fonts. Those requests need a
 network connection; the application is not a fully offline font bundle.

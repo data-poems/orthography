@@ -69,6 +69,7 @@ not a production hosting service.
 - **Origin-coordinate completeness:** `node --import tsx scripts/validate-origin-research.mjs`
 - **Origin data generation:** `node --import tsx scripts/generate-origin-data.mjs`
 - **Browser acceptance tests:** `node scripts/test-poster-download.mjs` (Plate II PDF) and `node scripts/test-origin-map.mjs` (Plate IV clusters and routes). Both take `ATLAS_URL` (origin plus base path, no trailing slash; default `http://localhost:3000` for `pnpm dev`), `CHROMIUM_PATH` (default `/usr/bin/chromium`) and optional `CHROMIUM_ARGS`, extra space-separated browser flags. On macOS with Google Chrome, pass `CHROMIUM_ARGS="--use-mock-keychain --password-store=basic"` so headless runs do not ask for keychain access. Against a production build: `pnpm build && pnpm preview`, then `ATLAS_URL=http://127.0.0.1:4173/writing node scripts/test-poster-download.mjs`.
+- **Specimen font coverage:** `node --import tsx scripts/test-font-coverage.mjs`, with the same `ATLAS_URL`, `CHROMIUM_PATH` and `CHROMIUM_ARGS`. It renders every endonym and sample in its record's font stack and fails on any character that only draws as a missing-glyph box; characters drawn by a system font instead of a webfont are listed as warnings.
 
 The poster export builds its broadside in an isolated iframe and copies only the Google Fonts stylesheets into it. The app's own sheet uses OKLCH tokens that html2canvas 1.4 cannot parse; in `vite dev` that sheet is inline, so the failure only ever showed in production builds.
 

@@ -268,7 +268,7 @@ export const siniticScripts: ScriptNode[] = [
   },
   {
     id: "chu-nom",
-    fontHint: "'Noto Serif SC', serif",
+    fontHint: "'Noto Serif SC', 'Noto Serif TC', 'Jigmo2', serif",
     name: "Chữ Nôm",
     endonym: "𡨸喃",
     parent: "chinese-traditional",
@@ -298,7 +298,7 @@ export const siniticScripts: ScriptNode[] = [
   },
   {
     id: "sawndip",
-    fontHint: "'Noto Serif SC', serif",
+    fontHint: "'Noto Serif SC', 'Noto Serif TC', 'Jigmo2', serif",
     sample: "任麻嫄",
     sampleNote: "Sawndip characters built from Han components.",
     name: "Sawndip",
