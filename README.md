@@ -76,10 +76,6 @@ The poster export builds its broadside in an isolated iframe and copies only the
 
 Records include source links; the geographic and transmission policies explain how those sources support the map. Some references are secondary summaries. Genealogical edges deliberately distinguish attested descent, probable descent, disputed descent, and stimulus diffusion. Read those edge categories alongside each record's sources; they describe the current interpretation, which may need revision.
 
-Open questions in the current data:
-
-- Tulu-Tigalari has no webfont, so most browsers show its specimen as empty boxes.
-
 The default theme pairs a vellum-colored background with dark ink and red accents. Typefaces include Cormorant, EB Garamond, and JetBrains Mono.
 
 ## App and preview styling
