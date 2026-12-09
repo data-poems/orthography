@@ -19,7 +19,8 @@ function normalizeViteBase(raw: string | undefined, mode: string): string {
 /**
  * Social previews: crawlers read the HTML a URL returns and never run the app,
  * so a route with its own card gets its own copy of index.html, written as
- * <route>.html for the server to return at /writing/<route>. Each entry
+ * <route>.html (and <route>/index.html) for the server to return at
+ * /writing/<route> and /writing/<route>/. Each entry
  * replaces tags in the built page and fails the build if a tag is missing.
  */
 const SITE = "https://datapoems.io/writing";
@@ -55,6 +56,10 @@ function routePages(): Plugin {
           out = out.replace(pattern, tag);
         }
         fs.writeFileSync(path.join(outDir, `${page.route}.html`), out);
+        // Also <route>/index.html, so /writing/<route>/ (trailing slash) gets the
+        // same card: Caddy's try_files matches the directory and serves its index.
+        fs.mkdirSync(path.join(outDir, page.route), { recursive: true });
+        fs.writeFileSync(path.join(outDir, page.route, "index.html"), out);
       }
     },
   };
