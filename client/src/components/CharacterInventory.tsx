@@ -45,8 +45,9 @@ function CharacterCell({ cp, font }: { cp: number; font: string }) {
   return (
     <div
       className="group relative flex aspect-square min-h-10 items-center justify-center border-b border-r border-border/85 bg-[oklch(1_0_0/0.16)] px-1 text-center transition-colors hover:z-10 hover:bg-[var(--rubric-pale)]"
-      title={`${codepoint(cp)} · ${glyph}`}
-      aria-label={codepoint(cp)}>
+      role="listitem"
+      title={`${codepoint(cp)} · ${glyph}`}>
+      <span className="sr-only">{codepoint(cp)}</span>
       <span
         aria-hidden
         className="max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-[1.16rem] leading-none group-hover:text-[var(--rubric)]"
@@ -82,7 +83,7 @@ function InventoryGroup({
           {characters.length.toLocaleString()}
         </span>
       </div>
-      <div className="grid grid-cols-8 border-l border-t border-border sm:grid-cols-10">
+      <div role="list" className="grid grid-cols-8 border-l border-t border-border sm:grid-cols-10">
         {visible.map((cp) => (
           <CharacterCell key={cp} cp={cp} font={font} />
         ))}
