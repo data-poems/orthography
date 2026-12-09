@@ -2,7 +2,7 @@
  * Plate IV's map. Each origin is marked with the first letter of its own
  * script; how firmly the place is known is drawn as form (a crisp disc for a
  * site, a haloed double ring for a region, a faint wash for a broad zone), so
- * uncertainty never depends on colour alone. Coastlines only: no modern
+ * uncertainty never depends on color alone. Coastlines only: no modern
  * borders, because a point is a place of development, not a territory.
  *
  * The marks are painted on a canvas so scrubbing through five thousand years
@@ -965,7 +965,7 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
   const fitPoints = useCallback(
     (points: [number, number][], options: { minK?: number; maxK?: number; pad?: Pad } = {}) => {
       if (!points.length || !size.width) return;
-      const pad = options.pad ?? (compact ? { top: 44, right: 70, bottom: 30, left: 30 } : { top: 80, right: 170, bottom: 150, left: 70 });
+      const pad = options.pad ?? (compact ? { top: 44, right: 70, bottom: 30, left: 30 } : { top: 80, right: 170, bottom: 175, left: 80 });
       const xs = points.map((p) => p[0]);
       const ys = points.map((p) => p[1]);
       const x0 = Math.min(...xs);

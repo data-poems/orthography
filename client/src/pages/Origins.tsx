@@ -131,6 +131,7 @@ export default function Origins() {
   const [activeCorridorId, setActiveCorridorId] = useState<string | null>(null);
   const [corridorListOpen, setCorridorListOpen] = useState(false);
   const [announcement, setAnnouncement] = useState("");
+  const [legendOpen, setLegendOpen] = useState(true);
   const listYear = useDeferredValue(year);
   const selected = selectedId ? atlasById.get(selectedId) : undefined;
 
@@ -302,8 +303,18 @@ export default function Origins() {
   );
 
   const legend = (
-    <div className={`origin-legend ${isPhone ? "" : "absolute bottom-3 left-3 z-10 max-w-[34rem]"}`}>
-      <h2 className="caption text-[9px]">How to read the marks</h2>
+    <div className={`origin-legend ${isDesktop ? "absolute bottom-3 left-3 z-10 max-w-[34rem]" : ""}`}>
+      <h2 className="caption text-[9px]">
+        <button
+          type="button"
+          aria-expanded={legendOpen}
+          aria-controls="origin-legend-body"
+          onClick={() => setLegendOpen((open) => !open)}
+          className="caption inline-flex min-h-[1.5rem] items-center gap-1.5 text-[9px] hover:text-[var(--rubric)]">
+          How to read the marks <span aria-hidden="true">{legendOpen ? "−" : "+"}</span>
+        </button>
+      </h2>
+      <div id="origin-legend-body" hidden={!legendOpen}>
       <ul className="mt-0.5 flex flex-wrap gap-x-2.5 gap-y-0 text-[0.76rem] leading-tight text-[var(--ink-mid)]">
         <li className="flex items-center gap-1"><MarkSample kind="site" /> site</li>
         <li className="flex items-center gap-1"><MarkSample kind="region" /> region</li>
@@ -368,6 +379,7 @@ export default function Origins() {
           Script ancestry hairline, not a travel path
         </div>
       )}
+      </div>
     </div>
   );
 
@@ -397,7 +409,7 @@ export default function Origins() {
   const corridorCard = activeCorridor && (
     <aside
       aria-labelledby="corridor-title"
-      className={`${isPhone ? "mt-3" : "absolute bottom-3 right-3 z-10 max-w-[20rem]"} border border-border bg-[var(--vellum)]/95 px-3 py-2.5 shadow-[0_8px_20px_-14px_oklch(0.28_0.022_55/0.55)]`}>
+      className={`${isDesktop ? "absolute bottom-3 right-3 z-10 max-w-[20rem]" : ""} border border-border bg-[var(--vellum)]/95 px-3 py-2.5 shadow-[0_8px_20px_-14px_oklch(0.28_0.022_55/0.55)]`}>
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="caption text-[9px]">{evidenceLabel[activeCorridor.evidence]} · {activeCorridor.period}</div>
@@ -434,8 +446,8 @@ export default function Origins() {
       {showAncestry && selected && (
         <p className="origin-overlay-caption absolute left-3 top-3 z-10">Script ancestry · travel paths unknown</p>
       )}
-      {!isPhone && legend}
-      {!isPhone && corridorCard}
+      {isDesktop && legend}
+      {isDesktop && corridorCard}
     </section>
   );
 
@@ -454,7 +466,7 @@ export default function Origins() {
     <footer className="mt-6 border-t border-border pt-4">
       <h2 className="caption text-[9px]">Historical mapping register</h2>
       <p className="mt-1 max-w-[60rem] text-[0.9rem] leading-snug text-[var(--ink-mid)]">
-        {mappedEntries.length} records are pinned: a named site where the record permits, a regional centroid where development was spread across an area, and a broad cultural zone where a single origin would overstate the evidence. {unpinnedEntries.length} are left unpinned. Corridors are ten curated transmission claims, drawn solid, dashed or dotted by evidence; ancestry hairlines show descent between scripts and say nothing about the route. The four ringed marks are the independent inventions of writing. Family colours follow an Okabe–Ito set chosen to stay distinct for red–green colour vision; the family is always named in the list.
+        {mappedEntries.length} records are pinned: a named site where the record permits, a regional centroid where development was spread across an area, and a broad cultural zone where a single origin would overstate the evidence. {unpinnedEntries.length} are left unpinned. Corridors are ten curated transmission claims, drawn solid, dashed or dotted by evidence; ancestry hairlines show descent between scripts and say nothing about the route. The four ringed marks are the independent inventions of writing. Family colors follow an Okabe–Ito set chosen to stay distinct for red–green color vision; the family is always named in the list.
       </p>
       <VisibleTable year={listYear} />
     </footer>
@@ -513,8 +525,8 @@ export default function Origins() {
               {isPhone && toolbar}
               {map}
             </div>
-            {isPhone && legend}
-            {isPhone && corridorCard}
+            {legend}
+            {corridorCard}
             {timeline}
             {selected && <div className="border border-border bg-[var(--vellum)]/80 p-3">{detail}</div>}
           </div>
