@@ -78,7 +78,7 @@ Records include source links; the geographic and transmission policies explain h
 
 Open questions in the current data:
 
-- N'Ko is placed at Kankan, though Oyler places its creation at Bingerville. Braille is placed at Coupvray, though its own text says it was made in Paris.
+- Braille is placed at Coupvray, though its own text says it was made in Paris.
 - Tulu-Tigalari has no webfont, so most browsers show its specimen as empty boxes.
 
 The default theme pairs a vellum-colored background with dark ink and red accents. Typefaces include Cormorant, EB Garamond, and JetBrains Mono.

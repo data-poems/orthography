@@ -1081,12 +1081,12 @@ export const originRecords: OriginRecord[] = [
   },
   {
     "id": "nko",
-    "latitude": 10.38,
-    "longitude": -9.31,
+    "latitude": 5.35,
+    "longitude": -3.88,
     "precision": "site",
-    "label": "Kankan, Guinea",
-    "note": "Site-level attribution; Solomana Kanté finalized and introduced N’Ko in Kankan after devising it in Côte d’Ivoire.",
-    "source": "https://en.wikipedia.org/wiki/N%27Ko_script"
+    "label": "Bingerville, Côte d'Ivoire",
+    "note": "Solomana Kanté devised N’Ko at Bingerville, where the alphabet first appeared on 14 April 1949; he later took it home to Kankan, Guinea, where it spread.",
+    "source": "https://doi.org/10.2307/3172028"
   },
   {
     "id": "adlam",

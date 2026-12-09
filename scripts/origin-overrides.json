@@ -43,5 +43,14 @@
     "origin_label": "Lan Xang region",
     "origin_note": "Lao writing developed in Lan Xang from Sukhothai-derived models, chiefly the Fak Kham script of Lan Na; the Tha Khaek stele of 1494 already shows a distinct Lao form. A regional point, not a single site.",
     "source_url": "https://doi.org/10.15021/00002575"
+  },
+  {
+    "id": "nko",
+    "latitude": 5.35,
+    "longitude": -3.88,
+    "precision": "site",
+    "origin_label": "Bingerville, Côte d'Ivoire",
+    "origin_note": "Solomana Kanté devised N’Ko at Bingerville, where the alphabet first appeared on 14 April 1949; he later took it home to Kankan, Guinea, where it spread.",
+    "source_url": "https://doi.org/10.2307/3172028"
   }
 ]
