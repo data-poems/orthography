@@ -7,7 +7,7 @@ An interactive atlas of **164 documented writing systems**. The project traces p
 | **Plate I: Radial Genealogy** | A zoomable radial tree; lineage certainty, date filtering, search, and node-level detail. |
 | **Plate II: Specimen Sheet** | A poster-like gallery of 148 Unicode-renderable examples, arrangeable by descent, date, or typology. |
 | **Plate III: Essay** | A companion account of independent invention, descent, orthographic structure, material history, and undeciphered systems. |
-| **Plate IV: Geographic Origins** | A searchable historical atlas locating 160 scripts at a documented site, regional centroid, or broad cultural zone, with four deliberately withheld where a single point would overstate the evidence. Dense points expand on zoom; a ten-route register distinguishes documented transmission, qualified proposals, and cultural adaptation. |
+| **Plate IV: Geographic Origins** | A searchable historical atlas that marks 160 scripts with their own first letter at a documented site, regional centroid, or broad cultural zone, and lists four as unpinned because a single point would overstate the evidence. *Origins by year* runs from 3400 BCE to today: a script appears at its recorded start and turns hollow once it has fallen out of use. Crowded marks collapse into clusters that zoom to their region. Ancestry is listed with dates and certainty, and drawn on the map only on request. A ten-route register separates documented transmission, qualified proposals, and cultural adaptation. |
 
 ## Explore and cite
 
@@ -40,6 +40,8 @@ Specimens follow a strict order of evidence. First choice is the script writing 
 
 `client/src/data/routes.ts` holds the deliberately small historical corridor register. Lines on Plate IV are **not borders, migration tracks, or universal explanations**. Their solid, dashed, and dotted styles respectively indicate attested transmission, a qualified proposal, and cultural adaptation; each route opens a note and a source link. A route that spread from one source to several places lists its extra legs in `branches`, so the map draws a fork from the source (China to Korea, Japan and Vietnam) instead of a chain that would imply one recipient passed it to the next. See `research/transmission-route-policy.md` for the claims, dating, and source basis.
 
+Plate IV draws precision as form, not only as color: a site is a crisp disc, a region a disc with a soft halo and a second ring, a broad zone a faint wash with a dashed ring and no letter. A mark moves off its recorded point only when it would overlap another, and a hairline then runs back to that point. The map shows coastlines and no modern borders. Ancestry lines are thin curves with small end ticks, labeled *Script ancestry · travel paths unknown*. A leg that touches a broad or unpinned origin is not drawn and stays in the detail panel's list. The plate's family colors are an Okabe–Ito-based set, because the genealogy palette fails a deuteranopia simulation for several neighboring families. The family is always named in the list and the filter. `/writing/origins?bare=1&theme=midnight` renders the map alone on the midnight ground for gallery captures.
+
 ## Development
 
 ```bash
@@ -68,7 +70,7 @@ not a production hosting service.
 - **Specimen coverage:** `node scripts/specimen-coverage.mjs`
 - **Origin-coordinate completeness:** `node --import tsx scripts/validate-origin-research.mjs`
 - **Origin data generation:** `node --import tsx scripts/generate-origin-data.mjs`
-- **Browser acceptance tests:** `node scripts/test-poster-download.mjs` (Plate II PDF) and `node scripts/test-origin-map.mjs` (Plate IV clusters and routes). Both take `ATLAS_URL` (origin plus base path, no trailing slash; default `http://localhost:3000` for `pnpm dev`), `CHROMIUM_PATH` (default `/usr/bin/chromium`) and optional `CHROMIUM_ARGS`, extra space-separated browser flags. On macOS with Google Chrome, pass `CHROMIUM_ARGS="--use-mock-keychain --password-store=basic"` so headless runs do not ask for keychain access. Against a production build: `pnpm build && pnpm preview`, then `ATLAS_URL=http://127.0.0.1:4173/writing node scripts/test-poster-download.mjs`.
+- **Browser acceptance tests:** `node scripts/test-poster-download.mjs` (Plate II PDF) and `node scripts/test-origin-map.mjs` (Plate IV deep links, list and focus, year slider, ancestry, clusters and corridors). Both take `ATLAS_URL` (origin plus base path, no trailing slash; default `http://localhost:3000` for `pnpm dev`), `CHROMIUM_PATH` (default `/usr/bin/chromium`) and optional `CHROMIUM_ARGS`, extra space-separated browser flags. On macOS with Google Chrome, pass `CHROMIUM_ARGS="--use-mock-keychain --password-store=basic"` so headless runs do not ask for keychain access. Against a production build: `pnpm build && pnpm preview`, then `ATLAS_URL=http://127.0.0.1:4173/writing node scripts/test-poster-download.mjs`.
 
 The poster export builds its broadside in an isolated iframe and copies only the Google Fonts stylesheets into it. The app's own sheet uses OKLCH tokens that html2canvas 1.4 cannot parse; in `vite dev` that sheet is inline, so the failure only ever showed in production builds.
 

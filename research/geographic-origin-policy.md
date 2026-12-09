@@ -8,7 +8,9 @@ The atlas’s existing per-script source URL remains the source trail for each r
 
 ## Design decision
 
-The geographic view will be **Plate IV — Places of Invention**. It will use a muted, built-in world outline rather than a contemporary road or political base map. Map markers will use the atlas’s branch pigments; their positions will be gently displaced only when several historically distinct origins would otherwise overlap. A small register will state the number of mapped records and those kept intentionally off-map because no responsible origin point can be named.
+The geographic view is **Plate IV: Places where writing took form**. It uses a muted coastline outline with no modern political borders. Each point is marked with the first letter of its own script where a webfont can draw it honestly; otherwise it gets a plain disc. Precision is shown by the mark's form as well as in words: a **site** is a crisp disc, a **region** a disc with a soft halo and a second ring, a **broad** zone a faint wash with a dashed ring and no letter. A mark moves off its recorded position only when it would overlap another, and a hairline then runs back to that point. More than six overlapping marks collapse into a counted cluster. The four **withheld** records are listed by name in an *Unpinned* group beside the map and are never drawn.
+
+*Origins by year* shows the scripts whose recorded start (`yearStart`) is at or before the chosen year, and draws hollow those whose recorded end (`yearEnd`) has passed. These are the corpus's attestation dates, not claims about when a script first reached every place it was later used.
 
 ## Sources
 
