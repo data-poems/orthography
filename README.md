@@ -62,10 +62,13 @@ Production `vite` `base` is `/writing/` (`VITE_BASE_PATH`). Override with `VITE_
 work. To host at the domain root, build with `VITE_BASE_PATH=/ pnpm build`.
 
 Routes with their own social card also get their own page: the build writes
-`origins.html`, a copy of `index.html` whose Open Graph and Twitter tags point
-at `/writing/origins` and `media/origins-card.jpg`. The server has to try
-`<path>.html` before the fallback so `/writing/origins` returns it; in Caddy,
-`try_files {path} {path}.html /index.html`. `pnpm preview` already does this.
+`origins.html` and `origins/index.html`, copies of `index.html` whose Open Graph
+and Twitter tags point at `/writing/origins` and `media/origins-card.jpg`. The
+server has to try both before the fallback so `/writing/origins` and
+`/writing/origins/` return them; in Caddy,
+`try_files {path} {path}.html {path}index.html /index.html`. `pnpm preview`
+already does this. Add a route to `ROUTE_PAGES` in `vite.config.ts` to give it a
+card of its own.
 Social cards are plain screenshots of the page they share, with no added text.
 
 `pnpm preview` serves the production build locally. It is a preview server,
