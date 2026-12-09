@@ -36,6 +36,7 @@ export const siniticScripts: ScriptNode[] = [
   },
   {
     id: "seal-script",
+    iso: "Seal",
     fontHint: "'Noto Serif SC', serif",
     sampleNote: "Not separately encoded in Unicode, being a calligraphic style of Han characters rather than a distinct set.",
     name: "Seal Script",
@@ -323,7 +324,7 @@ export const siniticScripts: ScriptNode[] = [
   {
     id: "nushu",
     name: "Nüshu",
-    endonym: "𛅧𛆁𛈬",
+    fontHint: "'Noto Sans Nushu', serif",
     parent: "chinese-traditional",
     certainty: "attested",
     family: "sinitic",
@@ -337,7 +338,7 @@ export const siniticScripts: ScriptNode[] = [
     iso: "Nshu",
     languages: ["Xiangnan Tuhua"],
     sample: "𛅰𛅱𛅲𛅳",
-    sampleNote: "Nüshu characters (font support is limited)",
+    sampleNote: "The first four Nüshu characters in Unicode order.",
     tagline: "A syllabary used only by women, in one county, for four centuries.",
     detail: [
       "Nüshu, 'women's writing', was used exclusively by women in Jiangyong County, Hunan, who were excluded from the education that taught Chinese characters. They took Chinese characters as raw material and reworked them into a phonetic syllabary of about 400 to 600 rhomboid, thin-stroked characters representing the syllables of the local Xiangnan Tuhua dialect.",
@@ -378,6 +379,7 @@ export const siniticScripts: ScriptNode[] = [
   },
   {
     id: "khitan-large",
+    iso: "Kitl",
     sampleNote: "The Khitan Large Script is not yet encoded in Unicode, unlike the Small Script.",
     name: "Khitan Large Script",
     parent: "chinese-traditional",
@@ -400,6 +402,7 @@ export const siniticScripts: ScriptNode[] = [
   },
   {
     id: "khitan-small",
+    iso: "Kits",
     sampleNote: "Encoded at U+18B00, but no widely available font covers the block, so the glyphs cannot be shown reliably here.",
     name: "Khitan Small Script",
     parent: "khitan-large",
@@ -423,6 +426,7 @@ export const siniticScripts: ScriptNode[] = [
   },
   {
     id: "jurchen",
+    iso: "Jurc",
     sampleNote: "Not encoded in Unicode. Known chiefly from stelae and a surviving glossary.",
     name: "Jurchen",
     parent: "khitan-small",
@@ -503,6 +507,7 @@ export const siniticScripts: ScriptNode[] = [
   },
   {
     id: "dongba",
+    iso: "Nkdb",
     sampleNote: "Not encoded in Unicode. The Naxi pictographs are still written by dongba priests, but as drawn images rather than a fixed character set.",
     name: "Dongba",
     parent: "root",

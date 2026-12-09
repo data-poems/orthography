@@ -21,9 +21,9 @@ export default function PlateNav({ dense = false }: { dense?: boolean }) {
   return (
     <nav
       aria-label="Plates"
-      className={`flex items-center gap-4 ${dense ? "" : "gap-5"}`}>
-      <Link href="/" className="flex shrink-0 items-center gap-2">
-        <img src={LOGO} alt="The Tree of Writing" className="h-7 w-7" />
+      className={`flex min-w-0 items-center gap-4 ${dense ? "" : "gap-5"}`}>
+      <Link href="/" aria-label="The Tree of Writing" className="flex shrink-0 items-center gap-2">
+        <img src={LOGO} alt="" className="h-7 w-7" />
         {!dense && (
           <span
             className="hidden text-[0.72rem] uppercase leading-none lg:inline"
@@ -36,7 +36,7 @@ export default function PlateNav({ dense = false }: { dense?: boolean }) {
         )}
       </Link>
       <span className="field-rule hidden flex-1 sm:block" />
-      <ul className="flex items-baseline gap-4">
+      <ul className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
         {PLATES.map((p) => {
           const on = path === p.href;
           return (

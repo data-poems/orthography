@@ -17,12 +17,14 @@ import {
 } from "@/data";
 import { buildLayout, influenceArcs, labelTransform } from "@/lib/tree-layout";
 import { shortSpecimen, specimenOf } from "@/lib/specimen";
+import { motionMs } from "@/lib/utils";
 
 export interface DendrogramProps {
   selectedId: string | null;
   onSelect: (id: string) => void;
   /** Ids that pass the current filters. Non-matches fade to ghost ink. */
-  matchIds: Set<string>;
+  /** null: no filter is set. An empty set: nothing matched. */
+  matchIds: Set<string> | null;
   /** Timeline cutoff year; nodes originating later are dimmed. */
   cutoffYear: number | null;
   showInfluences: boolean;
@@ -122,11 +124,11 @@ export default function Dendrogram({
         const t = zoomIdentity
           .translate(r.width / 2 - n.x * target, anchorY - n.y * target)
           .scale(target);
-        sel.transition().duration(520).call(z.transform, t);
+        sel.transition().duration(motionMs(520)).call(z.transform, t);
       },
       reset: fit,
       zoomBy: (f: number) => {
-        sel.transition().duration(220).call(z.scaleBy, f);
+        sel.transition().duration(motionMs(220)).call(z.scaleBy, f);
       },
     });
 
@@ -135,7 +137,7 @@ export default function Dendrogram({
 
   /* ── Per-node visual state ──────────────────────────────────── */
   const stateOf = (n: ScriptNode) => {
-    const filtered = matchIds.size > 0 && !matchIds.has(n.id);
+    const filtered = matchIds !== null && !matchIds.has(n.id);
     const future = cutoffYear !== null && n.yearStart > cutoffYear;
     const inLineage = lineage.has(n.id);
     const inProgeny = progeny.has(n.id);
@@ -325,7 +327,7 @@ export default function Dendrogram({
                 (st.isActive ||
                   st.inLineage ||
                   labelFits(n) ||
-                  (matchIds.size > 0 && matchIds.has(n.data.id)));
+                  (matchIds?.has(n.data.id) ?? false));
               return (
                 <g
                   key={n.data.id}
@@ -350,8 +352,7 @@ export default function Dendrogram({
                         setTip(null);
                       }}
                       onClick={() => onSelect(n.data.id)}
-                      tabIndex={-1}
-                      aria-label={n.data.name}
+                      aria-hidden="true"
                     />
                     <circle
                       r={r}

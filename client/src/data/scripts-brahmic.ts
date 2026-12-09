@@ -8,6 +8,7 @@ export const brahmicScripts: ScriptNode[] = [
   {
     id: "brahmi",
     name: "Brahmi",
+    fontHint: "'Noto Sans Brahmi', serif",
     endonym: "𑀩𑁆𑀭𑀸𑀳𑁆𑀫𑀻",
     parent: "aramaic",
     certainty: "probable",
@@ -844,7 +845,7 @@ export const brahmicScripts: ScriptNode[] = [
     id: "pollard-miao",
     endonym: "𖽃𖽔𖾐 𖽑𖼄𖽻𖾐",
     fontHint: "'Noto Sans Miao', serif",
-    sample: "ᛰ0ᛰ1ᛰ2",
+    sample: "𖼀𖼁𖼂",
     sampleNote: "A-Hmao, the people and language the Pollard script was made for, written in it.",
     name: "Pollard (Miao)",
     parent: "canadian-syllabics",

@@ -136,7 +136,7 @@ export const independentScripts: ScriptNode[] = [
     id: "bamum",
     endonym: "ꚠꚡꚢꚣ",
     fontHint: "'Noto Sans Bamum', serif",
-    sample: " 0 1 2",
+    sample: "𖠀𖠁𖠂",
     sampleNote: "a-ka-u-ku, the traditional name of the script, from the sounds of its first four characters.",
     name: "Bamum",
     parent: "root",

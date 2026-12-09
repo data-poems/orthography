@@ -44,7 +44,7 @@ export const ancientScripts: ScriptNode[] = [
     certainty: "attested",
     family: "mesopotamian",
     typology: "logosyllabic",
-    direction: "ttb-rtl",
+    direction: "ltr",
     status: "historical",
     yearStart: -3400,
     yearEnd: 80,
@@ -71,6 +71,7 @@ export const ancientScripts: ScriptNode[] = [
   },
   {
     id: "proto-elamite",
+    iso: "Pelm",
     sampleNote: "Undeciphered and not encoded in Unicode. Some 1,600 tablets survive from Susa; no sign values are agreed.",
     name: "Proto-Elamite",
     parent: "cuneiform",
@@ -209,6 +210,7 @@ export const ancientScripts: ScriptNode[] = [
   },
   {
     id: "hieratic",
+    iso: "Egyh",
     fontHint: "'Noto Sans Egyptian Hieroglyphs', serif",
     sampleNote: "Hieratic has no Unicode block of its own; Unicode treats it as a cursive variant of the hieroglyphs, shown here in their formal form.",
     sample: "𓂧𓂀𓂋",
@@ -233,6 +235,7 @@ export const ancientScripts: ScriptNode[] = [
   },
   {
     id: "demotic",
+    iso: "Egyd",
     fontHint: "'Noto Sans Egyptian Hieroglyphs', serif",
     sampleNote: "Demotic is not encoded in Unicode. These are the corresponding hieroglyphic signs; the demotic hand itself was far more cursive and ligatured.",
     sample: "𓈎𓈖𓈚",
@@ -403,7 +406,7 @@ export const ancientScripts: ScriptNode[] = [
     yearEnd: -1050,
     period: "c. 1550 – 1050 BC",
     region: "Cyprus",
-    iso: "Cprt",
+    iso: "Cpmn",
     languages: ["unknown"],
     tagline: "Cyprus's Bronze Age syllabary, adapted from Linear A and still unread.",
     detail: [
@@ -539,6 +542,7 @@ export const ancientScripts: ScriptNode[] = [
   /* ── Undeciphered / unaffiliated ──────────────────────────────── */
   {
     id: "indus",
+    iso: "Inds",
     sampleNote: "Undeciphered and not encoded. Around 4,000 short inscriptions survive; whether they encode language at all is still argued.",
     name: "Indus Script",
     parent: "root",
@@ -566,6 +570,7 @@ export const ancientScripts: ScriptNode[] = [
   },
   {
     id: "rongorongo",
+    iso: "Roro",
     sampleNote: "Undeciphered and not encoded in Unicode. Twenty-six inscribed objects survive, and the last readers died before anyone recorded a reading.",
     name: "Rongorongo",
     parent: "root",

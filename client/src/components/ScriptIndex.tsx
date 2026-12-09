@@ -27,7 +27,7 @@ export default function ScriptIndex({
   onSelect,
   selectedId,
 }: {
-  matchIds: Set<string>;
+  matchIds: Set<string> | null;
   cutoffYear: number | null;
   onSelect: (id: string) => void;
   selectedId: string | null;
@@ -44,7 +44,7 @@ export default function ScriptIndex({
   const groups = useMemo(() => {
     const visible = allScripts.filter((s) => {
       if (s.id === "root") return false;
-      if (matchIds.size > 0 && !matchIds.has(s.id)) return false;
+      if (matchIds && !matchIds.has(s.id)) return false;
       if (cutoffYear !== null && s.yearStart > cutoffYear) return false;
       return true;
     });

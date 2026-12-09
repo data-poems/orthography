@@ -23,6 +23,7 @@ export type Direction =
   | "rtl"
   | "boustrophedon"
   | "ttb"
+  | "btt"
   | "ttb-rtl"
   | "ttb-ltr"
   | "varied"

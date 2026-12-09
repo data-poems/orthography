@@ -7,6 +7,7 @@ import type { ScriptNode } from "./types";
 export const semiticScripts: ScriptNode[] = [
   {
     id: "proto-sinaitic",
+    iso: "Psin",
     fontHint: "'Noto Sans Phoenician', serif",
     sampleNote: "Proto-Sinaitic is not encoded in Unicode. These are the Phoenician letters aleph, beth, gimel — the direct descendants of its ox-head, house and throw-stick signs.",
     sample: "𐤀𐤁𐤂",
@@ -127,7 +128,6 @@ export const semiticScripts: ScriptNode[] = [
     id: "samaritan",
     fontHint: "'Noto Sans Samaritan', serif",
     name: "Samaritan",
-    endonym: "𐡀𐡁𐡂𐡃",
     parent: "paleo-hebrew",
     certainty: "attested",
     family: "semitic",
@@ -140,8 +140,8 @@ export const semiticScripts: ScriptNode[] = [
     region: "Nablus, West Bank; Holon, Israel",
     iso: "Samr",
     languages: ["Samaritan Hebrew", "Samaritan Aramaic"],
-    sample: "𐎠𐎡𐎢",
-    sampleNote: "Samaritan letters (font support is limited)",
+    sample: "ࠀࠁࠂࠃ",
+    sampleNote: "Samaritan letters alaf, bit, gaman, dalat.",
     users: "several hundred",
     tagline: "The only living descendant of the original Hebrew letterforms.",
     detail: [
@@ -345,9 +345,9 @@ export const semiticScripts: ScriptNode[] = [
     typology: "abjad",
     direction: "rtl",
     status: "liturgical",
-    yearStart: -100,
+    yearStart: 6,
     yearEnd: null,
-    period: "from c. 1st century BC",
+    period: "from AD 6, the earliest dated inscription",
     region: "Syria, Iraq, Turkey, Kerala",
     iso: "Syrc",
     languages: ["Syriac", "Neo-Aramaic", "Sureth", "Garshuni Arabic", "Malayalam (Suriyani)"],

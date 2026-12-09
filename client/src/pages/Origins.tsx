@@ -116,6 +116,7 @@ export default function Origins() {
         </div>
       </header>
 
+      <main className="flex flex-1 flex-col">
       <section className="border-b border-border bg-[var(--vellum-wash)]">
         <div className="mx-auto max-w-[96rem] px-5 pb-6 pt-8 sm:px-8 sm:pb-8 sm:pt-12">
           <div className="caption mb-3 text-[10px]">Plate IV · geographic origins</div>
@@ -137,14 +138,14 @@ export default function Origins() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Find a script, place, or language"
-                  className="atlas-slip h-10 w-full px-3 text-[0.95rem] outline-none focus:border-[var(--rubric)]"
+                  className="atlas-slip h-10 w-full px-3 text-[0.95rem] focus:border-[var(--rubric)]"
                 />
               </label>
               <select
                 value={family}
                 onChange={(event) => setFamily(event.target.value as Family | "all")}
                 aria-label="Limit map to a writing-system family"
-                className="atlas-register h-10 px-3 outline-none focus:border-[var(--rubric)]"
+                className="atlas-register h-10 px-3 focus:border-[var(--rubric)]"
                 style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.08em" }}>
                 <option value="all">All branches</option>
                 {families.map((id) => <option value={id} key={id}>{familyLabels[id]}</option>)}
@@ -154,7 +155,7 @@ export default function Origins() {
         </div>
       </section>
 
-      <main className="mx-auto flex w-full max-w-[96rem] flex-1 flex-col px-4 pb-8 pt-4 sm:px-8 sm:pt-6">
+      <div className="mx-auto flex w-full max-w-[96rem] flex-1 flex-col px-4 pb-8 pt-4 sm:px-8 sm:pt-6">
         <div className="atlas-frame pricked relative min-h-[30rem] flex-1 overflow-hidden border border-border bg-[var(--vellum)] sm:min-h-[36rem]">
           <OriginMap
             ids={filtered ? visibleIds : new Set()}
@@ -205,6 +206,7 @@ export default function Origins() {
           </div>
           <span className="caption whitespace-nowrap text-[9px]">{filtered ? `${visibleIds.size} shown` : `${ORIGIN_MAP_STATS.mapped} shown`} · {ORIGIN_MAP_STATS.withheld} withheld</span>
         </footer>
+      </div>
       </main>
 
       {selected && (

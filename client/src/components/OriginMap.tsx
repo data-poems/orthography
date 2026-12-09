@@ -15,6 +15,7 @@ import { familyColors, scriptById, type ScriptNode } from "@/data";
 import { mappedOrigins, type OriginRecord } from "@/data/origins";
 import { transmissionRoutes, type RouteEvidence } from "@/data/routes";
 import { shortSpecimen, specimenOf } from "@/lib/specimen";
+import { motionMs } from "@/lib/utils";
 
 export interface OriginMapHandle {
   focus: (id: string) => void;
@@ -124,13 +125,20 @@ export default function OriginMap({
       });
     const pointById = new Map(raw.map((point) => [point.id, point]));
     const routes: RenderRoute[] = transmissionRoutes.flatMap((route, routeIndex) => {
-      const stops = route.stops.map((id) => pointById.get(id));
-      if (stops.some((point) => !point)) return [];
-      const known = stops as RawPoint[];
-      const path = known.reduce((drawing, point, index) => {
-        if (!index) return `M ${point.x.toFixed(1)} ${point.y.toFixed(1)}`;
-        return `${drawing} ${curveBetween(known[index - 1], point, (routeIndex + index) % 2 ? 1 : -1)}`;
-      }, "");
+      const chains = [route.stops, ...(route.branches ?? [])].map((chain) =>
+        chain.map((id) => pointById.get(id)),
+      );
+      if (chains.some((chain) => chain.some((point) => !point))) return [];
+      // A forked corridor is one route: each chain restarts with a move, so no
+      // curve implies a hop between two branches.
+      const path = (chains as RawPoint[][])
+        .map((known) =>
+          known.reduce((drawing, point, index) => {
+            if (!index) return `M ${point.x.toFixed(1)} ${point.y.toFixed(1)}`;
+            return `${drawing} ${curveBetween(known[index - 1], point, (routeIndex + index) % 2 ? 1 : -1)}`;
+          }, ""),
+        )
+        .join(" ");
       return [{ ...route, path }];
     });
 
@@ -193,10 +201,10 @@ export default function OriginMap({
     selection.call(behavior);
     selection.on("dblclick.zoom", null);
 
-    const reset = () => selection.transition().duration(280).call(behavior.transform, zoomIdentity);
+    const reset = () => selection.transition().duration(motionMs(280)).call(behavior.transform, zoomIdentity);
     registerControls?.({
       reset,
-      zoomBy: (factor) => selection.transition().duration(180).call(behavior.scaleBy, factor),
+      zoomBy: (factor) => selection.transition().duration(motionMs(180)).call(behavior.scaleBy, factor),
       focus: (id) => {
         const point = layout.positions.get(id);
         if (!point) return;
@@ -204,7 +212,7 @@ export default function OriginMap({
         const transform = zoomIdentity
           .translate(size.width / 2 - (point.x + point.dx) * scale, size.height / 2 - (point.y + point.dy) * scale)
           .scale(scale);
-        selection.transition().duration(520).call(behavior.transform, transform);
+        selection.transition().duration(motionMs(520)).call(behavior.transform, transform);
       },
     });
     return () => {
@@ -223,7 +231,7 @@ export default function OriginMap({
     const scale = 3.15;
     select(svg)
       .transition()
-      .duration(460)
+      .duration(motionMs(460))
       .call(
         behavior.transform,
         zoomIdentity
@@ -275,7 +283,7 @@ export default function OriginMap({
         viewBox={`0 0 ${size.width} ${size.height}`}
         className="h-full w-full select-none"
         style={{ touchAction: "none", cursor: "grab" }}
-        role="img"
+        role="group"
         aria-label="World map locating the historical development of writing systems">
         <defs>
           <filter id="map-inkbite" x="-10%" y="-10%" width="120%" height="120%">

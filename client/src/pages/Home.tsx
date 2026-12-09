@@ -92,7 +92,8 @@ export default function Home() {
     return () => clearTimeout(t);
   }, []);
 
-  const matchIds = useMemo(() => {
+  /** null means no filter is set; an empty set means nothing matched. */
+  const matchIds = useMemo((): Set<string> | null => {
     const { query, families, typologies, statuses } = filters;
     const q = query.trim().toLowerCase();
     if (
@@ -101,7 +102,7 @@ export default function Home() {
       typologies.size === 0 &&
       statuses.size === 0
     )
-      return new Set<string>();
+      return null;
     const out = new Set<string>();
     for (const s of allScripts) {
       if (s.id === "root") continue;
@@ -128,7 +129,15 @@ export default function Home() {
     return out;
   }, [filters]);
 
-  const matchCount = matchIds.size > 0 ? matchIds.size : null;
+  const matchCount = matchIds ? matchIds.size : null;
+  /** Matches as a list, so a keyboard reader can open one from the search. */
+  const matchList = useMemo(
+    () =>
+      matchIds && filters.query.trim()
+        ? allScripts.filter((s) => matchIds.has(s.id))
+        : [],
+    [matchIds, filters.query],
+  );
   const selected = selectedId ? scriptById.get(selectedId) : undefined;
   const anyFilter =
     filters.query.length > 0 ||
@@ -144,7 +153,14 @@ export default function Home() {
     window.history.pushState({}, "", url);
   }, []);
 
+  /** Where focus was when a leaf opened, so closing it can return there. */
+  const openerRef = useRef<HTMLElement | null>(null);
+
   const openScript = useCallback((id: string) => {
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && !active.closest("aside")) {
+      openerRef.current = active;
+    }
     setSelectedId(id);
     writeScriptToUrl(id);
     controlsRef.current?.focus(id);
@@ -153,6 +169,12 @@ export default function Home() {
   const closeScript = useCallback(() => {
     setSelectedId(null);
     writeScriptToUrl(null);
+    const opener = openerRef.current;
+    openerRef.current = null;
+    requestAnimationFrame(() => {
+      if (opener?.isConnected) opener.focus();
+      else document.querySelector<HTMLElement>("[data-focus-fallback]")?.focus();
+    });
   }, [writeScriptToUrl]);
 
   /** Browser Back/Forward follows the reader's inspection trail. */
@@ -197,18 +219,25 @@ export default function Home() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const typing =
+        !!target &&
+        (target.isContentEditable ||
+          ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
       if (e.key === "Escape") {
         if (selectedId) closeScript();
         else if (apparatusOpen) setApparatusOpen(false);
       }
-      if (e.key === "/" && document.activeElement?.tagName !== "INPUT") {
+      if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
         setApparatusOpen(true);
         requestAnimationFrame(() =>
           document.getElementById("script-search")?.focus(),
         );
       }
-      if (e.key === "?") setHelpOpen(true);
+      if (e.key === "?" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        setHelpOpen(true);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -221,6 +250,7 @@ export default function Home() {
       <button
         onClick={() => setApparatusOpen(true)}
         aria-label="Search and filter"
+        data-focus-fallback
         className="rail-btn">
         <Search size={15} />
       </button>
@@ -344,7 +374,7 @@ export default function Home() {
                   setFilters((f) => ({ ...f, query: e.target.value }))
                 }
                 placeholder="Search scripts, regions, languages"
-                className="h-11 w-full rounded-[2px] border border-border bg-[var(--vellum-deep)] pl-8 pr-9 text-[0.88rem] outline-none focus:border-[var(--rubric)]"
+                className="h-11 w-full rounded-[2px] border border-border bg-[var(--vellum-deep)] pl-8 pr-9 text-[0.88rem] focus:border-[var(--rubric)]"
                 style={{ fontFamily: "var(--font-body)" }}
               />
               {filters.query && (
@@ -647,6 +677,11 @@ export default function Home() {
               setShowLabels={setShowLabels}
               matchCount={matchCount}
               corpusCount={CORPUS_COUNT}
+              matches={matchList}
+              onSelect={(id) => {
+                setApparatusOpen(false);
+                openScript(id);
+              }}
             />
           </div>
         </>

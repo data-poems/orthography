@@ -137,6 +137,7 @@ export const directionLabels: Record<string, string> = {
   rtl: "Right to left",
   boustrophedon: "Boustrophedon (alternating)",
   ttb: "Top to bottom",
+  btt: "Bottom to top",
   "ttb-rtl": "Top to bottom, columns right to left",
   "ttb-ltr": "Top to bottom, columns left to right",
   varied: "Varies",

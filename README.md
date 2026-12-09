@@ -24,6 +24,8 @@ Live: [datapoems.io/writing/](https://datapoems.io/writing/) (canonical), and th
 
 The first two open the appropriate script leaf. The `inventory=1` modifier expands its Unicode character inventory. The link icon at the head of a script leaf copies that URL.
 
+Search on Plate I says how many scripts match ("0 of 164" when none do) and lists the matches as buttons, so a keyboard user can open a result without the mouse. Opening a script moves focus to its leaf, and closing the leaf returns focus to whatever opened it. With reduced motion set, the tree and map jump to a zoom level instead of animating.
+
 The **Download poster PDF** action on Plate II creates a client-side broadside PDF. It rasterizes the already-rendered type specimens rather than trying to substitute text fonts in a PDF layer; this preserves specialist Unicode specimens consistently.
 
 ## Data and specimen policy
@@ -36,7 +38,7 @@ Specimens follow a strict order of evidence. First choice is the script writing 
 
 `client/src/data/origins.ts` contains the Plate IV geographic record. A coordinate means **historical development or first secure attestation**, not modern territory or the full geographic extent of use. `site`, `region`, and `broad` make the level of geographical claim explicit; `withheld` is used where an origin cannot responsibly be collapsed into one point. See `research/geographic-origin-policy.md` for the evidence policy and the sources that frame it.
 
-`client/src/data/routes.ts` holds the deliberately small historical corridor register. Lines on Plate IV are **not borders, migration tracks, or universal explanations**. Their solid, dashed, and dotted styles respectively indicate attested transmission, a qualified proposal, and cultural adaptation; each route opens a note and a source link. See `research/transmission-route-policy.md` for the claims, dating, and source basis.
+`client/src/data/routes.ts` holds the deliberately small historical corridor register. Lines on Plate IV are **not borders, migration tracks, or universal explanations**. Their solid, dashed, and dotted styles respectively indicate attested transmission, a qualified proposal, and cultural adaptation; each route opens a note and a source link. A route that spread from one source to several places lists its extra legs in `branches`, so the map draws a fork from the source (China to Korea, Japan and Vietnam) instead of a chain that would imply one recipient passed it to the next. See `research/transmission-route-policy.md` for the claims, dating, and source basis.
 
 ## Development
 
@@ -47,7 +49,7 @@ pnpm check
 pnpm build
 ```
 
-The repository is a plain Vite + React app: `client/` is the Vite root, `client/src/data/` holds the corpus, and `scripts/` holds the generators and tests. Nothing runs on a server. `client/src/components/ui/` contains only the four interface primitives the plates use.
+The repository is a plain Vite + React app: `client/` is the Vite root, `client/src/data/` holds the corpus, and `scripts/` holds the generators and tests. Nothing runs on a server. `client/src/components/ui/` contains only the three interface primitives the plates use.
 
 Production `vite` `base` is `/writing/` (`VITE_BASE_PATH`). Override with `VITE_BASE_PATH=/` for a root-hosted build.
 
@@ -66,13 +68,20 @@ not a production hosting service.
 - **Specimen coverage:** `node scripts/specimen-coverage.mjs`
 - **Origin-coordinate completeness:** `node --import tsx scripts/validate-origin-research.mjs`
 - **Origin data generation:** `node --import tsx scripts/generate-origin-data.mjs`
-- **Browser acceptance tests:** `node scripts/test-poster-download.mjs` (Plate II PDF) and `node scripts/test-origin-map.mjs` (Plate IV clusters and routes). Both take `ATLAS_URL` (origin plus base path, no trailing slash; default `http://localhost:3000` for `pnpm dev`) and `CHROMIUM_PATH` (default `/usr/bin/chromium`). Against a production build: `pnpm build && pnpm preview`, then `ATLAS_URL=http://127.0.0.1:4173/writing node scripts/test-poster-download.mjs`.
+- **Browser acceptance tests:** `node scripts/test-poster-download.mjs` (Plate II PDF) and `node scripts/test-origin-map.mjs` (Plate IV clusters and routes). Both take `ATLAS_URL` (origin plus base path, no trailing slash; default `http://localhost:3000` for `pnpm dev`), `CHROMIUM_PATH` (default `/usr/bin/chromium`) and optional `CHROMIUM_ARGS`, extra space-separated browser flags. On macOS with Google Chrome, pass `CHROMIUM_ARGS="--use-mock-keychain --password-store=basic"` so headless runs do not ask for keychain access. Against a production build: `pnpm build && pnpm preview`, then `ATLAS_URL=http://127.0.0.1:4173/writing node scripts/test-poster-download.mjs`.
 
 The poster export builds its broadside in an isolated iframe and copies only the Google Fonts stylesheets into it. The app's own sheet uses OKLCH tokens that html2canvas 1.4 cannot parse; in `vite dev` that sheet is inline, so the failure only ever showed in production builds.
 
 ## Sources and limits
 
 Records include source links; the geographic and transmission policies explain how those sources support the map. Some references are secondary summaries. Genealogical edges deliberately distinguish attested descent, probable descent, disputed descent, and stimulus diffusion. Read those edge categories alongside each record's sources; they describe the current interpretation, which may need revision.
+
+Open questions in the current data:
+
+- Chakma is dated from AD 500, but its parent, Burmese, starts around 1000, and no source found so far supports 500.
+- Lao's parent is recorded as Khmer, while its own map note and route give Thai.
+- N'Ko is placed at Kankan, though Oyler places its creation at Bingerville. Braille is placed at Coupvray, though its own text says it was made in Paris.
+- Tulu-Tigalari has no webfont, so most browsers show its specimen as empty boxes.
 
 The default theme pairs a vellum-colored background with dark ink and red accents. Typefaces include Cormorant, EB Garamond, and JetBrains Mono.
 

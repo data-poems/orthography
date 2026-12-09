@@ -16,9 +16,9 @@ export const expansionScriptsB: ScriptNode[] = [
     typology: "abugida",
     direction: "ltr",
     status: "extinct",
-    yearStart: 300,
+    yearStart: 400,
     yearEnd: 840,
-    period: "c. AD 300 – 840",
+    period: "c. AD 400 – 840",
     region: "Tarim Basin, Xinjiang",
     users: "none living",
     languages: ["Tocharian A (Agnean)", "Tocharian B (Kuchean)", "Sanskrit"],
@@ -27,7 +27,7 @@ export const expansionScriptsB: ScriptNode[] = [
     tagline:
       "The slanting Brahmi of the Silk Road, recording two extinct Indo-European languages spoken in what is now Xinjiang.",
     detail: [
-      "Also called Central Asian slanting Gupta or North Turkestan Brahmi, the Tocharian script is a version of Gupta-era Brahmi adapted at the Buddhist monasteries of Kucha and Karasahr. Most surviving manuscripts date from the eighth century, though a few may be as early as AD 300. They were written on palm leaves, wooden tablets and imported Chinese paper, and survive only because the Tarim Basin is one of the driest places on earth.",
+      "Also called Central Asian slanting Gupta or North Turkestan Brahmi, the Tocharian script is a version of Gupta-era Brahmi adapted at the Buddhist monasteries of Kucha and Karasahr. Most surviving manuscripts date from the eighth century; the oldest carbon-dated one, a Tocharian B Vinaya text, falls between AD 394 and 473. They were written on palm leaves, wooden tablets and imported Chinese paper, and survive only because the Tarim Basin is one of the driest places on earth.",
       "The corpus is unexpectedly varied for a monastic archive: alongside Buddhist and Manichaean scripture there are monastery accounts, commercial documents, caravan permits, medical and magical texts, and a single love poem. Its most distinctive feature is a set of eleven extra characters called Fremdzeichen, duplicating standard consonants but carrying an inherent 'ä' vowel, a solution to Tocharian phonology found in no other Brahmic script. The script appears to have died out after AD 840, when the Uyghurs were driven from Mongolia into the Tarim Basin; Tocharian texts survive in Uyghur translation, which is how we know the transition happened.",
     ],
     facts: [
@@ -50,9 +50,9 @@ export const expansionScriptsB: ScriptNode[] = [
     typology: "abugida",
     direction: "ltr",
     status: "revived",
-    yearStart: 568,
+    yearStart: 1100,
     yearEnd: null,
-    period: "c. AD 568 – 1700s, revived from 1980",
+    period: "c. 11th–12th century AD – 1700s, revived from 1980",
     region: "Manipur and Assam, India",
     iso: "Mtei",
     users: "~1.8 million",
@@ -63,7 +63,7 @@ export const expansionScriptsB: ScriptNode[] = [
     tagline:
       "Every letter is named after a part of the human body, and the whole script was brought back from disuse by act of legislature.",
     detail: [
-      "Meitei Mayek is first known from the Yumbanlol copper plates, composed between AD 568 and 658, and from coins issued by the Meitei kings Ura Konthouba and Ayangba, now in the Mutua Museum at Imphal. It remained in use until the eighteenth century, when Vaishnavite influence and later colonial administration displaced it in favour of the Bengali script, and for roughly two hundred years Manipuri was written in a script belonging to a different branch of the family.",
+      "Tradition traces Meitei Mayek to the Yumbanlol copper plates, dated to AD 568 to 658, and to coins issued by the Meitei kings Ura Konthouba and Ayangba, now in the Mutua Museum at Imphal. The 2007 Unicode encoding proposal dates its earliest use to the 11th or 12th century. It remained in use until the eighteenth century, when Vaishnavite influence and later colonial administration displaced it in favour of the Bengali script, and for roughly two hundred years Manipuri was written in a script belonging to a different branch of the family.",
       "Its origin is genuinely disputed. Some authorities derive it directly from Gupta Brahmi; Unicode and several others place it within the Tibetan group of scripts, itself Gupta-derived through the Kutila tradition. The revival is unusually well documented: a modernised orthography was approved for schools in 1980, the script was encoded in Unicode 5.2 in October 2009, the Manipur Official Language (Amendment) Act of 2021 made it co-official with Bengali, and in a joint agreement of 2022 the Meitei-language press switched over on 15 January 2023.",
     ],
     facts: [
