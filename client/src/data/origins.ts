@@ -797,8 +797,8 @@ export const originRecords: OriginRecord[] = [
     "longitude": 103,
     "precision": "region",
     "label": "Lan Xang region",
-    "note": "Developed from the Thai tradition in Lan Xang.",
-    "source": "https://en.wikipedia.org/wiki/Lao_script"
+    "note": "Lao writing developed in Lan Xang from Sukhothai-derived models, chiefly the Fak Kham script of Lan Na; the Tha Khaek stele of 1494 already shows a distinct Lao form. A regional point, not a single site.",
+    "source": "https://doi.org/10.15021/00002575"
   },
   {
     "id": "mon-burmese",

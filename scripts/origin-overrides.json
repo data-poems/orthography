@@ -34,5 +34,14 @@
     "origin_label": "Kartli (Iberia), eastern Georgia",
     "origin_note": "The script is generally linked to the Christianization of Iberia/Kartli before its fifth-century attestations; exact origin and authorship remain contested, so this is a regional attribution.",
     "source_url": "https://en.wikipedia.org/wiki/Georgian_scripts"
+  },
+  {
+    "id": "lao",
+    "latitude": 18,
+    "longitude": 103,
+    "precision": "region",
+    "origin_label": "Lan Xang region",
+    "origin_note": "Lao writing developed in Lan Xang from Sukhothai-derived models, chiefly the Fak Kham script of Lan Na; the Tha Khaek stele of 1494 already shows a distinct Lao form. A regional point, not a single site.",
+    "source_url": "https://doi.org/10.15021/00002575"
   }
 ]
