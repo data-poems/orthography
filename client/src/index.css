@@ -505,10 +505,14 @@
 }
 
 /**
- * Two scripts have no Google Fonts webfont, so their specimens are self-hosted
- * from the Noto project, subset to the codepoints this atlas actually shows.
- * Without these, Tangut and Old Uyghur render as tofu on every device that
- * lacks system coverage — which is nearly all of them.
+ * Some scripts have no Google Fonts webfont, so their specimens are self-hosted,
+ * subset to the codepoints this atlas actually shows. Tangut and Old Uyghur come
+ * from the Noto project. Tulu-Tigalari has no Noto font yet, so it uses Mallige
+ * Unicode (SIL OFL).
+ * Jigmo2 (CC0) supplies only the two rare Han ideographs in the Chu Nom and
+ * Sawndip names, which no Noto CJK webfont covers.
+ * Without these, the specimens render as tofu on every device that lacks system
+ * coverage — which is nearly all of them.
  */
 @font-face {
   font-family: "Noto Serif Tangut";
@@ -518,6 +522,34 @@
 @font-face {
   font-family: "Noto Serif Old Uyghur";
   src: url("./assets/fonts/olduyghur.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mallige Unicode";
+  src: url("./assets/fonts/tigalari.woff2") format("woff2");
+  unicode-range: U+11380-113FF;
+  font-display: swap;
+}
+/* The "Inventory" families carry a script's whole block for the
+ * character-inventory grid only (see CharacterInventory.tsx); specimens and
+ * tree labels keep the small subsets above, so the large files download only
+ * when an inventory shows those characters. */
+@font-face {
+  font-family: "Noto Serif Tangut Inventory";
+  src: url("./assets/fonts/tangut-full.woff2") format("woff2");
+  unicode-range: U+16FE0, U+17000-18AFF, U+18D00-18D7F;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mallige Unicode Inventory";
+  src: url("./assets/fonts/tigalari-full.woff2") format("woff2");
+  unicode-range: U+11380-113FF;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jigmo2";
+  src: url("./assets/fonts/jigmo-han-ext.woff2") format("woff2");
+  unicode-range: U+21A38, U+2DA21;
   font-display: swap;
 }
 
@@ -544,3 +576,158 @@
 [data-theme="midnight"] .rail-btn:hover { color: var(--rubric); background: #1a2541; }
 .theme-switch { position: fixed; bottom: 12px; right: 16px; z-index: 20; min-height: 44px; padding: 8px 12px; background: var(--vellum); color: var(--ink-mid); border: 1px solid var(--border); font: 12px var(--font-mono); }
 [data-bare] .theme-switch { display: none; }
+
+/* ── Plate IV: origins atlas ──────────────────────────────────────── */
+.origin-frame {
+  background:
+    radial-gradient(ellipse at 30% 20%, oklch(0.96 0.016 84 / 0.9), transparent 60%),
+    var(--vellum);
+}
+[data-theme="midnight"] .origin-frame { background: transparent; }
+.origin-mark-button {
+  pointer-events: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.origin-mark-button:focus-visible {
+  outline: 2px solid var(--rubric);
+  outline-offset: 0;
+}
+.origin-tool-text {
+  min-height: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.origin-legend {
+  border: 1px solid var(--border);
+  background: oklch(0.945 0.018 82 / 0.94);
+  padding: 0.5rem 0.75rem 0.55rem;
+  backdrop-filter: blur(3px);
+}
+.origin-overlay-caption {
+  border: 1px solid var(--border);
+  background: oklch(0.945 0.018 82 / 0.94);
+  padding: 0.3rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+}
+.origin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.75rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+}
+.origin-chip:hover { color: var(--rubric); border-color: var(--border); }
+.origin-chip.is-off { opacity: 0.6; text-decoration: line-through; }
+.origin-row {
+  border-left: 2px solid transparent;
+  transition: background 120ms var(--ease-out);
+}
+.origin-row:hover { background: oklch(0.512 0.176 32 / 0.05); }
+.origin-row.is-selected { border-left-color: var(--rubric); background: oklch(0.512 0.176 32 / 0.07); }
+.origin-row.is-future { color: var(--ink-faint); }
+.origin-row:focus-visible { outline-offset: -2px; }
+.origin-facts {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  gap: 0.25rem 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+.origin-facts dt {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding-top: 0.2rem;
+}
+.origin-chain { display: flex; flex-direction: column; gap: 0.15rem; }
+.origin-chain li { position: relative; padding-left: 0.9rem; line-height: 1.3; }
+.origin-chain li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.15rem;
+  bottom: -0.3rem;
+  width: 1px;
+  background: oklch(0.28 0.022 55 / 0.3);
+}
+.origin-chain li:last-child::before { bottom: 0.6rem; }
+.origin-chain-edge {
+  display: block;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+.origin-chain-link {
+  font-size: 0.95rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+  min-height: 1.5rem;
+}
+.origin-chain-link:hover { color: var(--rubric); border-bottom-color: var(--rubric); }
+.origin-toggle {
+  min-height: 2rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  background: var(--vellum);
+}
+.origin-toggle:hover { color: var(--rubric); border-color: var(--rubric); }
+.origin-toggle.is-on { color: var(--vellum); background: var(--ink); border-color: var(--ink); }
+.origin-play:hover { border-color: var(--rubric); }
+.origin-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.5rem;
+  margin-top: -0.4rem;
+  background: transparent;
+}
+.origin-range::-webkit-slider-runnable-track { height: 2px; background: oklch(0.28 0.022 55 / 0.35); }
+.origin-range::-moz-range-track { height: 2px; background: oklch(0.28 0.022 55 / 0.35); }
+.origin-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 22px;
+  margin-top: -10px;
+  border: 1.5px solid var(--rubric);
+  background: var(--vellum);
+  border-radius: 1px;
+}
+.origin-range::-moz-range-thumb {
+  width: 12px;
+  height: 20px;
+  border: 1.5px solid var(--rubric);
+  background: var(--vellum);
+  border-radius: 1px;
+}
+.origin-range:focus-visible { outline: 2px solid var(--rubric); outline-offset: 2px; }
+.origin-table th, .origin-table td { padding: 0.25rem 0.5rem; border-bottom: 1px solid oklch(0.79 0.026 74 / 0.6); vertical-align: top; }
+.origin-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  position: sticky;
+  top: 0;
+  background: var(--vellum);
+}

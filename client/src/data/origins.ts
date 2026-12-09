@@ -595,12 +595,12 @@ export const originRecords: OriginRecord[] = [
   },
   {
     "id": "braille",
-    "latitude": 48.8926,
-    "longitude": 2.7965,
+    "latitude": 48.8477,
+    "longitude": 2.3524,
     "precision": "site",
-    "label": "Coupvray, France",
-    "note": "Louis Braille devised the six-dot tactile writing system in Coupvray during the 1820s.",
-    "source": "https://en.wikipedia.org/wiki/Braille"
+    "label": "Royal Institute for Blind Youth, Paris",
+    "note": "Louis Braille, born in Coupvray, developed the six-dot system as a pupil of the Institution Royale des Jeunes Aveugles, which from 1816 to 1843 occupied the former Saint-Firmin seminary on rue Saint-Victor; a plaque at 2 rue des Écoles marks the site. He had a first version by 1824, at fifteen.",
+    "source": "https://www.loc.gov/exhibits/louis-braille/overview.html"
   },
   {
     "id": "brahmi",
@@ -797,8 +797,8 @@ export const originRecords: OriginRecord[] = [
     "longitude": 103,
     "precision": "region",
     "label": "Lan Xang region",
-    "note": "Developed from the Thai tradition in Lan Xang.",
-    "source": "https://en.wikipedia.org/wiki/Lao_script"
+    "note": "Lao writing developed in Lan Xang from Sukhothai-derived models, chiefly the Fak Kham script of Lan Na; the Tha Khaek stele of 1494 already shows a distinct Lao form. A regional point, not a single site.",
+    "source": "https://doi.org/10.15021/00002575"
   },
   {
     "id": "mon-burmese",
@@ -1081,12 +1081,12 @@ export const originRecords: OriginRecord[] = [
   },
   {
     "id": "nko",
-    "latitude": 10.38,
-    "longitude": -9.31,
+    "latitude": 5.35,
+    "longitude": -3.88,
     "precision": "site",
-    "label": "Kankan, Guinea",
-    "note": "Site-level attribution; Solomana Kanté finalized and introduced N’Ko in Kankan after devising it in Côte d’Ivoire.",
-    "source": "https://en.wikipedia.org/wiki/N%27Ko_script"
+    "label": "Bingerville, Côte d'Ivoire",
+    "note": "Solomana Kanté devised N’Ko at Bingerville, where the alphabet first appeared on 14 April 1949; he later took it home to Kankan, Guinea, where it spread.",
+    "source": "https://doi.org/10.2307/3172028"
   },
   {
     "id": "adlam",

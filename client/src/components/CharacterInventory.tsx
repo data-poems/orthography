@@ -27,6 +27,15 @@ const GROUP_ORDER = [
   "other",
 ];
 
+/**
+ * Fonts used only by the inventory grid, ahead of the record's own stack. Each
+ * @font-face is limited by unicode-range, so a file is fetched only when a cell
+ * from its range renders: readers who never open an inventory never download
+ * them. The specimen fonts for Tangut and Tulu-Tigalari are tiny subsets of the
+ * characters the atlas shows; the full repertoires live here.
+ */
+const INVENTORY_FONTS = '"Noto Serif Tangut Inventory", "Mallige Unicode Inventory"';
+
 function codepoint(cp: number) {
   return `U+${cp.toString(16).toUpperCase().padStart(cp > 0xffff ? 6 : 4, "0")}`;
 }
@@ -36,8 +45,9 @@ function CharacterCell({ cp, font }: { cp: number; font: string }) {
   return (
     <div
       className="group relative flex aspect-square min-h-10 items-center justify-center border-b border-r border-border/85 bg-[oklch(1_0_0/0.16)] px-1 text-center transition-colors hover:z-10 hover:bg-[var(--rubric-pale)]"
-      title={`${codepoint(cp)} · ${glyph}`}
-      aria-label={codepoint(cp)}>
+      role="listitem"
+      title={`${codepoint(cp)} · ${glyph}`}>
+      <span className="sr-only">{codepoint(cp)}</span>
       <span
         aria-hidden
         className="max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-[1.16rem] leading-none group-hover:text-[var(--rubric)]"
@@ -73,7 +83,7 @@ function InventoryGroup({
           {characters.length.toLocaleString()}
         </span>
       </div>
-      <div className="grid grid-cols-8 border-l border-t border-border sm:grid-cols-10">
+      <div role="list" className="grid grid-cols-8 border-l border-t border-border sm:grid-cols-10">
         {visible.map((cp) => (
           <CharacterCell key={cp} cp={cp} font={font} />
         ))}
@@ -106,9 +116,10 @@ export default function CharacterInventory({
   useEffect(() => {
     if (!open || inventory !== undefined) return;
     let cancelled = false;
-    // This 2.7 MB Unicode-derived sheet is deliberately a separate Vite chunk;
-    // a reader who only follows the tree never pays to download the world's
-    // ideographs. It is fetched only when the accordion opens.
+    // This Unicode-derived sheet (3.0 MB of source; a 1.7 MB chunk, 0.54 MB
+    // gzipped) is deliberately a separate Vite chunk; a reader who only
+    // follows the tree never pays to download the world's ideographs. It is
+    // fetched only when the accordion opens.
     import("@/data/inventories").then(({ inventories }) => {
       if (!cancelled) setInventory(inventories[scriptId] ?? null);
     });
@@ -168,13 +179,13 @@ export default function CharacterInventory({
                 in codepoint order. Hover a cell for its Unicode value. Large charts
                 reveal progressively so the leaf remains usable.
               </p>
-              <div style={{ fontFamily: fontHint ?? "serif" }}>
+              <div style={{ fontFamily: `${INVENTORY_FONTS}, ${fontHint ?? "serif"}` }}>
                 {groups.map(([group, characters]) => (
                   <InventoryGroup
                     key={group}
                     group={group}
                     characters={characters}
-                    font={fontHint ?? "serif"}
+                    font={`${INVENTORY_FONTS}, ${fontHint ?? "serif"}`}
                   />
                 ))}
               </div>

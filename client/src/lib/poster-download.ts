@@ -1,5 +1,7 @@
 import tangutFontUrl from "@/assets/fonts/tangut.woff2?url";
 import oldUyghurFontUrl from "@/assets/fonts/olduyghur.woff2?url";
+import tigalariFontUrl from "@/assets/fonts/tigalari.woff2?url";
+import jigmoFontUrl from "@/assets/fonts/jigmo-han-ext.woff2?url";
 
 /**
  * Render Plate II into a single downloadable PDF broadside.
@@ -51,6 +53,8 @@ export async function downloadPosterPdf(element: HTMLElement) {
     style.textContent = `
       @font-face { font-family:"Noto Serif Tangut"; src:url("${tangutFontUrl}") format("woff2"); }
       @font-face { font-family:"Noto Serif Old Uyghur"; src:url("${oldUyghurFontUrl}") format("woff2"); }
+      @font-face { font-family:"Mallige Unicode"; src:url("${tigalariFontUrl}") format("woff2"); unicode-range:U+11380-113FF; }
+      @font-face { font-family:"Jigmo2"; src:url("${jigmoFontUrl}") format("woff2"); unicode-range:U+21A38, U+2DA21; }
       * { box-sizing:border-box; }
       html, body { margin:0; width:1500px; background:#f4ede2; color:#493a31; }
       body { padding:54px; font-family:"EB Garamond", Georgia, serif; }
