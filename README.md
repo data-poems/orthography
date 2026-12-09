@@ -78,7 +78,6 @@ Records include source links; the geographic and transmission policies explain h
 
 Open questions in the current data:
 
-- Chakma is dated from AD 500, but its parent, Burmese, starts around 1000, and no source found so far supports 500.
 - Lao's parent is recorded as Khmer, while its own map note and route give Thai.
 - N'Ko is placed at Kankan, though Oyler places its creation at Bingerville. Braille is placed at Coupvray, though its own text says it was made in Paris.
 - Tulu-Tigalari has no webfont, so most browsers show its specimen as empty boxes.

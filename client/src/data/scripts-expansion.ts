@@ -288,9 +288,9 @@ export const expansionScripts: ScriptNode[] = [
     typology: "abugida",
     direction: "ltr",
     status: "living",
-    yearStart: 500,
+    yearStart: 1250,
     yearEnd: null,
-    period: "from c. AD 500",
+    period: "from c. 13th century (estimated)",
     region: "Chittagong Hill Tracts (Bangladesh) and Northeastern India (Mizoram, Tripura, Assam, Arunachal Pradesh)",
     iso: "Cakm",
     users: "~300,000 to 600,000",
@@ -300,7 +300,7 @@ export const expansionScripts: ScriptNode[] = [
     fontHint: "'Noto Sans Chakma', serif",
     tagline: "An indigenous Brahmic abugida of Bangladesh and Northeast India, notable for its inherent long 'ā' vowel and recent digital revitalization.",
     detail: [
-      "The Chakma script, also known as Ajhā Pāṭh, traces its origins to the Brahmic family of scripts, specifically evolving from the Burmese script which was ultimately derived from Pallava. Scholars suggest that Proto-Chakma developed around the 6th century CE, followed by Old Chakma in the 8th century CE. During the 11th to 15th centuries, Classical Literary Chakma was widely used. Historically, the script was preserved by the Boidyos (village medicine men) who used it to record traditional medicinal practices, folk music, epic poems, and Buddhist teachings on palm leaves. A notable example of its historical use is the 1940 manuscript \"Laldighir Pare Sagoto Badha Ghat,\" which includes a Chakma folk-tale written on palm leaves.",
+      "The Chakma script, also known as Ajhā Pāṭh, is a Brahmic abugida closely related to the Burmese script, which was itself derived from Pallava; its Unicode proposal adopted the Myanmar encoding model because of that close relationship. Chakma communities are thought to have lived in Arakan before moving into the Chittagong hills in the fourteenth century, and the script probably took shape from Mon or Burmese models there, by about the thirteenth century. No early dated Chakma manuscripts are known, so that date is an estimate, and the earlier dates sometimes given, back to the sixth century, have no dated evidence behind them. Historically, the script was preserved by the Boidyos (village medicine men) who used it to record traditional medicinal practices, folk music, epic poems, and Buddhist teachings on palm leaves. A notable example of its historical use is the 1940 manuscript \"Laldighir Pare Sagoto Badha Ghat,\" which includes a Chakma folk-tale written on palm leaves.",
       "In recent times, the script faced a decline as many Chakma speakers shifted to using the Bengali or Latin alphabets for writing. However, the 20th and 21st centuries have seen significant revitalization efforts. In 2001, an orthographic reform was recommended in the book \"Cāṅmā pattham pāt\" to standardize conjuncts. The script was added to the Unicode Standard in 2012, enabling digital communication. Today, the Chakma language and script are taught in numerous government and private schools across Bangladesh and Indian states like Mizoram and Tripura, with organizations like Changma Sahitya Bah actively promoting literacy among the youth.",
     ],
     facts: [
