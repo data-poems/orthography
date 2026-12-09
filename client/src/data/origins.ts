@@ -595,12 +595,12 @@ export const originRecords: OriginRecord[] = [
   },
   {
     "id": "braille",
-    "latitude": 48.8926,
-    "longitude": 2.7965,
+    "latitude": 48.8477,
+    "longitude": 2.3524,
     "precision": "site",
-    "label": "Coupvray, France",
-    "note": "Louis Braille devised the six-dot tactile writing system in Coupvray during the 1820s.",
-    "source": "https://en.wikipedia.org/wiki/Braille"
+    "label": "Royal Institute for Blind Youth, Paris",
+    "note": "Louis Braille, born in Coupvray, developed the six-dot system as a pupil of the Institution Royale des Jeunes Aveugles, which from 1816 to 1843 occupied the former Saint-Firmin seminary on rue Saint-Victor; a plaque at 2 rue des Écoles marks the site. He had a first version by 1824, at fifteen.",
+    "source": "https://www.loc.gov/exhibits/louis-braille/overview.html"
   },
   {
     "id": "brahmi",

@@ -52,5 +52,14 @@
     "origin_label": "Bingerville, Côte d'Ivoire",
     "origin_note": "Solomana Kanté devised N’Ko at Bingerville, where the alphabet first appeared on 14 April 1949; he later took it home to Kankan, Guinea, where it spread.",
     "source_url": "https://doi.org/10.2307/3172028"
+  },
+  {
+    "id": "braille",
+    "latitude": 48.8477,
+    "longitude": 2.3524,
+    "precision": "site",
+    "origin_label": "Royal Institute for Blind Youth, Paris",
+    "origin_note": "Louis Braille, born in Coupvray, developed the six-dot system as a pupil of the Institution Royale des Jeunes Aveugles, which from 1816 to 1843 occupied the former Saint-Firmin seminary on rue Saint-Victor; a plaque at 2 rue des Écoles marks the site. He had a first version by 1824, at fifteen.",
+    "source_url": "https://www.loc.gov/exhibits/louis-braille/overview.html"
   }
 ]
