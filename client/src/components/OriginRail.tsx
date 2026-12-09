@@ -208,7 +208,6 @@ export const OriginResults = forwardRef<
           data-row={entry.id}
           tabIndex={entry.id === current ? 0 : -1}
           aria-current={selected ? "true" : undefined}
-          aria-label={`${entry.node.name}, ${formatYear(entry.start)}, ${familyLabels[entry.family]}, ${precisionWords[entry.precision].short.toLowerCase()}${note ? `, ${note}` : ""}`}
           onClick={() => onSelect(entry.id)}
           onFocus={() => setRovingId(entry.id)}
           onKeyDown={(event) => onKey(event, entry.id)}
@@ -224,7 +223,10 @@ export const OriginResults = forwardRef<
                 {familyLabels[entry.family]} · {precisionWords[entry.precision].short.toLowerCase()}
               </span>
               {state !== "in-use" && (
-                <span className="shrink-0 italic">{state === "future" ? "not yet" : "out of use"}</span>
+                <span className="shrink-0 italic">
+                  {state === "future" ? "not yet" : "out of use"}
+                  {note && <span className="sr-only"> ({note})</span>}
+                </span>
               )}
             </span>
           </span>

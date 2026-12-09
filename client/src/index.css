@@ -594,19 +594,10 @@
   outline: 2px solid var(--rubric);
   outline-offset: 0;
 }
-.origin-tool-text {
-  min-height: 2rem;
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.origin-yearbar {
+  background: linear-gradient(to top, oklch(0.945 0.018 82 / 0.94) 62%, oklch(0.945 0.018 82 / 0));
 }
-.origin-legend {
-  border: 1px solid var(--border);
-  background: oklch(0.945 0.018 82 / 0.94);
-  padding: 0.5rem 0.75rem 0.55rem;
-  backdrop-filter: blur(3px);
-}
+[data-theme="midnight"] .origin-yearbar { background: linear-gradient(to top, #0b1126f0 62%, #0b112600); }
 .origin-overlay-caption {
   border: 1px solid var(--border);
   background: oklch(0.945 0.018 82 / 0.94);
