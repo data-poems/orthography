@@ -4,7 +4,7 @@ Routes on Plate IV are **not migration tracks, political borders, or claims abou
 
 Every route has one of three statuses. **Attested transmission** is used where the relationship and corridor are well documented in the historical record. **Probable transmission** is used where the atlas already records a likely descent but specialists dispute a direct mechanism or a precise corridor. **Cultural adaptation** is used where a recipient writing practice was developed through an external script tradition, without pretending that the line is a literal journey made by a single alphabet.
 
-The map will begin with a small, readable register of twelve high-consequence routes rather than draw every genealogical edge. A route joins the historical points used by the origin map, but is visibly curved and labelled in its annotation; it is a schematic historical corridor, not a measured road. Route dates identify the earliest relevant adoption or development period, not a duration of travel.
+The map keeps a small, readable register of ten high-consequence routes rather than drawing every genealogical edge. A route joins the historical points used by the origin map, but is visibly curved and labelled in its annotation; it is a schematic historical corridor, not a measured road. Route dates identify the earliest relevant adoption or development period, not a duration of travel.
 
 | Route | Status | Historical claim | Primary framing source |
 |---|---|---|---|

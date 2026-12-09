@@ -92,11 +92,11 @@ export const independentScripts: ScriptNode[] = [
     fontHint: "'Noto Sans NKo', sans-serif",
     tagline: "Created in 1949 for the Manding languages, and spread by grassroots literacy campaigns.",
     detail: [
-      "Solomana Kanté created N'Ko in 1949 in Côte d'Ivoire, reportedly in response to a Lebanese author's claim that African languages were unwritable and therefore primitive. The name means 'I say' in all Manding varieties. It is a true alphabet written right to left, with seven vowels, nineteen consonants, and full marking of tone — essential for Manding and poorly handled by Latin orthographies.",
+      "Solomana Kanté, of Kankan in Guinea, created N'Ko in 1949 at Bingerville, Côte d'Ivoire, and later took it home to Kankan; it was reportedly a response to a Lebanese author's claim that African languages were unwritable and therefore primitive. The name means 'I say' in all Manding varieties. It is a true alphabet written right to left, with seven vowels, nineteen consonants, and full marking of tone — essential for Manding and poorly handled by Latin orthographies.",
       "Kanté and his followers built a literature from nothing: textbooks, a dictionary, translations of the Qur'an, works on history, medicine and astronomy. The script spread through informal networks rather than state schooling and remains vigorous in Guinea and Mali, with newspapers, websites and a substantial publishing effort. It is one of the most successful modern script inventions anywhere.",
     ],
     facts: [
-      { label: "Created", value: "1949, by Solomana Kanté" },
+      { label: "Created", value: "1949, by Solomana Kanté, at Bingerville" },
       { label: "Tone", value: "fully marked, unlike Latin orthographies for Manding" },
     ],
     source: "https://en.wikipedia.org/wiki/N%27Ko_script",
