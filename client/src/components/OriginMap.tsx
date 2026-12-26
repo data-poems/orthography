@@ -495,40 +495,35 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
     const corridorPaths: { id: string; path: Path2D }[] = [];
     if (showCorridors) {
       transmissionRoutes.forEach((route, routeIndex) => {
-        if (!corridorEvidence.has(route.evidence)) return;
-        const path = new Path2D();
-        let drawn = false;
-        for (const chain of [route.stops, ...(route.branches ?? [])]) {
-          for (let index = 1; index < chain.length; index++) {
-            const from = atlasById.get(chain[index - 1]);
-            const to = atlasById.get(chain[index]);
-            if (!from || !to || from.start > year || to.start > year) continue;
-            const a = anchorOf(from.id);
-            const b = anchorOf(to.id);
-            if (!a || !b) continue;
-            const c = curve(a[0], a[1], b[0], b[1], (routeIndex + index) % 2 ? 0.55 : -0.55);
-            path.moveTo(a[0], a[1]);
-            path.quadraticCurveTo(c.cx, c.cy, b[0], b[1]);
-            drawn = true;
+        route.segments.forEach((segment, index) => {
+          if (!segment.evidence || !corridorEvidence.has(segment.evidence)) return;
+          const from = atlasById.get(segment.start);
+          const to = atlasById.get(segment.end);
+          if (!from || !to || from.start > year || to.start > year) return;
+          const a = anchorOf(from.id);
+          const b = anchorOf(to.id);
+          if (!a || !b) return;
+          const path = new Path2D();
+          const c = curve(a[0], a[1], b[0], b[1], (routeIndex + index) % 2 ? -0.55 : 0.55);
+          path.moveTo(a[0], a[1]);
+          path.quadraticCurveTo(c.cx, c.cy, b[0], b[1]);
+          corridorPaths.push({ id: route.id, path });
+          const active = activeCorridorId === route.id;
+          context.save();
+          context.setLineDash(corridorDash[segment.evidence]);
+          context.lineCap = "round";
+          context.lineWidth = active ? 2.4 : 1.4;
+          if (midnight) {
+            context.shadowColor = "rgba(140, 170, 240, 0.6)";
+            context.shadowBlur = 5;
+            context.strokeStyle = active ? palette.rubric : "rgba(170, 190, 240, 0.42)";
+          } else {
+            context.strokeStyle = active ? palette.rubric : alpha("#5e4f43", 0.62);
           }
-        }
-        if (!drawn) return;
-        corridorPaths.push({ id: route.id, path });
-        const active = activeCorridorId === route.id;
-        context.save();
-        context.setLineDash(corridorDash[route.evidence]);
-        context.lineCap = "round";
-        context.lineWidth = active ? 2.4 : 1.4;
-        if (midnight) {
-          context.shadowColor = "rgba(140, 170, 240, 0.6)";
-          context.shadowBlur = 5;
-          context.strokeStyle = active ? palette.rubric : "rgba(170, 190, 240, 0.42)";
-        } else {
-          context.strokeStyle = active ? palette.rubric : alpha("#5e4f43", 0.62);
-        }
-        if (showAncestry && selectedId && !active) context.globalAlpha = 0.3;
-        context.stroke(path);
-        context.restore();
+          if (showAncestry && selectedId && !active) context.globalAlpha = 0.3;
+          context.stroke(path);
+          context.restore();
+        });
       });
     }
     corridorPathsRef.current = corridorPaths;

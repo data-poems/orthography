@@ -144,8 +144,7 @@ export default function OriginHelp({
 
           <Section title="Corridors">
             <p className="text-[14px] text-[var(--ink-mid)]">
-              Ten curated transmission claims, drawn solid, dashed or dotted by evidence. Turn a kind off here, or
-              open one to read its source.
+              Each line has its own evidence. Filter the lines by type, or open a corridor to read the sources for all its comparisons.
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {evidenceOptions.map((option) => (
@@ -165,7 +164,7 @@ export default function OriginHelp({
             </div>
             <ul className="mt-2 flex flex-col">
               {transmissionRoutes
-                .filter((route) => corridorEvidence.has(route.evidence))
+                .filter((route) => route.evidence.some((kind) => corridorEvidence.has(kind)))
                 .map((route) => (
                   <li key={route.id}>
                     <button
@@ -176,7 +175,7 @@ export default function OriginHelp({
                       {route.label}
                     </button>
                     <span className="caption-tight ml-1.5 text-[9px] text-[var(--ink-faint)]">
-                      {evidenceOptions.find((option) => option.id === route.evidence)?.label}
+                      {evidenceOptions.filter((option) => route.evidence.includes(option.id) && corridorEvidence.has(option.id)).map((option) => option.label).join(" + ")}
                     </span>
                   </li>
                 ))}

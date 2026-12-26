@@ -1,26 +1,25 @@
-# Historical transmission routes: evidence policy
+# Historical transmission routes
 
-Routes on Plate IV are **not migration tracks, political borders, or claims about cultural ownership**. They are deliberately sparse visual summaries of a documented writing-system adoption, adaptation, or transmission corridor between two historical origin records already in the atlas.
+Plate IV groups 21 comparisons into ten corridors. Each comparison has a [source, claim and pair of reference points](../client/src/data/segmentEvidence.ts). A point may mark a documented site, a region or a much broader area. An inscription can show that someone used a script at a site while leaving its origin and the path of transmission unknown.
 
-Every route has one of three statuses. **Attested transmission** is used where the relationship and corridor are well documented in the historical record. **Probable transmission** is used where the atlas already records a likely descent but specialists dispute a direct mechanism or a precise corridor. **Cultural adaptation** is used where a recipient writing practice was developed through an external script tradition, without pretending that the line is a literal journey made by a single alphabet.
+## How to read a line
 
-The map keeps a small, readable register of ten high-consequence routes rather than drawing every genealogical edge. A route joins the historical points used by the origin map, but is visibly curved and labelled in its annotation; it is a schematic historical corridor, not a measured road. Route dates identify the earliest relevant adoption or development period, not a duration of travel.
+| Mark | Meaning |
+|---|---|
+| Solid | The record supports transmission of a writing tradition. The point of contact or exact date may still be unknown. |
+| Dashed | A proposed relationship leaves open a competing account or a disputed intermediary. |
+| Dotted | A community adapted an earlier tradition to its own writing practices. |
+| Caption only | The comparison is informative, but drawing a line would imply more than the evidence supports. |
 
-| Route | Status | Historical claim | Primary framing source |
-|---|---|---|---|
-| Phoenician → Greek | Attested transmission | Greek adoption and adaptation in early Archaic Greece, probably through Euboean contact. | [History of the Greek alphabet](https://en.wikipedia.org/wiki/History_of_the_Greek_alphabet) |
-| Greek → Old Italic → Latin | Attested transmission | Western/Euboean Greek moved through Italy; Etruscan adaptation underlies Latin. | [History of the Greek alphabet](https://en.wikipedia.org/wiki/History_of_the_Greek_alphabet) |
-| Phoenician → Aramaic | Attested transmission | Alphabetic writing spread in the Near East through Phoenician and Aramaic lingua-franca use. | [Cambridge, 2008](https://doi.org/10.1177/0392192108090738) |
-| Aramaic → Nabataean → Arabic | Attested transmission | A sequence already represented by the atlas’s historical descent edges. | [Arabic script](https://en.wikipedia.org/wiki/Arabic_script) |
-| Aramaic → Brahmi | Probable transmission | A proposed ancestry, not a settled direct journey; plotted only as a qualified long-range link. | [Brahmi script](https://en.wikipedia.org/wiki/Brahmi_script) |
-| Brahmi → Tibetan | Attested transmission | Tibetan creation draws on Indian models through a documented Indic corridor. | [Tibetan script](https://en.wikipedia.org/wiki/Tibetan_script) |
-| Pallava → Khmer → Thai/Lao | Cultural adaptation | South Indian-derived forms developed through mainland Southeast Asian textual networks. | [Pallava script](https://en.wikipedia.org/wiki/Pallava_script) |
-| Pallava → Kawi → Javanese/Balinese | Cultural adaptation | Indic-derived writing developed through insular Southeast Asian traditions. | [Pallava script](https://en.wikipedia.org/wiki/Pallava_script) |
-| Chinese characters → Korean / Japanese / Vietnamese traditions | Attested transmission | Chinese-character literacy spread across the East Asian textual sphere. | [Unicode 18.0, ch. 18](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-18/); [Cambridge Handbook chapter](https://www.cambridge.org/core/books/cambridge-handbook-of-language-standardization/language-modernization-in-the-chinese-character-cultural-sphere/C78FF061927EEED8A7FA001A4E6710AC) |
-| Sogdian → Old Uyghur → Mongolian | Attested transmission | The Uyghur adaptation of Sogdian and Mongolian adoption through Uyghur scribal practice. | [Old Uyghur script](https://en.wikipedia.org/wiki/Old_Uyghur_script) |
-| Greek → Coptic | Attested transmission | Coptic was created in Egypt from Greek forms supplemented with Demotic signs. | [Coptic alphabet](https://en.wikipedia.org/wiki/Coptic_alphabet) |
-| Greek → Cyrillic | Attested transmission | Early Cyrillic draws directly on Greek writing in the Slavic Christian literary context. | [Cyrillic script](https://en.wikipedia.org/wiki/Cyrillic_script) |
+The map draws 19 connections. Filters operate on each connection separately. The Mediterranean and Near Eastern corridors each include a proposed link alongside documented ones. Turning off proposed links removes those curves. The notes retain the whole comparison and identify filtered links. The year bar independently hides curves until both endpoints have appeared.
 
-The Cambridge overview describes the preservation of linear alphabetic scripts in Aramaic and Phoenician and traces Phoenician influence through Greek, Etruscan, and Latin. It supports the map’s restrained Mediterranean and Near Eastern corridors rather than an indiscriminate web of all possible similarities. Where a tradition fans out, as Chinese characters did to Korea, Japan, and Vietnam, or Kawi did to Javanese and Balinese, the route is drawn as branches from the shared source rather than as one chain, so no line implies a hop between two recipients. The Asian routes use the same evidentiary caution: they mark adoption and adaptation, not a universal or monocausal account of cultural change.
+## How the register handles uncertainty
 
-Plate IV also shows a selected script's **ancestry**, but only when the reader asks for it. Those lines are a separate layer: thin curved hairlines with small end ticks in neutral ink, labeled *Script ancestry · travel paths unknown*. They join a script to its recorded parent and say nothing about a route. A leg that touches a broad or unpinned origin is not drawn; it stays in the dated list in the detail panel. The ten corridors keep their solid, dashed, and dotted strokes, so a transmission claim never looks like a bare genealogical relation.
+- **Mediterranean.** Greek scribes adapted Phoenician letters. The route to Latin probably involved Etruscan intermediaries. [Mnamon on Latin origins](https://mnamon.sns.it/index.php?id=17&lang=en&page=Scrittura)
+- **Near East.** The earliest Aramaic forms closely resemble Phoenician ones. A shared Canaanite model is another explanation. The descent of Nabataean from Aramaic rests on separate evidence. [Mnamon on Aramaic](https://mnamon.sns.it/index.php?id=2&lang=en&page=Scrittura) and [Unicode §10.10.1](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-10/)
+- **Mainland Southeast Asia.** The [K.600 inscription](https://dharmalekha.info/texts/INSCIK00600) attests Old Khmer in Śaka 533. The inscription cannot establish a direct connection from a Pallava site. The map shows only a proposed link from Khmer to Sukhothai in this group. The Thai and Lao note discusses the role of Fak Kham in Lan Na. [Lorrillard on Laos](https://minpaku.repo.nii.ac.jp/record/2583/files/SES74_003.pdf)
+- **Branching traditions.** The Kawi comparisons branch to Javanese and Balinese. The Chinese writing comparisons branch to Korea, Japan and Vietnam. The order of the notes carries no claim that one recipient transmitted writing to another. [Kawi proposal, §§1–2](https://www.unicode.org/L2/L2020/20284r-kawi.pdf)
+
+## Script ancestry
+
+The optional ancestry overlay follows the parent links of the radial tree. A thin curve with end ticks joins two mapped records when each has site or regional precision. A broader or unlocated origin stays in the detail list. Read each link with its confidence label. The disputed Thai link on the Lao record points to the historical Sukhothai connection. The detail note describes the intervening regional tradition.

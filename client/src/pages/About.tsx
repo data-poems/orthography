@@ -108,10 +108,12 @@ export default function About() {
             writing direction, and from Phoenician the tree divides in two. West,
             to the Greeks, who reassigned the letters they had no use for to
             vowels and so produced the first full alphabet; then to Etruscan,
-            Latin, and eventually 2.6 billion users. East, to Aramaic, the
-            administrative script of three successive empires, and from Aramaic
-            to Hebrew, Syriac, Arabic, Mongolian, and — most probably — to Brahmi
-            and the 198 scripts of India and Southeast Asia that descend from it.
+            Latin, and eventually 2.6 billion users. To the east, early Aramaic
+            letters closely resemble Phoenician ones. Some scholars see direct
+            borrowing, others a shared Canaanite model. Aramaic became the
+            administrative script of three successive empires. Its descendants
+            include Hebrew, Syriac and Arabic. Its role in the development of
+            Brahmi remains disputed.
           </p>
 
           <Rubric>Six ways to encode a language</Rubric>

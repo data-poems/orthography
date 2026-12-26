@@ -228,7 +228,7 @@ export default function Origins() {
   useEffect(() => {
     if (!activeCorridorId) return;
     const route = transmissionRoutes.find((candidate) => candidate.id === activeCorridorId);
-    if (!route || !corridorEvidence.has(route.evidence) || !showCorridors) setActiveCorridorId(null);
+    if (!route || !route.evidence.some((kind) => corridorEvidence.has(kind)) || !showCorridors) setActiveCorridorId(null);
   }, [activeCorridorId, corridorEvidence, showCorridors]);
   const activeCorridor = activeCorridorId ? transmissionRoutes.find((route) => route.id === activeCorridorId) : undefined;
 
@@ -346,12 +346,12 @@ export default function Origins() {
   const corridorCard = activeCorridor && (
     <aside
       aria-labelledby="corridor-title"
-      className="absolute z-20 max-w-[20rem] border border-border bg-[var(--vellum)]/95 px-3 py-2.5 shadow-[0_8px_20px_-14px_oklch(0.28_0.022_55/0.55)]"
+      className="absolute z-20 max-h-[55dvh] overflow-y-auto max-w-[20rem] border border-border bg-[var(--vellum)]/95 px-3 py-2.5 shadow-[0_8px_20px_-14px_oklch(0.28_0.022_55/0.55)]"
       style={isPhone ? { left: "0.75rem", right: "0.75rem", bottom: "7.25rem" } : { left: "1.25rem", bottom: "6.25rem" }}>
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="caption text-[9px]">
-            {evidenceLabel[activeCorridor.evidence]} · {activeCorridor.period}
+            {activeCorridor.period}
           </div>
           <h2 id="corridor-title" className="mt-0.5 text-[1.08rem] leading-tight">
             {activeCorridor.label}
@@ -366,13 +366,22 @@ export default function Origins() {
         </button>
       </div>
       <p className="mt-1.5 text-[0.82rem] italic leading-snug text-[var(--ink-mid)]">{activeCorridor.note}</p>
-      <a
-        href={activeCorridor.source}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="caption mt-2 inline-block border-b border-border pb-px text-[9px] hover:border-[var(--rubric)] hover:text-[var(--rubric)]">
-        Corridor source<span className="sr-only"> (opens in a new tab)</span> ↗
-      </a>
+      <p className="mt-2 text-xs">Each curve links two reference points. The notes give their precision and the evidence for the connection.</p>
+      <ul className="mt-2 space-y-2 text-sm">
+        {activeCorridor.segments.map((segment) => (
+          <li key={segment.pair} className="border-t border-border pt-2">
+            <strong>{segment.pair}</strong> ({segment.precision})
+            <p className="text-xs font-medium">
+              {segment.evidence ? evidenceLabel[segment.evidence] : "Comparison only · no curve"}
+              {segment.evidence && !corridorEvidence.has(segment.evidence) && " · filtered out"}
+            </p>
+            <p>{segment.note}</p>
+            <a className="underline" href={segment.url} target="_blank" rel="noopener noreferrer">
+              {segment.source}<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </aside>
   );
 
