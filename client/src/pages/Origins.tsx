@@ -1,3 +1,4 @@
+import { segmentEvidence } from "@/data/segmentEvidence";
 /**
  * Where scripts began: a map of where each script was developed or first
  * securely attested, marked with its own first letter and read through time.
@@ -346,7 +347,7 @@ export default function Origins() {
   const corridorCard = activeCorridor && (
     <aside
       aria-labelledby="corridor-title"
-      className="absolute z-20 max-w-[20rem] border border-border bg-[var(--vellum)]/95 px-3 py-2.5 shadow-[0_8px_20px_-14px_oklch(0.28_0.022_55/0.55)]"
+      className="absolute z-20 max-h-[55dvh] overflow-y-auto max-w-[20rem] border border-border bg-[var(--vellum)]/95 px-3 py-2.5 shadow-[0_8px_20px_-14px_oklch(0.28_0.022_55/0.55)]"
       style={isPhone ? { left: "0.75rem", right: "0.75rem", bottom: "7.25rem" } : { left: "1.25rem", bottom: "6.25rem" }}>
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -366,13 +367,18 @@ export default function Origins() {
         </button>
       </div>
       <p className="mt-1.5 text-[0.82rem] italic leading-snug text-[var(--ink-mid)]">{activeCorridor.note}</p>
-      <a
-        href={activeCorridor.source}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="caption mt-2 inline-block border-b border-border pb-px text-[9px] hover:border-[var(--rubric)] hover:text-[var(--rubric)]">
-        Corridor source<span className="sr-only"> (opens in a new tab)</span> ↗
-      </a>
+      <p className="mt-2 text-xs">Each curve connects reference points. Their precision varies. A curve alone cannot locate a journey.</p>
+      <ul className="mt-2 space-y-2 text-sm">
+        {segmentEvidence[activeCorridor.id].map(segment => (
+          <li key={segment.pair} className="border-t border-border pt-2">
+            <strong>{segment.pair}</strong> ({segment.precision})
+            <p>{segment.note}</p>
+            <a className="underline" href={segment.url} target="_blank" rel="noopener noreferrer">
+              {segment.source}<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </aside>
   );
 
