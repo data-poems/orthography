@@ -417,7 +417,7 @@ export const semiticScripts: ScriptNode[] = [
   {
     id: "nabataean",
     fontHint: "'Noto Sans Nabataean', serif",
-    sample: "𐢀𐢁𐢂",
+    sample: "𐢁𐢃𐢄",
     sampleNote: "Nabataean aleph, beth, gimel.",
     name: "Nabataean",
     parent: "aramaic",

@@ -257,8 +257,8 @@ export default function About() {
             </dl>
           </div>
           <p className="mt-3 text-[12.5px] leading-snug text-[var(--ink-faint)]">
-            This is a curated selection, not a census. Roughly 300 scripts have
-            been encoded in Unicode and the Brahmic family alone accounts for
+            This is a curated selection, not a census. Unicode 17.0 encodes 172
+            scripts and the Brahmic family alone accounts for
             nearly 200 by one survey; the entries here were chosen to show every
             major branch point and every structural type.
           </p>

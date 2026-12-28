@@ -128,7 +128,7 @@ export const expansionScriptsB: ScriptNode[] = [
     users: "~200,000 literate",
     languages: ["Northern Thai", "Tai Lü", "Khün", "Lao", "Pali"],
     sample: "ᨠ ᨡ ᨢ ᨣ ᨤ ᨥ ᨦ",
-    sampleNote: "the wak ka series: ka, kha, kha, ga, gha, ṅa",
+    sampleNote: "the wak ka series: high ka, high kha, high kxa, low ka, low kxa, low kha, nga",
     fontHint: "'Noto Sans Tai Tham', serif",
     tagline:
       "The palm-leaf script of Lan Na, whose rounded letters exist because a straight stroke tears a leaf along its fibres.",

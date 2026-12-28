@@ -104,7 +104,7 @@ export const independentScripts: ScriptNode[] = [
   {
     id: "adlam",
     name: "Adlam",
-    endonym: "𞤄𞤵𞤪𞤨",
+    endonym: "𞤀𞤣𞤤𞤢𞤥",
     parent: "root",
     certainty: "stimulus",
     family: "independent",
