@@ -1,9 +1,7 @@
 import { Link } from "wouter";
 import { scriptById } from "@/data";
 
-import { assetUrl } from "@/lib/asset";
 
-const LOGO = assetUrl("media/writing-mark.svg");
 
 const FOUR = [
   { id: "cuneiform", place: "Mesopotamia", year: "c. 3400 BC" },
@@ -27,8 +25,7 @@ export default function PlateCartouche({
         className="settle pointer-events-auto"
         style={{ ["--delay" as string]: "260ms" }}>
         {/* Wordmark set as the plate's own signature, not a header bar. */}
-        <Link href="/about" className="group mb-3 flex items-center gap-2.5">
-          <img src={LOGO} alt="" className="h-6 w-6 shrink-0" />
+        <Link href="/" className="group mb-3 flex items-center gap-2.5">
           <span
             className="text-[0.72rem] uppercase leading-none group-hover:text-[var(--rubric)]"
             style={{
@@ -92,11 +89,6 @@ export default function PlateCartouche({
           Whether Egypt invented or inherited the idea is still argued. Everything
           on the outer rings was learned from something already written.
         </p>
-        <Link
-          href="/about"
-          className="caption mt-3 inline-flex items-center gap-1.5 border-b border-border pb-0.5 text-[10px] hover:border-[var(--rubric)] hover:text-[var(--rubric)]">
-          Read the essay
-        </Link>
       </div>
     </div>
   );

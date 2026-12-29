@@ -12,6 +12,7 @@ import {
   ancestryOf,
   descendantsOf,
   familyColors,
+  familyLabels,
   scriptById,
   type ScriptNode,
 } from "@/data";
@@ -66,6 +67,42 @@ export default function Dendrogram({
   const layout = useMemo(() => buildLayout(), []);
   const arcs = useMemo(() => influenceArcs(layout.byId), [layout]);
 
+  /**
+   * The rim: one arc per run of neighbouring scripts in the same family, and
+   * one for the scripts invented on their own. The arcs close the circle, so
+   * the eye reads a whole wheel even though one lineage reaches twice as far
+   * out as the rest. Nothing is moved; the arcs only name what is there.
+   */
+  const rim = useMemo(() => {
+    const leaves = layout.nodes
+      .filter((n) => n.terminal)
+      .sort((a, b) => a.angle - b.angle);
+    const runs: { key: string; label: string; color: string; a0: number; a1: number }[] = [];
+    let longest = 0;
+    for (const n of leaves) {
+      if (n.data.name.length > longest) longest = n.data.name.length;
+      const key = n.origin ? "alone" : n.data.family;
+      const half = n.span / 2;
+      const last = runs[runs.length - 1];
+      if (last && last.key === key) {
+        last.a1 = n.angle + half;
+      } else {
+        runs.push({
+          key,
+          label: n.origin ? "Invented independently" : familyLabels[n.data.family],
+          color: n.origin
+            ? "var(--ink-faint)"
+            : `var(--family-${n.data.family}, ${familyColors[n.data.family]})`,
+          a0: n.angle - half,
+          a1: n.angle + half,
+        });
+      }
+    }
+    // Clear of the longest script name, which is set radially outside its dot.
+    const reserve = longest * (compact ? 14.5 : 12) * 0.56 + 36;
+    return { runs, radius: layout.extent + reserve, type: compact ? 84 : 40 };
+  }, [layout, compact]);
+
   const activeId = hoverId ?? selectedId;
   const lineage = useMemo(
     () => new Set(activeId ? ancestryOf(activeId) : []),
@@ -94,13 +131,10 @@ export default function Dendrogram({
 
     const fit = () => {
       const r = svg.getBoundingClientRect();
-      // The plate is radial and the root sits at the origin, so the view is
-      // centred on the origin rather than on the bounding box: centring on the
-      // box would push the root off-centre whenever one side runs longer, which
-      // reads as a broken plate rather than an asymmetric one.
-      const labelPad = compact ? 54 : 148;
-      const reach = layout.extent + labelPad;
-      const scale = Math.min(r.width / (reach * 2), r.height / (reach * 2));
+      // The rim arcs make the tree a whole wheel, so it is fitted and centred
+      // as one: the root in the middle, the family names just outside the rim.
+      const reach = rim.radius + rim.type * 1.5;
+      const scale = Math.min(r.width, r.height) / (reach * 2);
       const cx = 0;
       const cy = 0;
       const t = zoomIdentity
@@ -248,6 +282,63 @@ export default function Dendrogram({
               })}
             </g>
           )}
+
+          {/* The rim: one arc per family, named along the curve. */}
+          <g style={{ pointerEvents: "none" }}>
+            {rim.runs.map((run, i) => {
+              const R = rim.radius;
+              const pad = 0.007;
+              const s = run.a0 + pad;
+              const e = Math.max(run.a1 - pad, s + 0.002);
+              const pt = (ang: number, rad: number) =>
+                `${Math.sin(ang) * rad},${-Math.cos(ang) * rad}`;
+              const big = e - s > Math.PI ? 1 : 0;
+              const mid = (s + e) / 2;
+              // Along the lower half the name runs the other way round, so it
+              // is never upside down.
+              const under = Math.cos(mid) < 0;
+              const T = R + (under ? rim.type * 1.08 : rim.type * 0.42);
+              const named = (e - s) * T > run.label.length * rim.type * 0.5;
+              const solo = run.key === "alone";
+              return (
+                <g key={`${run.key}-${i}`}>
+                  <path
+                    d={`M${pt(s, R)}A${R},${R} 0 ${big} 1 ${pt(e, R)}`}
+                    fill="none"
+                    stroke={run.color}
+                    strokeWidth={solo ? rim.type * 0.1 : rim.type * 0.2}
+                    strokeOpacity={solo ? 0.5 : 0.9}
+                    strokeLinecap="round"
+                  />
+                  {named && (
+                    <>
+                      <path
+                        id={`rim-name-${i}`}
+                        d={
+                          under
+                            ? `M${pt(e, T)}A${T},${T} 0 ${big} 0 ${pt(s, T)}`
+                            : `M${pt(s, T)}A${T},${T} 0 ${big} 1 ${pt(e, T)}`
+                        }
+                        fill="none"
+                      />
+                      <text
+                        style={{
+                          fontFamily: "var(--font-body)",
+                          fontSize: rim.type,
+                          fontWeight: 600,
+                          fill: "var(--ink)",
+                          opacity: solo ? 0.62 : 0.95,
+                        }}>
+                        <textPath href={`#rim-name-${i}`} startOffset="50%" textAnchor="middle">
+                          {run.label}
+                        </textPath>
+                      </text>
+                    </>
+                  )}
+                </g>
+              );
+            })}
+          </g>
 
           {/* Descent lines. */}
           <g fill="none">

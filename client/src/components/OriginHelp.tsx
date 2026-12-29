@@ -24,7 +24,7 @@ export const evidenceOptions: { id: RouteEvidence; label: string; gloss: string;
 type MarkKind = "site" | "region" | "broad" | "hollow" | "hearth" | "cluster";
 
 function MarkSample({ kind }: { kind: MarkKind }) {
-  const ink = "#5e4f43";
+  const ink = "var(--ink-mid)";
   return (
     <svg width="26" height="26" viewBox="-15 -15 30 30" aria-hidden="true" className="shrink-0">
       {kind === "region" && (
@@ -42,8 +42,8 @@ function MarkSample({ kind }: { kind: MarkKind }) {
       )}
       {kind === "cluster" && (
         <>
-          <circle cx="4" cy="2.4" r="8.5" fill="#f4ecdd" stroke={ink} strokeOpacity="0.4" />
-          <circle cx="2" cy="1.2" r="8.5" fill="#f4ecdd" stroke={ink} strokeOpacity="0.4" />
+          <circle cx="4" cy="2.4" r="8.5" fill="var(--vellum)" stroke={ink} strokeOpacity="0.4" />
+          <circle cx="2" cy="1.2" r="8.5" fill="var(--vellum)" stroke={ink} strokeOpacity="0.4" />
         </>
       )}
       {kind === "hearth" && <circle r="13.5" fill="none" stroke={ink} strokeWidth="0.9" opacity="0.6" />}
@@ -51,20 +51,20 @@ function MarkSample({ kind }: { kind: MarkKind }) {
         <>
           <circle
             r="8.5"
-            fill={kind === "hollow" ? "none" : "#fbf6ec"}
+            fill={kind === "hollow" ? "none" : "var(--disc)"}
             stroke={ink}
             strokeWidth={kind === "hollow" ? 1 : 1.4}
             opacity={kind === "hollow" ? 0.6 : 1}
           />
-          <text y="4" textAnchor="middle" fontSize="11" fontFamily="'EB Garamond', serif" fill={ink} opacity={kind === "hollow" ? 0.55 : 1}>
+          <text y="4" textAnchor="middle" fontSize="11" fontFamily="var(--font-body)" fill={ink} opacity={kind === "hollow" ? 0.55 : 1}>
             a
           </text>
         </>
       )}
       {kind === "cluster" && (
         <>
-          <rect x="1" y="-14" width="13" height="10" rx="5" fill="#3b2f27" />
-          <text x="7.5" y="-6.6" textAnchor="middle" fontSize="7" fontFamily="'JetBrains Mono', monospace" fill="#fbf6ec">
+          <rect x="1" y="-14" width="13" height="10" rx="5" fill="var(--ink)" />
+          <text x="7.5" y="-6.6" textAnchor="middle" fontSize="7" fontFamily="var(--font-mono)" fill="var(--disc)">
             9
           </text>
         </>

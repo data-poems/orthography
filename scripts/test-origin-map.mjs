@@ -57,14 +57,15 @@ try {
     let text = "";
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const el = node.parentElement;
-      if (!el || el.closest(".sr-only, [aria-hidden='true'] svg, script, style")) continue;
+      // The shared header is the same on every page and is not part of the map.
+      if (!el || el.closest("header, .sr-only, [aria-hidden='true'] svg, script, style")) continue;
       const box = el.getBoundingClientRect();
       if (!box.width || !box.height || getComputedStyle(el).visibility === "hidden") continue;
       text += node.textContent.trim() + " ";
     }
     return text.replace(/\s+/g, " ").trim();
   });
-  assert(visibleText.length < 160, `Only the title, year axis and marks should show on the map; found: ${visibleText}`);
+  assert(visibleText.length < 160, `Under the header only the year axis and marks should show on the map; found: ${visibleText}`);
 
   // "/" opens search with the field focused.
   await page.keyboard.press("/");

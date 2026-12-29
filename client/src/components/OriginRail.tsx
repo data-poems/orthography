@@ -1,5 +1,5 @@
 /**
- * The rail beside Plate IV's map: search, the list of every script (the
+ * The rail beside Plate III's map: search, the list of every script (the
  * keyboard path to all 164), the detail panel with dated ancestry, and the
  * named "Unpinned" group. Every map mark has its row here.
  */
@@ -45,9 +45,9 @@ export function GlyphChip({
       style={{
         width: size,
         height: size,
-        background: show ? (state === "out-of-use" ? "transparent" : "#fbf6ec") : state === "out-of-use" ? "transparent" : color,
+        background: show ? (state === "out-of-use" ? "transparent" : "var(--disc)") : state === "out-of-use" ? "transparent" : color,
         border: `${precision === "broad" ? "1.5px dashed" : "1.5px solid"} ${color}`,
-        boxShadow: precision === "region" ? `0 0 0 2px #fbf6ec, 0 0 0 3px ${color}` : undefined,
+        boxShadow: precision === "region" ? `0 0 0 2px var(--disc), 0 0 0 3px ${color}` : undefined,
         opacity: state === "future" ? 0.45 : state === "out-of-use" ? 0.75 : 1,
       }}>
       {show && (

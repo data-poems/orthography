@@ -6,8 +6,7 @@ An interactive atlas of **164 documented writing systems**. The project traces p
 |---|---|
 | **Plate I: Radial Genealogy** | A zoomable radial tree; lineage certainty, date filtering, search, and node-level detail. |
 | **Plate II: Specimen Sheet** | A poster-like gallery of 148 Unicode-renderable examples, arrangeable by descent, date, or typology. |
-| **Plate III: Essay** | A companion account of independent invention, descent, orthographic structure, material history, and undeciphered systems. |
-| **Plate IV: Geographic Origins** | A full-screen historical atlas that marks 160 scripts with their own first letter at a documented site, regional centroid, or broad cultural zone, and lists four as unpinned because a single point would overstate the evidence. *Origins by year* runs from 3400 BCE to today: a script appears at its recorded start and turns hollow once it has fallen out of use. Crowded marks collapse into clusters that zoom to their region. Ancestry is listed with dates and certainty, and drawn on the map only on request. A ten-route register separates documented transmission, qualified proposals, and cultural adaptation. Only the title, the year bar and a tool rail sit on the map; search, each script's record, the key and the corridor list open on request. |
+| **Plate III: Geographic Origins** | A full-screen historical atlas that marks 160 scripts with their own first letter at a documented site, regional centroid, or broad cultural zone, and lists four as unpinned because a single point would overstate the evidence. *Origins by year* runs from 3400 BCE to today: a script appears at its recorded start and turns hollow once it has fallen out of use. Crowded marks collapse into clusters that zoom to their region. Ancestry is listed with dates and certainty, and drawn on the map only on request. A ten-route register separates documented transmission, qualified proposals, and cultural adaptation. Only the title, the year bar and a tool rail sit on the map; search, each script's record, the key and the corridor list open on request. |
 
 ## Explore and cite
 
@@ -38,9 +37,9 @@ Specimens follow a strict order of evidence. First choice is the script writing 
 
 `client/src/data/origins.ts` contains the Plate IV geographic record. A coordinate means **historical development or first secure attestation**, not modern territory or the full geographic extent of use. `site`, `region`, and `broad` make the level of geographical claim explicit; `withheld` is used where an origin cannot responsibly be collapsed into one point. See `research/geographic-origin-policy.md` for the evidence policy and the sources that frame it.
 
-[`routes.ts`](client/src/data/routes.ts) groups the comparisons into ten corridors. [`segmentEvidence.ts`](client/src/data/segmentEvidence.ts) gives each comparison its own endpoints, evidence, precision and source. Plate IV draws 19 curves. A solid line represents attested transmission, a dashed line a qualified proposal and a dotted line cultural adaptation. The Pallava–Khmer and Thai–Lao comparisons appear only in the notes. The lines connect reference points, and a fork shows separate connections to a shared tradition. See the [evidence policy](research/transmission-route-policy.md) for the limits of the historical claims.
+[`routes.ts`](client/src/data/routes.ts) groups the comparisons into ten corridors. [`segmentEvidence.ts`](client/src/data/segmentEvidence.ts) gives each comparison its own endpoints, evidence, precision and source. Plate III draws 19 curves. A solid line represents attested transmission, a dashed line a qualified proposal and a dotted line cultural adaptation. The Pallava–Khmer and Thai–Lao comparisons appear only in the notes. The lines connect reference points, and a fork shows separate connections to a shared tradition. See the [evidence policy](research/transmission-route-policy.md) for the limits of the historical claims.
 
-Plate IV draws precision as form, not only as color: a site is a crisp disc, a region a disc with a soft halo and a second ring, a broad zone a faint wash with a dashed ring and no letter. A mark moves off its recorded point only when it would overlap another, and a hairline then runs back to that point. The map shows coastlines and no modern borders. Ancestry lines are thin curves with small end ticks, labeled *Script ancestry · travel paths unknown*. A leg that touches a broad or unpinned origin is not drawn and stays in the detail panel's list. The plate's family colors are an Okabe–Ito-based set, because the genealogy palette fails a deuteranopia simulation for several neighboring families. The family is always named in the list and the filter. `/writing/origins?bare=1&theme=midnight` renders the map alone on the midnight ground for gallery captures.
+Plate III draws precision as form, not only as color: a site is a crisp disc, a region a disc with a soft halo and a second ring, a broad zone a faint wash with a dashed ring and no letter. A mark moves off its recorded point only when it would overlap another, and a hairline then runs back to that point. The map shows coastlines and no modern borders. Ancestry lines are thin curves with small end ticks, labeled *Script ancestry · travel paths unknown*. A leg that touches a broad or unpinned origin is not drawn and stays in the detail panel's list. The plate's family colors are an Okabe–Ito-based set, because the genealogy palette fails a deuteranopia simulation for several neighboring families. The family is always named in the list and the filter. `/writing/origins?bare=1&theme=midnight` renders the map alone on the midnight ground for gallery captures.
 
 ## Development
 
@@ -90,16 +89,26 @@ The poster export builds its broadside in an isolated iframe and copies only the
 
 Records include source links; the geographic and transmission policies explain how those sources support the map. Some references are secondary summaries. Genealogical edges deliberately distinguish attested descent, probable descent, disputed descent, and stimulus diffusion. Read those edge categories alongside each record's sources; they describe the current interpretation, which may need revision.
 
-The default theme pairs a vellum-colored background with dark ink and red accents. Typefaces include Cormorant, EB Garamond, and JetBrains Mono.
-
 ## App and preview styling
 
-The interactive atlas uses Vellum, including older `?theme=midnight` links.
-Midnight is reserved for `?bare=1&theme=midnight` image captures. The blue
-`client/public/media/radial-card-midnight.jpg` is the tile and social preview
-for every route except `/origins`;
-its tone does not select the app's theme. Vellum styling predates `3449072`,
-the September 7 commit that introduced Midnight.
+The atlas has two grounds, and a switch on every page changes between them:
+
+- **Midnight** is the World Languages navy and the default everywhere: the
+  tree's fine coloured lines need a dark ground.
+- **Cream** is the light look, one tap away on the sun and moon button. It is
+  matched to Diachronica in colour and type only; boxes, rules and sizes are
+  the same as on Midnight.
+
+Vellum, the earlier paper look (Cormorant, EB Garamond and JetBrains Mono on a
+vellum ground), is kept and shown only when the address asks for it with
+`?theme=vellum`. It is not remembered, and a light choice saved before Cream
+replaced it now opens Cream. Image captures (`?bare=1`) still default to
+Vellum unless they name a theme. The poster download sheet keeps the Vellum
+faces.
+
+The blue `client/public/media/radial-card-midnight.jpg` is the tile and social
+preview for every route except `/origins`; its tone does not select the app's
+theme.
 
 ## License and attribution
 
