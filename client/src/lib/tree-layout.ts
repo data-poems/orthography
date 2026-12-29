@@ -37,6 +37,8 @@ export interface LaidOutNode {
    * line of descent, since no transmission is being claimed.
    */
   origin?: boolean;
+  /** True for a script with no descendants; it is drawn on the outer rim. */
+  terminal?: boolean;
 }
 
 export interface LaidOutLink {
@@ -202,7 +204,6 @@ function assignAngles(root: RawNode, a0: number, a1: number) {
       // the same slice becomes ~120px and carries a name and a specimen. The
       // renderer marks their stem dashed so the long stroke is not misread as
       // generations of descent.
-      branch.depth = 4.6;
       branch.origin = true;
       cursor.v += w;
     } else {
@@ -252,8 +253,22 @@ export function buildLayout(): Layout {
     maxY: -Infinity,
   };
 
+  // Every script with no descendants is set out on one outer rim, whatever its
+  // generation. Scripts that were passed on stay on their generation ring, so
+  // a rim script's generation is still readable: one past its parent's ring.
+  // The tree keeps its shape and order; only the last stem is drawn long, which
+  // gives each name the full width of the rim instead of a crowded inner ring.
+  let deepest = 0;
+  const measure = (n: RawNode) => {
+    if (n.children.length && n.depth > deepest) deepest = n.depth;
+    n.children.forEach(measure);
+  };
+  measure(raw);
+  const rimRadius = ringRadius(deepest + 1);
+
   const walk = (n: RawNode, parentId: string | null) => {
-    const radius = ringRadius(n.depth);
+    const terminal = !n.children.length && n.data.id !== "root";
+    const radius = terminal ? rimRadius : ringRadius(n.depth);
     const out: LaidOutNode = {
       data: n.data,
       angle: n.angle,
@@ -265,6 +280,7 @@ export function buildLayout(): Layout {
       span: n.span,
       leaves: n.leaves,
       origin: n.origin,
+      terminal,
     };
     nodes.push(out);
     byId.set(n.data.id, out);

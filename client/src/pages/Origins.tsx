@@ -6,8 +6,8 @@
  * corridors and the key open only when asked for.
  */
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "wouter";
-import { Crosshair, GitBranch, HelpCircle, Maximize2, Minimize2, Minus, Plus, Route as RouteIcon, Search, X } from "lucide-react";
+import PlateNav from "@/components/PlateNav";
+import { Crosshair, HelpCircle, Maximize2, Minimize2, Minus, Plus, Route as RouteIcon, Search, X } from "lucide-react";
 import OriginMap, { type OriginMapHandle } from "@/components/OriginMap";
 import OriginTimeline from "@/components/OriginTimeline";
 import OriginHelp, { evidenceOptions } from "@/components/OriginHelp";
@@ -288,9 +288,6 @@ export default function Origins() {
           {fullscreen ? <Minimize2 size={15} aria-hidden="true" /> : <Maximize2 size={15} aria-hidden="true" />}
         </button>
       )}
-      <Link href="/" aria-label="The Tree of Writing" title="The Tree of Writing" className="rail-btn">
-        <GitBranch size={15} aria-hidden="true" />
-      </Link>
       <button type="button" onClick={() => setHelpOpen(true)} aria-label="How to read this map" className="rail-btn">
         <HelpCircle size={15} aria-hidden="true" />
       </button>
@@ -386,7 +383,13 @@ export default function Origins() {
   );
 
   return (
-    <div ref={shellRef} className="origin-frame grain relative h-[100dvh] w-full overflow-hidden bg-background">
+    <div className="flex h-[100dvh] w-full flex-col bg-background">
+    <header className="z-30 shrink-0 border-b border-border bg-[var(--vellum-deep)]/95 px-4 py-2.5">
+      <div className="mx-auto flex max-w-[92rem] items-center gap-4">
+        <PlateNav />
+      </div>
+    </header>
+    <div ref={shellRef} className="origin-frame grain relative min-h-0 w-full flex-1 overflow-hidden bg-background">
       <main className="absolute inset-0" style={{ right: panelRight }}>
         <OriginMap
           ref={mapRef}
@@ -407,10 +410,7 @@ export default function Origins() {
 
         {/* Title, set on the map like the tree's wordmark. */}
         <div className="pointer-events-none absolute left-4 top-3 z-10 sm:left-5 sm:top-4">
-          <Link href="/about" className="caption pointer-events-auto text-[9px] hover:text-[var(--rubric)]">
-            The Tree of Writing
-          </Link>
-          <h1 className="mt-0.5 text-[1.15rem] leading-none sm:text-[1.4rem]">Where scripts began</h1>
+          <h1 className="text-[1.15rem] leading-none sm:text-[1.4rem]">Where scripts began</h1>
         </div>
 
         {showAncestry && selected && (
@@ -444,6 +444,7 @@ export default function Origins() {
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {announcement}
       </p>
+    </div>
     </div>
   );
 }

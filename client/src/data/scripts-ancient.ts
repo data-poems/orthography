@@ -273,7 +273,7 @@ export const ancientScripts: ScriptNode[] = [
     yearEnd: 400,
     period: "c. 300 BC – AD 400",
     region: "Kingdom of Kush (Sudan)",
-    iso: "Mero",
+    iso: "Merc",
     languages: ["Meroitic"],
     sample: "𐦳𐦣𐦫𐦡",
     sampleNote: "qore, ‘king’ — the Kushite royal title, in Meroitic cursive.",
@@ -303,7 +303,7 @@ export const ancientScripts: ScriptNode[] = [
     iso: "Copt",
     languages: ["Coptic"],
     sample: "ⲁⲃⲅⲇⲉⲍⲏⲑ ϣ ϥ ϧ ϩ ϫ ϭ ϯ",
-    sampleNote: "Greek-derived letters, then the six demotic additions",
+    sampleNote: "Greek-derived letters, then seven letters taken from demotic",
     tagline: "The last stage of Egyptian, written in Greek letters plus six demotic signs.",
     detail: [
       "Coptic is the Egyptian language written with the Greek alphabet, supplemented by about six letters taken from demotic for sounds Greek lacked — ϣ (š), ϥ (f), ϧ (x), ϩ (h), ϫ (dj), ϭ (č), ϯ (ti). It appears from the second century AD and became the vehicle of Egyptian Christianity and of the earliest monastic literature.",

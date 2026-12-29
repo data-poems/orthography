@@ -10,29 +10,23 @@ import { Link } from "wouter";
 import {
   Crosshair,
   HelpCircle,
-  LayoutGrid,
-  List,
-  MapPinned,
   Maximize2,
   Minimize2,
   Minus,
-  Network,
   Plus,
   Search,
   SlidersHorizontal,
   X,
 } from "lucide-react";
+import PlateNav from "@/components/PlateNav";
 import Dendrogram from "@/components/Dendrogram";
 import DetailLeaf from "@/components/DetailLeaf";
 import MarginColumn, { type Filters } from "@/components/MarginColumn";
 import HelpDialog from "@/components/HelpDialog";
 import PlateCartouche from "@/components/PlateCartouche";
-import ScriptIndex from "@/components/ScriptIndex";
 import { allScripts, scriptById, typologyLabels } from "@/data";
 import { useViewport } from "@/hooks/useViewport";
-import { assetUrl } from "@/lib/asset";
 
-const LOGO = assetUrl("media/writing-mark.svg");
 const CORPUS_COUNT = allScripts.filter((s) => s.id !== "root").length;
 
 export default function Home() {
@@ -65,9 +59,6 @@ export default function Home() {
    * here" immediately, and the plate answers "how is it related" once a script
    * has been chosen.
    */
-  const [phoneMode, setPhoneMode] = useState<"index" | "plate">(() =>
-    new URLSearchParams(window.location.search).has("script") ? "plate" : "index",
-  );
   const [searchOpen, setSearchOpen] = useState(false);
   const shellRef = useRef<HTMLDivElement | null>(null);
   const controlsRef = useRef<{
@@ -289,20 +280,6 @@ export default function Home() {
         className="rail-btn">
         {fullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
       </button>
-      <Link
-        href="/specimens"
-        aria-label="The specimen sheet"
-        title="Plate II — every specimen on one sheet"
-        className="rail-btn">
-        <LayoutGrid size={15} />
-      </Link>
-      <Link
-        href="/origins"
-        aria-label="Plate IV — geographic origins"
-        title="Plate IV — places where writing took form"
-        className="rail-btn">
-        <MapPinned size={15} />
-      </Link>
       <button
         onClick={() => setHelpOpen(true)}
         aria-label="How to read this chart"
@@ -323,41 +300,12 @@ export default function Home() {
       <div
         ref={shellRef}
         className="grain relative flex h-[100dvh] w-full flex-col overflow-hidden bg-background">
-        {/* Fixed head: wordmark, count, essay. Always present, so a phone
+        {/* Fixed head: the shared header. Always present, so a phone
             visitor is never lost inside a zoomed chart. */}
         <header className="relative z-20 shrink-0 border-b border-border bg-[var(--vellum)]/95 backdrop-blur-[2px]">
-          <div className="flex items-center gap-2.5 px-4 pb-2 pt-3">
-            <img src={LOGO} alt="" className="h-[26px] w-[26px] shrink-0" />
-            <div className="min-w-0 flex-1">
-              <h1
-                className="truncate text-[0.9rem] uppercase leading-none"
-                style={{
-                  fontFamily: "var(--font-display)",
-                  letterSpacing: "0.14em",
-                  fontWeight: 600,
-                }}>
-                The Tree of Writing
-              </h1>
-              <p className="caption mt-1 text-[9px]">
-                {matchCount ?? CORPUS_COUNT} of {CORPUS_COUNT} scripts
-                {anyFilter ? " · filtered" : ""}
-              </p>
-            </div>
-            <Link
-              href="/about"
-              className="caption shrink-0 border-b border-border pb-0.5 text-[9.5px]">
-              Essay
-            </Link>
-            <Link
-              href="/specimens"
-              className="caption shrink-0 border-b border-border pb-0.5 text-[9.5px]">
-              Sheet
-            </Link>
-            <Link
-              href="/origins"
-              className="caption shrink-0 border-b border-border pb-0.5 text-[9.5px]">
-              Map
-            </Link>
+          <h1 className="sr-only">The Tree of Writing</h1>
+          <div className="px-4 pb-2.5 pt-3">
+            <PlateNav />
           </div>
 
           {/* Search is a first-class control on a phone, not buried in a sheet. */}
@@ -373,10 +321,15 @@ export default function Home() {
                 onChange={(e) =>
                   setFilters((f) => ({ ...f, query: e.target.value }))
                 }
-                placeholder="Search scripts, regions, languages"
+                placeholder={`Search ${CORPUS_COUNT} scripts`}
                 className="h-11 w-full rounded-[2px] border border-border bg-[var(--vellum-deep)] pl-8 pr-9 text-[0.88rem] focus:border-[var(--rubric)]"
                 style={{ fontFamily: "var(--font-body)" }}
               />
+              {anyFilter && (
+                <span className="caption pointer-events-none absolute right-10 top-1/2 -translate-y-1/2 text-[9px]">
+                  {matchCount ?? CORPUS_COUNT} of {CORPUS_COUNT}
+                </span>
+              )}
               {filters.query && (
                 <button
                   onClick={() => setFilters((f) => ({ ...f, query: "" }))}
@@ -399,26 +352,9 @@ export default function Home() {
           </div>
         </header>
 
-        {/* Body: index or plate. Both stay mounted, so the chart keeps its zoom
-            state when you switch back to it. */}
+        {/* Body: the tree. */}
         <main className="relative min-h-0 flex-1">
-          <div
-            className={`absolute inset-0 ${
-              phoneMode === "index" ? "" : "pointer-events-none opacity-0"
-            }`}
-            aria-hidden={phoneMode !== "index"}>
-            <ScriptIndex
-              matchIds={matchIds}
-              cutoffYear={cutoffYear}
-              onSelect={openScript}
-              selectedId={selectedId}
-            />
-          </div>
-          <div
-            className={`absolute inset-0 ${
-              phoneMode === "plate" ? "" : "pointer-events-none opacity-0"
-            }`}
-            aria-hidden={phoneMode !== "plate"}>
+          <div className="absolute inset-0">
             <Dendrogram
               selectedId={selectedId}
               onSelect={openScript}
@@ -433,47 +369,10 @@ export default function Home() {
           </div>
         </main>
 
-        {/* Foot: mode switch and chart controls, inside thumb reach. */}
+        {/* Foot: tree controls, inside thumb reach. */}
         <nav className="relative z-20 shrink-0 border-t border-border bg-[var(--vellum)]/95 backdrop-blur-[2px]">
           <div className="flex items-stretch gap-1.5 px-3 py-2">
-            <div className="flex flex-1 rounded-[2px] border border-border bg-[var(--vellum-deep)] p-0.5">
-              {(
-                [
-                  { id: "index", label: "Index", Icon: List },
-                  { id: "plate", label: "Plate", Icon: Network },
-                ] as const
-              ).map(({ id, label, Icon }) => {
-                const on = phoneMode === id;
-                return (
-                  <button
-                    key={id}
-                    onClick={() => setPhoneMode(id)}
-                    aria-pressed={on}
-                    className="flex h-10 flex-1 items-center justify-center gap-1.5"
-                    style={{
-                      background: on ? "var(--vellum)" : "transparent",
-                      color: on ? "var(--rubric)" : "var(--ink-faint)",
-                      boxShadow: on
-                        ? "0 1px 3px oklch(0.28 0.022 55 / 0.1)"
-                        : undefined,
-                      transition:
-                        "background 160ms var(--ease-out), color 160ms var(--ease-out)",
-                    }}>
-                    <Icon size={15} />
-                    <span
-                      className="text-[10px] uppercase"
-                      style={{
-                        fontFamily: "var(--font-mono)",
-                        letterSpacing: "0.15em",
-                      }}>
-                      {label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-            {phoneMode === "plate" && (
-              <>
+            <span className="flex-1" />
                 <button
                   onClick={() => controlsRef.current?.zoomBy(1.35)}
                   aria-label="Zoom in"
@@ -492,8 +391,6 @@ export default function Home() {
                   className="phone-btn">
                   <Crosshair size={17} />
                 </button>
-              </>
-            )}
             <button
               onClick={() => setHelpOpen(true)}
               aria-label="How to read this"
@@ -565,7 +462,6 @@ export default function Home() {
                 onNavigate={openScript}
                 handle
                 onShowInTree={(id) => {
-                  setPhoneMode("plate");
                   openScript(id);
                 }}
               />
@@ -583,6 +479,9 @@ export default function Home() {
     <div
       ref={shellRef}
       className="grain relative flex h-[100dvh] w-full flex-col overflow-hidden bg-background">
+      <header className="z-30 shrink-0 border-b border-border bg-[var(--vellum-deep)]/95 px-4 py-2.5">
+        <PlateNav />
+      </header>
       <main className="relative min-h-0 flex-1">
         <Dendrogram
           selectedId={selectedId}
@@ -595,24 +494,6 @@ export default function Home() {
           registerControls={registerControls}
         />
 
-        {/* On desktop the cartouche carries the wordmark. On a tablet, where the
-            cartouche is suppressed, the wordmark stands alone in the corner. */}
-        {viewport === "tablet" && (
-          <Link
-            href="/about"
-            className="group absolute left-5 top-4 z-20 flex items-center gap-2.5">
-            <img src={LOGO} alt="" className="h-6 w-6 shrink-0" />
-            <span
-              className="text-[0.72rem] uppercase leading-none group-hover:text-[var(--rubric)]"
-              style={{
-                fontFamily: "var(--font-mono)",
-                letterSpacing: "0.2em",
-                transition: "color 160ms var(--ease-out)",
-              }}>
-              The Tree of Writing
-            </span>
-          </Link>
-        )}
 
         {rail}
 

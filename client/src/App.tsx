@@ -1,11 +1,11 @@
 /**
- * Light theme only; the ground is vellum, so no dark mode toggle.
+ * Two grounds, Cream and Midnight; the switch sits in a corner of every plate.
  */
 import NotFound from "@/pages/NotFound";
-import { Route, Router, Switch } from "wouter";
+import { Redirect, Route, Router, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Home from "./pages/Home";
-import About from "./pages/About";
+import Index from "./pages/Index";
 import Gallery from "./pages/Gallery";
 import Origins from "./pages/Origins";
 
@@ -20,8 +20,9 @@ function RouterView() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/index"} component={Index} />
       <Route path={"/specimens"} component={Gallery} />
-      <Route path={"/about"} component={About} />
+      <Route path={"/about"}><Redirect to="/" /></Route>
       <Route path={"/origins"} component={Origins} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />

@@ -1,76 +1,114 @@
 /**
- * The running head of a bound volume. Four plates in one codex: the chart,
- * the specimen sheet, the essay, and the origin map. Vermilion marks the leaf
- * you are on; the rest
- * is ink at low emphasis. Hairline rules, no boxes, no buttons.
+ * The running head, in two lines. The first is the Diachronica header, the
+ * same row of links its other sections carry, with this one marked as
+ * Orthography. The second is this project's own: its name, which leads home
+ * to the tree, and its other pages.
  */
+import { useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { assetUrl } from "@/lib/asset";
+import ThemeSwitch from "@/components/ThemeSwitch";
 
 const LOGO = assetUrl("media/writing-mark.svg");
 
-const PLATES = [
-  { href: "/", label: "The chart", roman: "I" },
-  { href: "/specimens", label: "The specimens", roman: "II" },
-  { href: "/about", label: "The essay", roman: "III" },
-  { href: "/origins", label: "The origins", roman: "IV" },
+const PAGES = [
+  { href: "/", label: "Tree" },
+  { href: "/index", label: "Index" },
+  { href: "/origins", label: "Origins" },
 ] as const;
 
-export default function PlateNav({ dense = false }: { dense?: boolean }) {
+/** Diachronica's sections. A path is on diachronica.com; a full address is elsewhere. */
+const DIACHRONICA = [
+  ["Words", "/"],
+  ["Languages", "/research/"],
+  ["Corpus", "/research/attestations"],
+  ["Compare", "/research/compare"],
+  ["Explorer", "https://datapoems.io/datavis/language/explorer-v2/"],
+  ["Orthography", "/writing/"],
+  ["Visualizations", "https://world-languages.com/"],
+] as const;
+
+const onDiachronica = location.hostname === "diachronica.com";
+const address = (to: string) =>
+  to.startsWith("/") && !onDiachronica ? `https://diachronica.com${to}` : to;
+
+export default function PlateNav() {
   const [path] = useLocation();
+  const here = useRef<HTMLAnchorElement>(null);
+  // On a narrow screen the row scrolls; open with this section in view.
+  useEffect(() => {
+    const a = here.current;
+    if (a?.parentElement) a.parentElement.scrollLeft = a.offsetLeft - 90;
+  }, []);
+
   return (
-    <nav
-      aria-label="Plates"
-      className={`flex min-w-0 items-center gap-4 ${dense ? "" : "gap-5"}`}>
-      <Link href="/" aria-label="The Tree of Writing" className="flex shrink-0 items-center gap-2">
-        <img src={LOGO} alt="" className="h-7 w-7" />
-        {!dense && (
+    <div className="min-w-0 flex-1">
+      <div className="flex min-w-0 items-center gap-3">
+        <a
+          href={address("/")}
+          className="shrink-0 whitespace-nowrap text-[1.02rem] leading-none text-[var(--ink)]"
+          style={{ fontFamily: '"Iowan Old Style", Palatino, Georgia, serif', fontWeight: 700 }}>
+          <span aria-hidden="true" className="text-[var(--rubric)]">✦</span> Diachronica
+        </a>
+        <nav
+          aria-label="Diachronica"
+          className="flex min-w-0 flex-1 gap-0.5 overflow-x-auto [scrollbar-width:none]">
+          {DIACHRONICA.map(([label, to]) => {
+            const on = label === "Orthography";
+            return (
+              <a
+                key={label}
+                ref={on ? here : undefined}
+                href={on ? assetUrl("") : address(to)}
+                aria-current={on ? "page" : undefined}
+                className="inline-flex min-h-[32px] shrink-0 items-center whitespace-nowrap rounded-[10px] px-2.5 text-[0.84rem] hover:text-[var(--ink)]"
+                style={{
+                  fontFamily: "var(--font-body)",
+                  fontWeight: on ? 700 : 500,
+                  color: on ? "var(--ink)" : "var(--ink-mid)",
+                  background: on ? "var(--vellum-edge, var(--border))" : undefined,
+                }}>
+                {label}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+
+      <nav aria-label="The Tree of Writing" className="mt-2 flex min-w-0 items-center gap-4">
+        <Link href="/" className="group flex min-w-0 items-center gap-2">
+          <img src={LOGO} alt="" className="h-[18px] w-[18px] shrink-0" />
           <span
-            className="hidden text-[0.72rem] uppercase leading-none lg:inline"
-            style={{
-              fontFamily: "var(--font-mono)",
-              letterSpacing: "0.2em",
-            }}>
+            className="truncate text-[0.82rem] uppercase leading-none group-hover:text-[var(--rubric)]"
+            style={{ fontFamily: "var(--font-display)", letterSpacing: "0.14em", fontWeight: 600 }}>
             The Tree of Writing
           </span>
-        )}
-      </Link>
-      <span className="field-rule hidden flex-1 sm:block" />
-      <ul className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-        {PLATES.map((p) => {
-          const on = path === p.href;
-          return (
-            <li key={p.href}>
-              <Link
-                href={p.href}
-                aria-current={on ? "page" : undefined}
-                className="group inline-flex items-baseline gap-1.5">
-                <span
-                  className="text-[9px] leading-none"
+        </Link>
+        {/* The same switch the Language History Explorer uses for Tree and Map. */}
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          <div className="flex overflow-hidden rounded-full border border-border">
+            {PAGES.map((p) => {
+              const on = path === p.href;
+              return (
+                <Link
+                  key={p.href}
+                  href={p.href}
+                  aria-current={on ? "page" : undefined}
+                  className="inline-flex min-h-[32px] items-center whitespace-nowrap px-3.5 text-[0.8rem]"
                   style={{
-                    fontFamily: "var(--font-mono)",
-                    color: on ? "var(--rubric)" : "var(--ink-faint)",
-                  }}>
-                  {p.roman}
-                </span>
-                <span
-                  className="whitespace-nowrap pb-0.5 text-[0.68rem] uppercase leading-none"
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    letterSpacing: "0.15em",
-                    color: on ? "var(--rubric)" : "var(--ink-mid)",
-                    borderBottom: on
-                      ? "1px solid var(--rubric)"
-                      : "1px solid transparent",
-                    transition: "color 160ms var(--ease-out)",
+                    fontFamily: "var(--font-body)",
+                    fontWeight: on ? 600 : 400,
+                    color: on ? "var(--ink)" : "var(--ink-mid)",
+                    background: on ? "var(--vellum-edge, var(--border))" : undefined,
                   }}>
                   {p.label}
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+                </Link>
+              );
+            })}
+          </div>
+          <ThemeSwitch variant="icon" />
+        </div>
+      </nav>
+    </div>
   );
 }

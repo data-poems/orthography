@@ -1,5 +1,5 @@
 /**
- * Plate IV's reading of the corpus: one entry per script, with its origin
+ * Plate III's reading of the corpus: one entry per script, with its origin
  * record, its own first letter, and the dates that drive "Origins by year".
  * Nothing here draws; the map, the timeline and the rail all read from it, so
  * they can never disagree about what is shown at a given year.
@@ -35,7 +35,7 @@ export function byYear(year: number): string {
 /* ── Palette ───────────────────────────────────────────────────────── */
 
 /**
- * Plate IV's family pigments. The genealogy plate's palette fails a
+ * Plate III's family pigments. The genealogy plate's palette fails a
  * deuteranopia simulation for several neighbouring pairs (Brahmic against the
  * grey of Origins, Mesopotamian against Mesoamerican, Latin against Slavic), so
  * this plate uses an Okabe–Ito-derived set, darkened enough to read as glyph

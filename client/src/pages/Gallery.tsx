@@ -10,6 +10,7 @@ import { Link } from "wouter";
 import { ArrowLeft, Download, Loader2, Printer } from "lucide-react";
 import DetailLeaf from "@/components/DetailLeaf";
 import PlateNav from "@/components/PlateNav";
+import ThemeSwitch from "@/components/ThemeSwitch";
 import { specimenOf } from "@/lib/specimen";
 import { downloadPosterPdf } from "@/lib/poster-download";
 import { useViewport } from "@/hooks/useViewport";
@@ -162,8 +163,6 @@ export default function Gallery() {
       }));
   }, [arrangement, shown]);
 
-  const activeGloss = ARRANGEMENTS.find((a) => a.id === arrangement)!.gloss;
-
   const downloadPoster = useCallback(async () => {
     if (!sheetRef.current || downloading) return;
     setDownloading(true);
@@ -179,88 +178,39 @@ export default function Gallery() {
       {/* ── Running head ─────────────────────────────────────────────────── */}
       <header className="sticky top-0 z-30 border-b border-border bg-[var(--vellum-deep)]/95 px-4 py-2.5 backdrop-blur-sm print:hidden">
         <div className="mx-auto flex max-w-[92rem] items-center gap-4">
-          {isPhone ? (
-            <Link
-              href="/"
-              className="caption inline-flex items-center gap-1.5 hover:text-[var(--rubric)]">
-              <ArrowLeft size={12} /> Chart
-            </Link>
-          ) : (
-            <PlateNav />
-          )}
-          <span className="caption ml-auto shrink-0 text-[9px]">
-            {shown.length} specimens
-          </span>
+          <PlateNav />
         </div>
       </header>
 
       <main>
-      {/* ── Titling block ────────────────────────────────────────────────── */}
-      <div className="border-b border-border bg-[var(--vellum-wash)]">
-        <div className="mx-auto max-w-[92rem] px-5 pb-6 pt-8 sm:px-8 sm:pb-8 sm:pt-12">
-          <div className="caption mb-3 text-[10px]">
-            Plate II · specimen sheet
-          </div>
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-[42rem]">
-              <h1 className="text-[2.1rem] leading-[1.02] sm:text-[3.1rem]">
-                Every script,
-                <br />
-                <span className="text-[var(--rubric)]">writing its own name</span>
-              </h1>
-              <p
-                className="mt-4 max-w-[34rem] text-[1.02rem] leading-[1.5] text-[var(--ink-mid)]"
-                style={{ fontFamily: "var(--font-body)" }}>
-                {shown.length} specimens drawn from the corpus of{" "}
-                {allScripts.length - 1}. Where a script has a name for itself, that
-                name is the specimen — देवनागरी, ⠃⠗⠁⠊⠇⠇⠑, 𒅴𒂠. Where none survives,
-                an attested word or the canonical letter run stands in its place.
-              </p>
-            </div>
-
-            {/* Arrangement: three ways to read one sheet. */}
-            <div className="shrink-0 lg:text-right">
-              <div className="caption mb-2 text-[9px]">Arrangement</div>
-              <div className="inline-flex flex-wrap items-stretch border border-border bg-[var(--vellum)]">
-                {ARRANGEMENTS.map((a, i) => {
-                  const on = arrangement === a.id;
-                  return (
-                    <button
-                      key={a.id}
-                      onClick={() => setArrangement(a.id)}
-                      aria-pressed={on}
-                      className="px-3.5 py-2.5 text-[0.68rem] uppercase leading-none"
-                      style={{
-                        fontFamily: "var(--font-mono)",
-                        letterSpacing: "0.14em",
-                        borderLeft: i > 0 ? "1px solid var(--border)" : undefined,
-                        background: on ? "var(--vellum-wash)" : "transparent",
-                        color: on ? "var(--rubric)" : "var(--ink-mid)",
-                        transition:
-                          "background 160ms var(--ease-out), color 160ms var(--ease-out)",
-                      }}>
-                      {a.label}
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="gloss mt-2 max-w-[15rem] text-[11.5px] italic leading-snug lg:ml-auto lg:text-left">
-                {activeGloss}
-              </p>
-            </div>
-          </div>
-        </div>
+      <h1 className="sr-only">Specimen sheet: every script writing its own name</h1>
+      <div className="mx-auto flex max-w-[92rem] justify-end px-3 pt-4 sm:px-6 print:hidden">
+        <select
+          aria-label="Sort"
+          value={arrangement}
+          onChange={(e) => setArrangement(e.target.value as Arrangement)}
+          className="caption cursor-pointer border-0 bg-transparent py-1 text-[var(--ink-faint)] hover:text-[var(--ink)]">
+          {ARRANGEMENTS.map((a) => (
+            <option key={a.id} value={a.id}>
+              {a.label}
+            </option>
+          ))}
+        </select>
       </div>
 
       {/* ── The sheet ────────────────────────────────────────────────────── */}
       <div
         id="specimen-sheet-export"
         ref={sheetRef}
-        className="mx-auto max-w-[92rem] px-5 pb-24 sm:px-8">
+        className="mx-auto grid max-w-[92rem] px-3 pb-16 sm:px-6"
+        style={{
+          gridTemplateColumns:
+            "repeat(auto-fill, minmax(" + (isPhone ? "8.5rem" : "11.5rem") + ", 1fr))",
+        }}>
         {groups.map((g, gi) => (
-          <section key={g.key} className="pt-9 first:pt-7">
+          <section key={g.key} className="contents">
             {/* Running head for the group: rule, mark, count. */}
-            <div className="mb-4 flex items-baseline gap-2.5">
+            <div className="col-span-full mb-3 mt-5 flex items-baseline gap-2.5">
               {g.color ? (
                 <span
                   className="h-2 w-2 shrink-0 translate-y-[-1px] rounded-full"
@@ -277,29 +227,21 @@ export default function Gallery() {
                 }}>
                 {g.label}
               </h2>
-              <span className="field-rule mb-[4px] min-w-6 flex-1" />
-              <span className="caption shrink-0 text-[9px]">
-                {g.items.length}
-              </span>
+              <span className="caption sr-only">{g.items.length}</span>
             </div>
 
-            {/* Specimen cells: hairline-ruled, no boxes. */}
+            {/* Specimen cells: hairline frames. The list classes are read by the poster export. */}
             <ul
-              className="grid border-l border-t border-border"
-              style={{
-                gridTemplateColumns:
-                  "repeat(auto-fill, minmax(" +
-                  (isPhone ? "9.5rem" : "13rem") +
-                  ", 1fr))",
-              }}>
+              className="spec-grid contents border-l border-t border-border">
               {g.items.map((s, i) => {
                 const spec = specimenOf(s);
                 const on = selectedId === s.id;
                 return (
-                  <li key={s.id} className="border-b border-r border-border">
+                  <li key={s.id} className="spec-cell border-b border-r border-border">
                     <button
                       onClick={() => openScript(s.id)}
-                      className="group relative flex h-full min-h-[10.5rem] w-full flex-col items-start gap-2.5 px-3.5 py-4 text-left sm:min-h-[11.5rem]"
+                      title={s.name}
+                      className="group relative flex h-full min-h-[8.5rem] w-full flex-col items-start gap-2 px-3 py-3 text-left sm:min-h-[9.5rem]"
                       style={{
                         background: on ? "var(--vellum-wash)" : "transparent",
                         animation:
@@ -320,7 +262,7 @@ export default function Gallery() {
                       />
                       {/* The glyph. The only element allowed real size. */}
                       <span
-                        className="flex w-full min-w-0 flex-1 items-center text-[1.9rem] leading-[1.3] [overflow-wrap:anywhere] sm:text-[2.2rem]"
+                        className="flex w-full min-w-0 flex-1 items-center text-[1.8rem] leading-[1.3] [overflow-wrap:anywhere] sm:text-[2.1rem]"
                         style={{
                           fontFamily: spec.font,
                           color: on ? "var(--rubric)" : "var(--ink)",
@@ -350,7 +292,7 @@ export default function Gallery() {
                           )}
                         </span>
                         {spec.kind === "sample" && (
-                          <span className="caption mt-1 block text-[8px]">
+                          <span className="caption sr-only">
                             attested text
                           </span>
                         )}
@@ -364,7 +306,7 @@ export default function Gallery() {
         ))}
 
         {/* ── Closing register: what cannot be shown, and why ─────────────── */}
-        <section className="mt-14 border-t-2 border-[var(--ink)] pt-7">
+        <section className="col-span-full mt-12">
           <div className="mb-3 flex items-baseline gap-2.5">
             <span className="text-[var(--rubric)]">¶</span>
             <h2
@@ -375,18 +317,7 @@ export default function Gallery() {
               }}>
               No specimen possible
             </h2>
-            <span className="field-rule mb-[4px] min-w-6 flex-1" />
-            <span className="caption shrink-0 text-[9px]">{absent.length}</span>
           </div>
-          <p
-            className="mb-5 max-w-[40rem] text-[1rem] leading-[1.55] text-[var(--ink-mid)]"
-            style={{ fontFamily: "var(--font-body)" }}>
-            These {absent.length} scripts are absent from the sheet by choice. Some
-            are undeciphered, so no one knows what their signs say. Some have no
-            Unicode block, so a browser cannot draw them. Substituting another
-            script's glyphs would make the sheet look complete and be a lie, so the
-            names stand alone.
-          </p>
           <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {absent.map((s) => (
               <li key={s.id}>
@@ -412,12 +343,8 @@ export default function Gallery() {
         </section>
 
         {/* Colophon */}
-        <footer className="mt-16 border-t border-border pt-5">
+        <footer className="col-span-full mt-10 pt-5">
           <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
-            <span className="caption text-[9px]">
-              Plate II · {shown.length} specimens · {absent.length} withheld
-            </span>
-            <span className="field-rule mb-[4px] min-w-6 flex-1" />
             <button
               onClick={() => window.print()}
               className="caption inline-flex items-center gap-1.5 text-[9px] hover:text-[var(--rubric)] print:hidden">
@@ -430,20 +357,7 @@ export default function Gallery() {
               {downloading ? <Loader2 size={11} className="animate-spin" /> : <Download size={11} />}
               {downloading ? "Building PDF…" : "Download poster PDF"}
             </button>
-            <Link
-              href="/about"
-              className="caption text-[9px] hover:text-[var(--rubric)]">
-              Read the essay
-            </Link>
           </div>
-          <p
-            className="mt-3 max-w-[44rem] text-[0.92rem] italic leading-snug text-[var(--ink-faint)]"
-            style={{ fontFamily: "var(--font-body)" }}>
-            Specimens render in the fonts your system provides. Every string was
-            checked codepoint by codepoint against its Unicode block; if a cell
-            shows an empty box, the font for that script is missing rather than the
-            data being wrong.
-          </p>
         </footer>
       </div>
       </main>

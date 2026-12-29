@@ -1,5 +1,5 @@
 /**
- * Plate IV's map. Each origin is marked with the first letter of its own
+ * Plate III's map. Each origin is marked with the first letter of its own
  * script; how firmly the place is known is drawn as form (a crisp disc for a
  * site, a haloed double ring for a region, a faint wash for a broad zone), so
  * uncertainty never depends on color alone. Coastlines only: no modern
@@ -33,6 +33,7 @@ import {
   type YearState,
 } from "@/lib/origin-atlas";
 import { motionMs } from "@/lib/utils";
+import { faces } from "@/lib/theme";
 
 export interface OriginMapHandle {
   zoomBy: (factor: number) => void;
@@ -181,6 +182,7 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
   } = props;
   const midnight = typeof document !== "undefined" && document.documentElement.dataset.theme === "midnight";
   const palette = midnight ? MIDNIGHT : VELLUM;
+  const face = useMemo(() => faces(), []);
   const familyColor = midnight ? atlasFamilyGlow : atlasFamilyColors;
 
   const hostRef = useRef<HTMLDivElement | null>(null);
@@ -729,7 +731,7 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
       const label = String(mark.members.length);
       context.save();
       context.globalAlpha = mark.dim ? 0.3 : 1;
-      context.font = "600 10px 'JetBrains Mono', monospace";
+      context.font = `600 10px ${face.label}`;
       const w = Math.max(15, context.measureText(label).width + 8);
       const bx = mark.x + mark.r * 0.72;
       const by = mark.y - mark.r * 0.95;
@@ -779,7 +781,7 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
     // Dates beside the ancestors on the map.
     if (showAncestry) {
       context.save();
-      context.font = "500 9.5px 'JetBrains Mono', monospace";
+      context.font = `500 9.5px ${face.label}`;
       context.textAlign = "left";
       context.textBaseline = "top";
       for (const end of legEnds) {
@@ -811,7 +813,7 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
       const entry = atlasById.get(selectedId!)!;
       const name = entry.node.name;
       context.setLineDash([]);
-      context.font = `600 ${compact ? 15 : 17}px 'Cormorant Garamond', Georgia, serif`;
+      context.font = `600 ${compact ? 15 : 17}px ${face.display}`;
       context.textAlign = "left";
       context.textBaseline = "middle";
       const lx = x + selectedMark.r + 9;
@@ -821,7 +823,7 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
       context.fillStyle = palette.ink;
       context.fillText(name, lx, y - 2);
       const sub = selectedMark.state === "future" ? `from ${formatYear(entry.start)}` : formatYear(entry.start);
-      context.font = "500 9.5px 'JetBrains Mono', monospace";
+      context.font = `500 9.5px ${face.label}`;
       context.lineWidth = 3;
       context.strokeText(sub, lx, y + 12);
       context.fillStyle = palette.inkMid;
@@ -843,7 +845,7 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
     }
 
     context.save();
-    context.font = `500 ${compact ? 8.5 : 9.5}px 'JetBrains Mono', monospace`;
+    context.font = `500 ${compact ? 8.5 : 9.5}px ${face.label}`;
     context.letterSpacing = "1.4px";
     context.textBaseline = "middle";
     for (const label of hearthLabels) {
