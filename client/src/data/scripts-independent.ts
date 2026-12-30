@@ -124,7 +124,7 @@ export const independentScripts: ScriptNode[] = [
     tagline: "Invented by two teenage brothers in 1989, and now on Android keyboards.",
     detail: [
       "Ibrahima and Abdoulaye Barry, aged fourteen and ten, began devising an alphabet for Fula in Nzérékoré, Guinea, in 1989, frustrated that their language was written in Arabic and Latin scripts that fitted it badly. The name is an acronym of the first four letters — Alkule Dandayɗe Leñol Mulugol, 'the alphabet that protects the peoples from vanishing'.",
-      "The brothers taught it by hand, travelling between villages; it spread through Fula communities across West Africa and the diaspora. It was added to Unicode 9.0 in 2016 and to Android and Microsoft keyboards soon after, and it is one of very few scripts created by children to achieve real-world adoption and full digital support.",
+      "The brothers taught it by hand, traveling between villages; it spread through Fula communities across West Africa and the diaspora. It was added to Unicode 9.0 in 2016 and to Android and Microsoft keyboards soon after, and it is one of very few scripts created by children to achieve real-world adoption and full digital support.",
     ],
     facts: [
       { label: "Created", value: "1989, by Ibrahima (14) and Abdoulaye (10) Barry" },
@@ -232,7 +232,7 @@ export const independentScripts: ScriptNode[] = [
     sampleNote: "Wazhazhe ie, ‘the Osage language’ — in the orthography the Nation adopted in 2006.",
     tagline: "A twenty-first-century alphabet, created so a language could be revived on its own terms.",
     detail: [
-      "Herman Mongrain Lookout developed the Osage script from 2006 for the Osage Nation's language revitalisation programme. Osage had been written in various ad hoc Latin orthographies; a purpose-built alphabet, visually distinct from English, was intended to give the language its own identity and to avoid English spelling interference among learners.",
+      "Herman Mongrain Lookout developed the Osage script from 2006 for the Osage Nation's language revitalization program. Osage had been written in various ad hoc Latin orthographies; a purpose-built alphabet, visually distinct from English, was intended to give the language its own identity and to avoid English spelling interference among learners.",
       "The letterforms are original though Latin-influenced, and the alphabet was encoded in Unicode 9.0 in 2016. It is among the newest scripts in this atlas and shows the same reasoning that produced Ol Chiki, N'Ko and Adlam: an orthography of one's own as an instrument of survival.",
     ],
     facts: [{ label: "Created", value: "from 2006, by Herman Mongrain Lookout" }],
@@ -278,7 +278,7 @@ export const independentScripts: ScriptNode[] = [
     languages: ["English", "and many others"],
     tagline: "Phonetic systems built for speed, and an influence on two continents' scripts.",
     detail: [
-      "Isaac Pitman published his phonetic shorthand in 1837 and John Robert Gregg his in 1888. Both discard alphabetic letterforms in favour of geometric strokes and curves representing sounds, with thickness, length, position and vowel-dot placement carrying additional information — Pitman in particular is structurally an abugida.",
+      "Isaac Pitman published his phonetic shorthand in 1837 and John Robert Gregg his in 1888. Both discard alphabetic letterforms in favor of geometric strokes and curves representing sounds, with thickness, length, position and vowel-dot placement carrying additional information — Pitman in particular is structurally an abugida.",
       "Shorthand belongs in this atlas for two reasons. It was, for a century, the working script of courts, parliaments and business correspondence across the English-speaking world. And it fed directly into other inventions: James Evans acknowledged Pitman and Samuel Taylor shorthand as models for Canadian syllabics, and shorthand's featural logic recurs in later designed scripts.",
     ],
     source: "https://en.wikipedia.org/wiki/Pitman_shorthand",

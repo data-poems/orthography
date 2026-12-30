@@ -25,12 +25,12 @@ export const siniticScripts: ScriptNode[] = [
     tagline: "Divination questions carved on ox scapulae and turtle plastrons.",
     detail: [
       "The oldest substantial Chinese writing comes from the last Shang capital at Yin, near modern Anyang, where royal diviners heated ox shoulder blades and turtle shells until they cracked, then carved the question and the interpretation beside the cracks. The inscriptions date from about the thirteenth century BC.",
-      "Even at this earliest stage the script is already simplified and linearised rather than freshly pictorial, which implies a long period of prior development on perishable materials that has not survived. Neolithic marks on pottery and jade are found across China but no clear line connects them to the oracle bone script. Around 4,500 distinct characters are known from the corpus, roughly a third of them read with confidence.",
-      "The bones were being dug up and sold as 'dragon bones' for traditional medicine before Wang Yirong recognised the inscriptions as archaic writing in 1899, which set off the archaeology that confirmed the Shang dynasty's historicity.",
+      "Even at this earliest stage the script is already simplified and linearized rather than freshly pictorial, which implies a long period of prior development on perishable materials that has not survived. Neolithic marks on pottery and jade are found across China but no clear line connects them to the oracle bone script. Around 4,500 distinct characters are known from the corpus, roughly a third of them read with confidence.",
+      "The bones were being dug up and sold as 'dragon bones' for traditional medicine before Wang Yirong recognized the inscriptions as archaic writing in 1899, which set off the archaeology that confirmed the Shang dynasty's historicity.",
     ],
     facts: [
       { label: "Characters known", value: "~4,500, about a third securely read" },
-      { label: "Recognised as writing", value: "1899, by Wang Yirong" },
+      { label: "Recognized as writing", value: "1899, by Wang Yirong" },
     ],
     source: "https://en.wikipedia.org/wiki/Oracle_bone_script",
   },
@@ -52,10 +52,10 @@ export const siniticScripts: ScriptNode[] = [
     period: "c. 800 – 200 BC",
     region: "China",
     languages: ["Old Chinese"],
-    tagline: "Standardised by the Qin after unification, and still cut into seals today.",
+    tagline: "Standardized by the Qin after unification, and still cut into seals today.",
     detail: [
-      "Bronze inscriptions of the Western Zhou continued the oracle bone tradition, and by the Warring States period regional variants had diverged substantially. After unifying China in 221 BC the Qin imposed the small seal script (xiaozhuan) as a single standard — one of history's earliest and most consequential acts of orthographic centralisation, attributed to the chancellor Li Si.",
-      "Seal script has a tall, even, highly regular structure with uniform line weight. It went out of everyday use within a century but never disappeared: it remains the script of name seals and formal inscriptions, and it is the form in which the Shuowen Jiezi of about AD 100 analysed the characters, making it the basis of all traditional Chinese etymology.",
+      "Bronze inscriptions of the Western Zhou continued the oracle bone tradition, and by the Warring States period regional variants had diverged substantially. After unifying China in 221 BC the Qin imposed the small seal script (xiaozhuan) as a single standard — one of history's earliest and most consequential acts of orthographic centralization, attributed to the chancellor Li Si.",
+      "Seal script has a tall, even, highly regular structure with uniform line weight. It went out of everyday use within a century but never disappeared: it remains the script of name seals and formal inscriptions, and it is the form in which the Shuowen Jiezi of about AD 100 analyzed the characters, making it the basis of all traditional Chinese etymology.",
     ],
     source: "https://en.wikipedia.org/wiki/Seal_script",
   },
@@ -203,7 +203,7 @@ export const siniticScripts: ScriptNode[] = [
     tagline: "The cursive 'women's hand' that became Japan's default syllabary.",
     detail: [
       "Hiragana developed from cursive man'yōgana (sōgana) in the Heian period. It was known as onnade, the 'women's hand', because educated men were expected to write in Chinese characters, and it was in hiragana that the first great works of Japanese prose were written — Murasaki Shikibu's Tale of Genji and Sei Shōnagon's Pillow Book among them. One of the world's earliest novels exists because a script was considered beneath men's attention.",
-      "Each of its 46 basic characters represents a mora, with dakuten and handakuten marks for voiced and semi-voiced series and small ya/yu/yo for palatalised digraphs. It now carries grammatical particles, inflections, and native words whose kanji are obscure.",
+      "Each of its 46 basic characters represents a mora, with dakuten and handakuten marks for voiced and semi-voiced series and small ya/yu/yo for palatalized digraphs. It now carries grammatical particles, inflections, and native words whose kanji are obscure.",
       "The modern set was codified only in 1900; earlier variant forms are called hentaigana. The 1946 gendai kana-zukai reform abolished ゐ (wi) and ゑ (we) and restricted を (wo) to the accusative particle. The gojūon ordering — a i u e o, then k s t n h m y r w — is not Japanese in origin but the Sanskrit phonetic order, inherited through the Siddham script that Kūkai brought from China in 806.",
     ],
     facts: [
@@ -259,7 +259,7 @@ export const siniticScripts: ScriptNode[] = [
     sample: "漢字 韓國 畓",
     sampleNote: "hanja, hanguk, and the Korean coinage 畓 (dap, a rice paddy)",
     fontHint: "'Noto Serif KR', serif",
-    tagline: "Chinese characters in Korea, now largely retired in favour of Hangul.",
+    tagline: "Chinese characters in Korea, now largely retired in favor of Hangul.",
     detail: [
       "Chinese characters were the sole written medium in Korea for well over a thousand years, used to write Classical Chinese and, through devices like idu and gugyeol, to gloss Korean. Korea coined its own characters too, the gukja — 畓 (dap, irrigated rice paddy) is the standard example.",
       "After Hangul's promulgation in 1446 the two systems coexisted in a mixed script for centuries. North Korea abolished hanja outright in 1949; South Korea has progressively reduced it, so that hanja now appears mainly in scholarly work, legal and medical vocabulary, newspaper headlines needing disambiguation, and personal names. This is one of the few cases in the tree of a major script being deliberately and successfully retired.",
@@ -440,10 +440,10 @@ export const siniticScripts: ScriptNode[] = [
     period: "AD 1119 – c. 1500",
     region: "Jin Empire (Manchuria and northern China)",
     languages: ["Jurchen"],
-    tagline: "The Jin dynasty's script, modelled on Khitan and Chinese.",
+    tagline: "The Jin dynasty's script, modeled on Khitan and Chinese.",
     detail: [
       "Wanyan Xiyin created the Jurchen script in 1119 on the model of the Khitan large script and Chinese characters, for the Jin dynasty. A smaller supplementary script followed in 1138. The corpus is modest and decipherment partial, helped by the Sino-Jurchen vocabularies compiled under the Ming.",
-      "Jurchen's descendants abandoned it: when the same people reorganised as the Manchus, Nurhaci commissioned an alphabet based on Mongolian instead — a rejection of the Chinese-style logographic model in favour of a Central Asian alphabetic one.",
+      "Jurchen's descendants abandoned it: when the same people reorganized as the Manchus, Nurhaci commissioned an alphabet based on Mongolian instead — a rejection of the Chinese-style logographic model in favor of a Central Asian alphabetic one.",
     ],
     source: "https://en.wikipedia.org/wiki/Jurchen_script",
   },
@@ -489,7 +489,7 @@ export const siniticScripts: ScriptNode[] = [
     status: "living",
     yearStart: 1400,
     yearEnd: null,
-    period: "from c. AD 1400 (standardised 1974)",
+    period: "from c. AD 1400 (standardized 1974)",
     region: "Sichuan and Yunnan, China",
     iso: "Yiii",
     users: "~2 million",
@@ -500,9 +500,9 @@ export const siniticScripts: ScriptNode[] = [
     tagline: "A classical logographic script, reformed in 1974 into a 756-sign syllabary.",
     detail: [
       "The classical Yi script was a large, regionally variable logographic system used by bimo priests for ritual texts, perhaps from the fifteenth century or earlier, with thousands of characters and no standard forms.",
-      "In 1974 the Chinese government standardised it radically: 756 syllabic signs plus a diacritic, selected from the traditional inventory, one per syllable of the Liangshan Nuosu dialect. The result is one of the largest syllabaries in use anywhere and is taught in schools in Liangshan — a rare instance of a state reform that converted a logography into a syllabary rather than replacing it with Latin.",
+      "In 1974 the Chinese government standardized it radically: 756 syllabic signs plus a diacritic, selected from the traditional inventory, one per syllable of the Liangshan Nuosu dialect. The result is one of the largest syllabaries in use anywhere and is taught in schools in Liangshan — a rare instance of a state reform that converted a logography into a syllabary rather than replacing it with Latin.",
     ],
-    facts: [{ label: "Standardised", value: "1974, to 756 syllabograms" }],
+    facts: [{ label: "Standardized", value: "1974, to 756 syllabograms" }],
     source: "https://en.wikipedia.org/wiki/Yi_script",
   },
   {

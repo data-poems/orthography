@@ -24,7 +24,7 @@ export const ancientScripts: ScriptNode[] = [
     detail: [
       "Writing was invented from nothing on at most four occasions: in Sumer around 3400–3100 BC, in Egypt by about 3250 BC, in China before about 1250 BC, and in Mesoamerica before the first century AD. Every other script in this atlas is descended from one of those four, or was consciously designed by someone who already knew that writing was possible.",
       "That second category matters. When Sequoyah built the Cherokee syllabary, or King Sejong's scholars designed Hangul, they borrowed no letterforms — but they borrowed the idea. Historians of writing call this stimulus diffusion, and it is the reason the tree below has both solid lines of descent and dotted lines of influence.",
-      "Nothing here is a single trunk. Scripts borrow letters from neighbours, get reformed by committees, split when religions split, and occasionally get abandoned overnight by government decree. The radial layout is a simplification of a genuinely tangled record, and the disputed edges are marked as such.",
+      "Nothing here is a single trunk. Scripts borrow letters from neighbors, get reformed by committees, split when religions split, and occasionally get abandoned overnight by government decree. The radial layout is a simplification of a genuinely tangled record, and the disputed edges are marked as such.",
     ],
     facts: [
       { label: "Independent inventions", value: "4 (Sumer, Egypt, China, Mesoamerica)" },
@@ -141,7 +141,7 @@ export const ancientScripts: ScriptNode[] = [
     tagline: "An alphabet written in wedges — cuneiform's shapes, Canaan's system.",
     detail: [
       "Ugaritic is the oldest known alphabetic order in the world. Thirty consonantal signs, impressed in clay with a wedge stylus, recorded on abecedary tablets in a sequence that already matches the familiar Levantine order: aleph, bet, gimel, dalet. It is the clearest evidence that the alphabetic sequence itself is older than any surviving Phoenician text.",
-      "The script is a hybrid: it takes its physical form from Mesopotamian cuneiform and its organising principle — one sign per consonant, in a fixed traditional order — from the Canaanite alphabetic tradition. It died with the city, destroyed in the Late Bronze Age collapse around 1190 BC, and left no descendants.",
+      "The script is a hybrid: it takes its physical form from Mesopotamian cuneiform and its organizing principle — one sign per consonant, in a fixed traditional order — from the Canaanite alphabetic tradition. It died with the city, destroyed in the Late Bronze Age collapse around 1190 BC, and left no descendants.",
     ],
     facts: [{ label: "Letters", value: "30 consonantal signs" }],
     source: "https://en.wikipedia.org/wiki/Ugaritic_alphabet",
@@ -307,7 +307,7 @@ export const ancientScripts: ScriptNode[] = [
     tagline: "The last stage of Egyptian, written in Greek letters plus six demotic signs.",
     detail: [
       "Coptic is the Egyptian language written with the Greek alphabet, supplemented by about six letters taken from demotic for sounds Greek lacked — ϣ (š), ϥ (f), ϧ (x), ϩ (h), ϫ (dj), ϭ (č), ϯ (ti). It appears from the second century AD and became the vehicle of Egyptian Christianity and of the earliest monastic literature.",
-      "Because Coptic writes vowels, it preserves the vocalisation of Egyptian that hieroglyphs never recorded, and so remains an essential tool for reconstructing how the older stages of the language actually sounded. Displaced as a spoken language by Arabic between roughly the tenth and seventeenth centuries, it survives as the liturgical language of the Coptic Orthodox Church.",
+      "Because Coptic writes vowels, it preserves the vocalization of Egyptian that hieroglyphs never recorded, and so remains an essential tool for reconstructing how the older stages of the language actually sounded. Displaced as a spoken language by Arabic between roughly the tenth and seventeenth centuries, it survives as the liturgical language of the Coptic Orthodox Church.",
     ],
     source: "https://en.wikipedia.org/wiki/Coptic_script",
   },
@@ -461,7 +461,7 @@ export const ancientScripts: ScriptNode[] = [
     tagline: "The only substantially deciphered writing system of the Americas.",
     detail: [
       "The earliest identifiably Maya inscriptions date to the third century BC, at late Preclassic sites including San Bartolo in Guatemala and Chakjobon in Mexico. Excavation of the San Bartolo murals in 2005 pushed Maya writing back several centuries and made it plausible that the Maya, rather than the Epi-Olmec, invented Mesoamerican writing outright. The script stayed in use until the Spanish conquest.",
-      "Structurally it is logosyllabic. Glyph blocks are arranged in columns two blocks wide, read left to right and top to bottom pairwise; inside a block, the constituent glyphs are read top to bottom and left to right — an arrangement often compared to Korean Hangul syllable blocks. Logograms combine with CV and V syllabograms, phonetic complements and grammatical syllabograms, and the harmonic and disharmonic echo-vowel spelling conventions identified by Lacadena and Wichmann encode vowel length and glottalisation. Numerals are positional and vigesimal, written with bars and dots and a shell sign for zero.",
+      "Structurally it is logosyllabic. Glyph blocks are arranged in columns two blocks wide, read left to right and top to bottom pairwise; inside a block, the constituent glyphs are read top to bottom and left to right — an arrangement often compared to Korean Hangul syllable blocks. Logograms combine with CV and V syllabograms, phonetic complements and grammatical syllabograms, and the harmonic and disharmonic echo-vowel spelling conventions identified by Lacadena and Wichmann encode vowel length and glottalization. Numerals are positional and vigesimal, written with bars and dots and a shell sign for zero.",
       "Bishop Diego de Landa ordered Maya books collected and burned in 1562; only four codices survived. In an irony the discipline has never got over, de Landa's own misconceived \"alphabet\" — an attempt to match Maya signs to Spanish letters — turned out to preserve genuine syllabic values and became a key to decipherment. Heinrich Berlin identified the emblem glyphs as royal titles in 1958; by 2008 roughly 80 per cent of the script's sound and 60 per cent of its meaning could be read.",
     ],
     facts: [

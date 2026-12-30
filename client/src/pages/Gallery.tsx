@@ -176,7 +176,7 @@ export default function Gallery() {
   return (
     <div className="grain min-h-screen bg-background">
       {/* ── Running head ─────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-30 border-b border-border bg-[var(--vellum-deep)]/95 px-4 py-2.5 backdrop-blur-sm print:hidden">
+      <header className="sticky top-0 z-30 border-b border-border bg-[var(--vellum-deep)]/95 px-4 py-[5px] max-sm:px-2.5 backdrop-blur-sm print:hidden">
         <div className="mx-auto flex max-w-[92rem] items-center gap-4">
           <PlateNav />
         </div>

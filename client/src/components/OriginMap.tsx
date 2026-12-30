@@ -677,7 +677,7 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
         context.fillStyle = palette.disc;
         context.fill();
         if (!hasGlyph) {
-          // No honest glyph: a plain tinted disc with a centre point.
+          // No honest glyph: a plain tinted disc with a center point.
           context.fillStyle = alpha(color, midnight ? 0.3 : 0.2);
           context.fill();
         }
@@ -917,7 +917,7 @@ const OriginMap = forwardRef<OriginMapHandle, OriginMapProps>(function OriginMap
 
   useEffect(() => () => cancelAnimationFrame(frameRef.current), []);
 
-  /* Zoom behaviour */
+  /* Zoom behavior */
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || !geo) return;

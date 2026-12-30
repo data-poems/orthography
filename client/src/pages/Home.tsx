@@ -12,13 +12,12 @@ import {
   HelpCircle,
   Maximize2,
   Minimize2,
-  Minus,
-  Plus,
+  CornerLeftUp,
   Search,
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import PlateNav from "@/components/PlateNav";
+import PlateNav, { PageSwitch } from "@/components/PlateNav";
 import Dendrogram from "@/components/Dendrogram";
 import DetailLeaf from "@/components/DetailLeaf";
 import MarginColumn, { type Filters } from "@/components/MarginColumn";
@@ -26,6 +25,7 @@ import HelpDialog from "@/components/HelpDialog";
 import PlateCartouche from "@/components/PlateCartouche";
 import { allScripts, scriptById, typologyLabels } from "@/data";
 import { useViewport } from "@/hooks/useViewport";
+import { ROOT_ID, homeOf, upOf, validFocus } from "@/lib/branch";
 
 const CORPUS_COUNT = allScripts.filter((s) => s.id !== "root").length;
 
@@ -61,22 +61,19 @@ export default function Home() {
    */
   const [searchOpen, setSearchOpen] = useState(false);
   const shellRef = useRef<HTMLDivElement | null>(null);
-  const controlsRef = useRef<{
-    focus: (id: string) => void;
-    reset: () => void;
-    zoomBy: (k: number) => void;
-  } | null>(null);
-
-  const registerControls = useCallback(
-    (c: {
-      focus: (id: string) => void;
-      reset: () => void;
-      zoomBy: (k: number) => void;
-    }) => {
-      controlsRef.current = c;
-    },
-    [],
-  );
+  /**
+   * The branch that fills the wheel, also addressable: `/?open=brahmi`. A
+   * chosen script with descendants opens its own branch.
+   */
+  const [focusId, setFocusId] = useState<string>(() => {
+    const params = new URLSearchParams(window.location.search);
+    const open = params.get("open");
+    const id = params.get("script");
+    if (open) return validFocus(open);
+    return id && id !== "root" && scriptById.has(id) ? homeOf(id, ROOT_ID) : ROOT_ID;
+  });
+  const focusRef = useRef(focusId);
+  focusRef.current = focusId;
 
   useEffect(() => {
     const t = setTimeout(() => setAnimate(false), 2200);
@@ -130,6 +127,7 @@ export default function Home() {
     [matchIds, filters.query],
   );
   const selected = selectedId ? scriptById.get(selectedId) : undefined;
+  const upId = upOf(focusId);
   const anyFilter =
     filters.query.length > 0 ||
     filters.families.size > 0 ||
@@ -137,11 +135,14 @@ export default function Home() {
     filters.statuses.size > 0 ||
     cutoffYear !== null;
 
-  const writeScriptToUrl = useCallback((id: string | null) => {
+  const writeUrl = useCallback((id: string | null, open: string) => {
     const url = new URL(window.location.href);
     if (id) url.searchParams.set("script", id);
     else url.searchParams.delete("script");
-    window.history.pushState({}, "", url);
+    if (open !== ROOT_ID && open !== id) url.searchParams.set("open", open);
+    else url.searchParams.delete("open");
+    url.searchParams.delete("theme");
+    if (url.href !== window.location.href) window.history.pushState({}, "", url);
   }, []);
 
   /** Where focus was when a leaf opened, so closing it can return there. */
@@ -152,38 +153,44 @@ export default function Home() {
     if (active instanceof HTMLElement && !active.closest("aside")) {
       openerRef.current = active;
     }
+    const open = homeOf(id, focusRef.current);
     setSelectedId(id);
-    writeScriptToUrl(id);
-    controlsRef.current?.focus(id);
-  }, [writeScriptToUrl]);
+    setFocusId(open);
+    writeUrl(id, open);
+  }, [writeUrl]);
+
+  /** Open a branch as the whole wheel, or step back up; nothing is chosen. */
+  const openBranch = useCallback((id: string) => {
+    const open = validFocus(id);
+    setSelectedId(null);
+    setFocusId(open);
+    writeUrl(null, open);
+  }, [writeUrl]);
 
   const closeScript = useCallback(() => {
     setSelectedId(null);
-    writeScriptToUrl(null);
+    writeUrl(null, focusRef.current);
     const opener = openerRef.current;
     openerRef.current = null;
     requestAnimationFrame(() => {
       if (opener?.isConnected) opener.focus();
       else document.querySelector<HTMLElement>("[data-focus-fallback]")?.focus();
     });
-  }, [writeScriptToUrl]);
+  }, [writeUrl]);
 
   /** Browser Back/Forward follows the reader's inspection trail. */
   useEffect(() => {
     const onPopState = () => {
-      const id = new URLSearchParams(window.location.search).get("script");
-      setSelectedId(id && id !== "root" && scriptById.has(id) ? id : null);
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("script");
+      const chosen = id && id !== "root" && scriptById.has(id) ? id : null;
+      const open = params.get("open");
+      setSelectedId(chosen);
+      setFocusId(open ? validFocus(open) : chosen ? homeOf(chosen, ROOT_ID) : ROOT_ID);
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
-
-  /** A cold deep link should bring its script into the plate's field. */
-  useEffect(() => {
-    if (!selectedId) return;
-    const frame = requestAnimationFrame(() => controlsRef.current?.focus(selectedId));
-    return () => cancelAnimationFrame(frame);
-  }, [selectedId, viewport]);
 
   const toggleFullscreen = useCallback(async () => {
     const el = shellRef.current;
@@ -256,21 +263,19 @@ export default function Home() {
       </button>
       <span className="my-0.5 h-px w-5 bg-border" />
       <button
-        onClick={() => controlsRef.current?.zoomBy(1.3)}
-        aria-label="Zoom in"
-        className="rail-btn">
-        <Plus size={15} />
+        onClick={() => upId && openBranch(upId)}
+        disabled={!upId}
+        aria-label={upId ? `Up to ${upId === ROOT_ID ? "all scripts" : scriptById.get(upId)?.name}` : "Up"}
+        title={upId ? `Up to ${upId === ROOT_ID ? "all scripts" : scriptById.get(upId)?.name}` : undefined}
+        className="rail-btn disabled:opacity-35">
+        <CornerLeftUp size={15} />
       </button>
       <button
-        onClick={() => controlsRef.current?.zoomBy(0.77)}
-        aria-label="Zoom out"
-        className="rail-btn">
-        <Minus size={15} />
-      </button>
-      <button
-        onClick={() => controlsRef.current?.reset()}
-        aria-label="Reset view"
-        className="rail-btn">
+        onClick={() => openBranch(ROOT_ID)}
+        disabled={focusId === ROOT_ID}
+        aria-label="All scripts"
+        title="All scripts"
+        className="rail-btn disabled:opacity-35">
         <Crosshair size={15} />
       </button>
       <span className="my-0.5 h-px w-5 bg-border" />
@@ -304,13 +309,14 @@ export default function Home() {
             visitor is never lost inside a zoomed chart. */}
         <header className="relative z-20 shrink-0 border-b border-border bg-[var(--vellum)]/95 backdrop-blur-[2px]">
           <h1 className="sr-only">The Tree of Writing</h1>
-          <div className="px-4 pb-2.5 pt-3">
-            <PlateNav />
+          <div className="px-2.5 py-[5px]">
+            <PlateNav pages="elsewhere" />
           </div>
 
           {/* Search is a first-class control on a phone, not buried in a sheet. */}
-          <div className="flex items-center gap-2 px-4 pb-2.5">
-            <div className="relative flex-1">
+          <div className="flex items-center gap-2 px-3 pb-1.5">
+            <PageSwitch />
+            <div className="relative min-w-0 flex-1">
               <Search
                 size={14}
                 className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--ink-faint)]"
@@ -321,7 +327,7 @@ export default function Home() {
                 onChange={(e) =>
                   setFilters((f) => ({ ...f, query: e.target.value }))
                 }
-                placeholder={`Search ${CORPUS_COUNT} scripts`}
+                placeholder="Search scripts"
                 className="h-11 w-full rounded-[2px] border border-border bg-[var(--vellum-deep)] pl-8 pr-9 text-[0.88rem] focus:border-[var(--rubric)]"
                 style={{ fontFamily: "var(--font-body)" }}
               />
@@ -364,7 +370,8 @@ export default function Home() {
               showLabels={showLabels}
               animate={animate}
               compact
-              registerControls={registerControls}
+              focusId={focusId}
+          onOpen={openBranch}
             />
           </div>
         </main>
@@ -374,21 +381,17 @@ export default function Home() {
           <div className="flex items-stretch gap-1.5 px-3 py-2">
             <span className="flex-1" />
                 <button
-                  onClick={() => controlsRef.current?.zoomBy(1.35)}
-                  aria-label="Zoom in"
-                  className="phone-btn">
-                  <Plus size={17} />
+                  onClick={() => upId && openBranch(upId)}
+                  disabled={!upId}
+                  aria-label={upId ? `Up to ${upId === ROOT_ID ? "all scripts" : scriptById.get(upId)?.name}` : "Up"}
+                  className="phone-btn disabled:opacity-35">
+                  <CornerLeftUp size={17} />
                 </button>
                 <button
-                  onClick={() => controlsRef.current?.zoomBy(0.74)}
-                  aria-label="Zoom out"
-                  className="phone-btn">
-                  <Minus size={17} />
-                </button>
-                <button
-                  onClick={() => controlsRef.current?.reset()}
-                  aria-label="Reset view"
-                  className="phone-btn">
+                  onClick={() => openBranch(ROOT_ID)}
+                  disabled={focusId === ROOT_ID}
+                  aria-label="All scripts"
+                  className="phone-btn disabled:opacity-35">
                   <Crosshair size={17} />
                 </button>
             <button
@@ -479,7 +482,7 @@ export default function Home() {
     <div
       ref={shellRef}
       className="grain relative flex h-[100dvh] w-full flex-col overflow-hidden bg-background">
-      <header className="z-30 shrink-0 border-b border-border bg-[var(--vellum-deep)]/95 px-4 py-2.5">
+      <header className="z-30 shrink-0 border-b border-border bg-[var(--vellum-deep)]/95 px-4 py-[5px] max-sm:px-2.5">
         <PlateNav />
       </header>
       <main className="relative min-h-0 flex-1">
@@ -491,7 +494,8 @@ export default function Home() {
           showInfluences={showInfluences}
           showLabels={showLabels}
           animate={animate}
-          registerControls={registerControls}
+          focusId={focusId}
+          onOpen={openBranch}
         />
 
 
