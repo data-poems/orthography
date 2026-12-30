@@ -80,3 +80,35 @@ export function shortSpecimen(node: ScriptNode, maxChars = 8): Specimen {
     text: chars.length <= maxChars ? firstWord : chars.slice(0, maxChars).join(""),
   };
 }
+
+/**
+ * Fonts for different scripts draw at very different heights for the same
+ * type size. This is the factor that brings a specimen toward one common
+ * height, measured from the ink itself, so a row of scripts reads as one size.
+ */
+const scales = new Map<string, number>();
+let pen: CanvasRenderingContext2D | null | undefined;
+export function specimenScale(font: string, text: string): number {
+  const key = `${font}|${text}`;
+  const hit = scales.get(key);
+  if (hit !== undefined) return hit;
+  if (pen === undefined) {
+    pen = typeof document === "undefined" ? null : document.createElement("canvas").getContext("2d");
+  }
+  if (!pen) return 1;
+  pen.font = `100px ${font}`;
+  const m = pen.measureText(text);
+  const tall = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+  // Half the correction: a script that stacks marks above and below is still
+  // taller than one that runs flat, only no longer three times as tall.
+  let s = tall > 0 ? Math.sqrt(84 / tall) : 1;
+  s = Math.min(Math.max(s, 0.75), 1.25);
+  // A long specimen is held to four and a half ems.
+  if (m.width * s > 450) s = 450 / m.width;
+  scales.set(key, s);
+  return s;
+}
+/** Measurements made before a font arrived are of its stand-in; drop them. */
+export function forgetSpecimenScales() {
+  scales.clear();
+}

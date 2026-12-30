@@ -1,5 +1,6 @@
 /**
- * Geometry only. A tidy radial tree rooted at the invention of writing.
+ * Geometry only. A tidy radial tree rooted at the invention of writing, or at
+ * any script with descendants when a branch is opened as the whole wheel.
  *
  * WHY NOT A CLASSIC DENDROGRAM: in the usual construction a child's angular
  * sector is carved out of its parent's, which fails badly on this corpus. The
@@ -54,6 +55,16 @@ export interface Layout {
   byId: Map<string, LaidOutNode>;
   extent: number;
   bbox: { minX: number; maxX: number; minY: number; maxY: number };
+  /** The script at the middle of the wheel; "root" for the whole tree. */
+  focusId: string;
+  /** Generations between the invention of writing and the middle of the wheel. */
+  baseDepth: number;
+  /** Radius of the rim, where every script with no descendants is set. */
+  rim: number;
+  /** Radii of the generation rings in use, innermost first. */
+  rings: number[];
+  /** The angle one rim script takes. */
+  step: number;
 }
 
 /**
@@ -215,7 +226,10 @@ function assignAngles(root: RawNode, a0: number, a1: number) {
   root.span = total;
 }
 
-function radialElbow(s: LaidOutNode, t: LaidOutNode): string {
+export function radialElbow(
+  s: { angle: number; radius: number },
+  t: { angle: number; radius: number },
+): string {
   const pt = (a: number, r: number) =>
     [Math.sin(a) * r, -Math.cos(a) * r] as const;
   const [sx, sy] = pt(s.angle, s.radius);
@@ -228,9 +242,53 @@ function radialElbow(s: LaidOutNode, t: LaidOutNode): string {
   return `M${sx},${sy}A${s.radius},${s.radius} 0 ${large} ${sweep} ${mx},${my}L${tx},${ty}`;
 }
 
-export function buildLayout(): Layout {
-  const raw = buildRaw();
-  arrangeFirstRing(raw);
+let whole: RawNode | null = null;
+const find = (n: RawNode, id: string): RawNode | null => {
+  if (n.data.id === id) return n;
+  for (const k of n.children) {
+    const hit = find(k, id);
+    if (hit) return hit;
+  }
+  return null;
+};
+
+/**
+ * A branch laid out as the whole wheel, the way the Language History Explorer
+ * opens a family: the chosen script sits in the middle and its descendants
+ * take the full circle, each rim script an equal share.
+ */
+function assignBranchAngles(focus: RawNode, a0: number, a1: number): number {
+  const step = (a1 - a0) / Math.max(focus.leaves, 1);
+  let cursor = a0;
+  const walk = (n: RawNode): void => {
+    n.origin = false;
+    if (!n.children.length) {
+      n.angle = cursor + step / 2;
+      n.span = step;
+      cursor += step;
+      return;
+    }
+    n.children.forEach(walk);
+    const first = n.children[0];
+    const last = n.children[n.children.length - 1];
+    n.angle = (first.angle + last.angle) / 2;
+    n.span = last.angle - first.angle + step;
+  };
+  focus.children.forEach(walk);
+  focus.angle = 0;
+  focus.span = a1 - a0;
+  return step;
+}
+
+export function buildLayout(focusId = "root"): Layout {
+  if (!whole) {
+    whole = buildRaw();
+    arrangeFirstRing(whole);
+  }
+  const found = focusId === "root" ? whole : find(whole, focusId);
+  const raw = found && found.children.length ? found : whole;
+  const atRoot = raw === whole;
+  const base = raw.depth;
 
   // The plate is rotated so the descended lineages sweep the right and lower
   // half while the solitary inventions occupy the upper left, with a small wedge
@@ -241,7 +299,14 @@ export function buildLayout(): Layout {
   // right and across the bottom, and closes the circle with the solitary arcs on
   // the upper and lower left — leaving the far left clear for the cartouche.
   const rotate = (-75 * Math.PI) / 180;
-  assignAngles(raw, gap / 2 + rotate, 2 * Math.PI - gap / 2 + rotate);
+  let step: number;
+  if (atRoot) {
+    assignAngles(raw, gap / 2 + rotate, 2 * Math.PI - gap / 2 + rotate);
+    const weight = raw.children.reduce((a, n) => a + (n.children.length ? n.leaves : 2), 0);
+    step = (2 * Math.PI - gap) / weight;
+  } else {
+    step = assignBranchAngles(raw, gap / 2, 2 * Math.PI - gap / 2);
+  }
 
   const nodes: LaidOutNode[] = [];
   const byId = new Map<string, LaidOutNode>();
@@ -260,26 +325,27 @@ export function buildLayout(): Layout {
   // gives each name the full width of the rim instead of a crowded inner ring.
   let deepest = 0;
   const measure = (n: RawNode) => {
-    if (n.children.length && n.depth > deepest) deepest = n.depth;
+    if (n.children.length && n.depth - base > deepest) deepest = n.depth - base;
     n.children.forEach(measure);
   };
   measure(raw);
   const rimRadius = ringRadius(deepest + 1);
+  const rings = Array.from({ length: deepest + 1 }, (_, i) => ringRadius(i + 1));
 
   const walk = (n: RawNode, parentId: string | null) => {
     const terminal = !n.children.length && n.data.id !== "root";
-    const radius = terminal ? rimRadius : ringRadius(n.depth);
+    const radius = terminal ? rimRadius : ringRadius(n.depth - base);
     const out: LaidOutNode = {
       data: n.data,
       angle: n.angle,
       radius,
       x: Math.sin(n.angle) * radius,
       y: -Math.cos(n.angle) * radius,
-      depth: n.depth,
+      depth: n.depth - base,
       parentId,
       span: n.span,
       leaves: n.leaves,
-      origin: n.origin,
+      origin: atRoot ? n.origin : false,
       terminal,
     };
     nodes.push(out);
@@ -306,10 +372,10 @@ export function buildLayout(): Layout {
     });
   }
 
-  return { nodes, links, byId, extent, bbox };
+  return { nodes, links, byId, extent, bbox, focusId: raw.data.id, baseDepth: base, rim: rimRadius, rings, step };
 }
 
-/** Influence chords: secondary descent, bowed toward the centre. */
+/** Influence chords: secondary descent, bowed toward the center. */
 export function influenceArcs(byId: Map<string, LaidOutNode>) {
   const out: { id: string; from: string; to: string; path: string }[] = [];
   for (const s of allScripts) {

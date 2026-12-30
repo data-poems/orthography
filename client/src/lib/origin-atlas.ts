@@ -36,10 +36,10 @@ export function byYear(year: number): string {
 
 /**
  * Plate III's family pigments. The genealogy plate's palette fails a
- * deuteranopia simulation for several neighbouring pairs (Brahmic against the
+ * deuteranopia simulation for several neighboring pairs (Brahmic against the
  * grey of Origins, Mesopotamian against Mesoamerican, Latin against Slavic), so
  * this plate uses an Okabe–Ito-derived set, darkened enough to read as glyph
- * ink on vellum. Colour is never the only cue: the family is named in the
+ * ink on vellum. Color is never the only cue: the family is named in the
  * list, in the detail panel and in the family filter.
  */
 export const atlasFamilyColors: Record<Family, string> = {

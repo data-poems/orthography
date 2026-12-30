@@ -24,10 +24,10 @@ export const brahmicScripts: ScriptNode[] = [
     languages: ["Sanskrit", "Pali", "Prakrit", "Elu", "Saka", "Tocharian"],
     sample: "𑀓 𑀔 𑀕 𑀖 𑀗 𑀘 𑀙 𑀚",
     sampleNote: "ka kha ga gha ṅa ca cha ja — the phonetic varṇamālā order",
-    tagline: "The ancestor of 198 scripts, and the first alphabet to organise itself by phonetics.",
+    tagline: "The ancestor of 198 scripts, and the first alphabet to organize itself by phonetics.",
     detail: [
       "Brahmi was fully developed by the third century BC, when it appears in the rock-cut Edicts of Ashoka of 250–232 BC — the earliest indisputably dated inscriptions. Pottery inscriptions from Anuradhapura in Sri Lanka, dated 450–350 BC, strengthen the case that it was already in use well before that.",
-      "Its structural innovation is the abugida: each consonant sign carries an inherent vowel (a), which is overridden by attached vowel signs or cancelled by a virama. Justeson and Stephens proposed that the system arose from the practice of reciting a Semitic abjad's letters as consonant-plus-default-vowel syllables. The alphabetical order is not inherited from the Semitic abgad sequence at all but rebuilt from phonetic first principles — velar, palatal, retroflex, dental, labial, then approximants and sibilants — which is the sort of thing a culture with Panini's grammatical tradition would do, and which has kept that order in use across South and Southeast Asia for two thousand years.",
+      "Its structural innovation is the abugida: each consonant sign carries an inherent vowel (a), which is overridden by attached vowel signs or canceled by a virama. Justeson and Stephens proposed that the system arose from the practice of reciting a Semitic abjad's letters as consonant-plus-default-vowel syllables. The alphabetical order is not inherited from the Semitic abgad sequence at all but rebuilt from phonetic first principles — velar, palatal, retroflex, dental, labial, then approximants and sibilants — which is the sort of thing a culture with Panini's grammatical tradition would do, and which has kept that order in use across South and Southeast Asia for two thousand years.",
       "Its origins are genuinely contested. The mainstream position since Weber in 1856 and Bühler in 1895 derives it from a Semitic model, most probably Aramaic, given Achaemenid administrative contact. Indigenous-origin theories linking it to the Indus script remain unsupported by transitional evidence. Goyal noted in 1979 that the Semitic theory was held by nearly all Western scholars and the indigenous view chiefly by Indian ones, and Salomon has observed that both camps show nationalist bias.",
       "The name is modern: the script was variously called 'lath', 'Southern Aśokan' and 'Indian Pali' before Terrien de Lacouperie proposed 'Brahmi' in the 1880s, taking it from the list of 64 scripts in the Lalitavistara Sūtra, where Brahmi stands first. One survey counts 198 scripts ultimately derived from it. Its numerals, additive rather than positional in Ashoka's day, developed into the decimal place-value system that reached Europe as the Hindu-Arabic numerals.",
     ],
@@ -84,7 +84,7 @@ export const brahmicScripts: ScriptNode[] = [
     languages: ["Sanskrit"],
     tagline: "The Buddhist script of the Silk Road, still written by Japanese calligraphers.",
     detail: [
-      "Siddham — the name means 'accomplished', from the phrase used to open a text — was the script in which Sanskrit Buddhist texts travelled from India to China and Japan from the sixth century onward. A palm-leaf Siddham manuscript of 609 AD survives at Hōryū-ji in Japan, ending with a complete Sanskrit syllabary.",
+      "Siddham — the name means 'accomplished', from the phrase used to open a text — was the script in which Sanskrit Buddhist texts traveled from India to China and Japan from the sixth century onward. A palm-leaf Siddham manuscript of 609 AD survives at Hōryū-ji in Japan, ending with a complete Sanskrit syllabary.",
       "Its influence on Japan was disproportionate. Kūkai brought Siddham back from China in 806, and the practice of writing mantras in it (shittan) continues in Shingon Buddhism to this day. More consequentially, the gojūon ordering of the Japanese kana — a i u e o, then k s t n h m y r w — is the Sanskrit phonetic order inherited through Siddham, which means that Japanese dictionaries are still sorted according to a scheme devised by Indian grammarians.",
     ],
     facts: [{ label: "Legacy", value: "the gojūon order of Japanese kana" }],
@@ -112,7 +112,7 @@ export const brahmicScripts: ScriptNode[] = [
     tagline: "Kashmir's script, and the root of the Landa commercial hands.",
     detail: [
       "Sharada developed in Kashmir around the eighth century and remained the region's script for Sanskrit and Kashmiri for a thousand years, surviving in parallel with Devanagari — the Kangra Jawalamukhi inscription is written in both. It is now used only by Kashmiri Pandit priests for horoscopes and ritual formulae.",
-      "Its descendants were commercially important out of proportion to its own reach: Takri and Dogra in the hills, and the Landa group of merchant shorthands in the Punjab and Sindh — Khudabadi, Khojki, Mahajani, Multani — from which Guru Angad standardised Gurmukhi in the sixteenth century.",
+      "Its descendants were commercially important out of proportion to its own reach: Takri and Dogra in the hills, and the Landa group of merchant shorthands in the Punjab and Sindh — Khudabadi, Khojki, Mahajani, Multani — from which Guru Angad standardized Gurmukhi in the sixteenth century.",
     ],
     source: "https://en.wikipedia.org/wiki/Sharada_script",
   },
@@ -164,7 +164,7 @@ export const brahmicScripts: ScriptNode[] = [
     detail: [
       "Devanagari was in regular use by the eighth century AD and reached its modern form by about 1000. Its 48 primary characters — 14 vowels and 34 consonants — are arranged by the phonetic varṇamālā principle inherited from Brahmi, and the script has no case. Its signature is the śirorekhā, the horizontal headline that runs across the top of the letters and binds them into words; the Kutila inscription of Bareilly, dated 992 CE, shows that headline emerging.",
       "It is the fourth most widely adopted writing system in the world, used for more than 120 languages, of which Hindi is by far the largest, and it is an official script of both India and Nepal. Its orthography is close to phonemic, which makes it substantially easier to learn than English or French spelling.",
-      "Across medieval India it coexisted with local scripts used for administration and trade — Modi in Maharashtra, Kaithi in the Hindi belt, Mahajani among merchants — while Devanagari carried Sanskrit learning. Nineteenth- and twentieth-century standardisation, printing and finally the Hindi movement pushed it into general use and pushed the regional hands out.",
+      "Across medieval India it coexisted with local scripts used for administration and trade — Modi in Maharashtra, Kaithi in the Hindi belt, Mahajani among merchants — while Devanagari carried Sanskrit learning. Nineteenth- and twentieth-century standardization, printing and finally the Hindi movement pushed it into general use and pushed the regional hands out.",
     ],
     facts: [
       { label: "Characters", value: "48 primary (14 vowels, 34 consonants)" },
@@ -193,9 +193,9 @@ export const brahmicScripts: ScriptNode[] = [
     sample: "ੳ ਅ ੲ ਸ ਹ ਕ ਖ ਗ ਘ ਙ",
     sampleNote: "ūṛā, aiṛā, īṛī, sassā, hāhā, kakkā…",
     fontHint: "'Noto Serif Gurmukhi', serif",
-    tagline: "Standardised by the second Sikh Guru so scripture could be written exactly.",
+    tagline: "Standardized by the second Sikh Guru so scripture could be written exactly.",
     detail: [
-      "Guru Angad, the second Sikh Guru, standardised Gurmukhi in the sixteenth century from the existing Landa merchant scripts of the Punjab, which were notoriously ambiguous about vowels — adequate for a shopkeeper's ledger, unacceptable for scripture. The name means 'from the mouth of the Guru'.",
+      "Guru Angad, the second Sikh Guru, standardized Gurmukhi in the sixteenth century from the existing Landa merchant scripts of the Punjab, which were notoriously ambiguous about vowels — adequate for a shopkeeper's ledger, unacceptable for scripture. The name means 'from the mouth of the Guru'.",
       "The Guru Granth Sahib was compiled in it, which fixed the orthography and gave the script enormous prestige. Punjabi is now the clearest case of a language split across the alphabet's two great branches: Gurmukhi in Indian Punjab, descended through Sharada from Brahmi, and Shahmukhi in Pakistani Punjab, descended through Perso-Arabic from Aramaic.",
     ],
     source: "https://en.wikipedia.org/wiki/Gurmukhi",
@@ -223,7 +223,7 @@ export const brahmicScripts: ScriptNode[] = [
     tagline: "Devanagari with the headline removed, for speed of writing.",
     detail: [
       "Gujarati is a cursive development of Devanagari that dropped the śirorekhā headline — a change driven by the needs of merchants and bookkeepers writing quickly, which is why it was long called śarāphī, 'banker's script'. It appears in a fully formed literary role from around the seventeenth century.",
-      "Because Gujarat was the base of the Indian Ocean trading diaspora, the script travelled widely: it is used across East Africa and by Gujarati communities worldwide, and Parsi Zoroastrian literature in India was largely printed in it.",
+      "Because Gujarat was the base of the Indian Ocean trading diaspora, the script traveled widely: it is used across East Africa and by Gujarati communities worldwide, and Parsi Zoroastrian literature in India was largely printed in it.",
     ],
     source: "https://en.wikipedia.org/wiki/Gujarati_script",
   },
@@ -249,7 +249,7 @@ export const brahmicScripts: ScriptNode[] = [
     fontHint: "'Noto Serif Bengali', serif",
     tagline: "The fifth most used script in the world, shared by two national languages.",
     detail: [
-      "The Bengali-Assamese script descends through the eastern Gaudi and Siddham line and had taken recognisable form by about 1000 AD. Its headline is present but curved and interrupted, and its conjunct consonants are among the most elaborate in the Brahmic family. Ishwar Chandra Vidyasagar's nineteenth-century reforms and the arrival of movable type standardised the modern form.",
+      "The Bengali-Assamese script descends through the eastern Gaudi and Siddham line and had taken recognizable form by about 1000 AD. Its headline is present but curved and interrupted, and its conjunct consonants are among the most elaborate in the Brahmic family. Ishwar Chandra Vidyasagar's nineteenth-century reforms and the arrival of movable type standardized the modern form.",
       "Bengali and Assamese are written with essentially the same script, differing in two letters (Assamese ৰ and ৱ), and it also serves Meitei alongside its own revived Meitei Mayek script, plus Sylheti and Bishnupriya. With around 300 million users it ranks fifth worldwide.",
       "Its cousins in the eastern branch include Tirhuta for Maithili, Odia — whose distinctive umbrella-shaped tops are an adaptation to writing on palm leaf without splitting it — and the Newar Prachalit script of Kathmandu.",
     ],
@@ -440,7 +440,7 @@ export const brahmicScripts: ScriptNode[] = [
     languages: ["Sanskrit", "Tamil", "Manipravalam"],
     tagline: "The script Tamil merchants carried to Southeast Asia, seeding a dozen alphabets.",
     detail: [
-      "The Pallava dynasty's script, and the Grantha script that developed from it for writing Sanskrit in the Tamil country, is the single most consequential export in the history of writing after Phoenician. Pallava and Grantha letterforms travelled with Tamil and Sanskrit-literate merchants, Brahmins and Buddhist monks across the Bay of Bengal from roughly the fourth century AD.",
+      "The Pallava dynasty's script, and the Grantha script that developed from it for writing Sanskrit in the Tamil country, is the single most consequential export in the history of writing after Phoenician. Pallava and Grantha letterforms traveled with Tamil and Sanskrit-literate merchants, Brahmins and Buddhist monks across the Bay of Bengal from roughly the fourth century AD.",
       "Scholars connect this southern Indian tradition with early Khmer, Mon, Kawi and Cham writing. The later connections among Khmer, Sukhothai and Lao writing are harder to trace. Grantha itself remains in restricted use for writing Sanskrit in Tamil Nadu, where the Tamil script has too few consonants for Sanskrit's aspirates.",
     ],
     facts: [{ label: "Related traditions", value: "Khmer, Thai, Lao, Burmese, Javanese, Baybayin, Tamil, Malayalam" }],
@@ -469,7 +469,7 @@ export const brahmicScripts: ScriptNode[] = [
     tagline: "The simplest Brahmic inventory, because Tamil needs no aspirates.",
     detail: [
       "Tamil has the smallest consonant inventory of any major Brahmic script, because Tamil phonology does not distinguish voiced from voiceless or aspirated from unaspirated stops — one letter covers what Devanagari needs four for. Voicing is determined by position, so the script can afford to leave it unwritten.",
-      "It descends from Pallava, with the earlier Tamil-Brahmi and Vatteluttu traditions behind it, and was substantially reformed by Periyar E. V. Ramasamy in 1935 and again officially in 1978 to regularise vowel signs for typewriters and printing. For Sanskrit loanwords that need the missing consonants, the Grantha letters ஜ ஷ ஸ ஹ are borrowed back in.",
+      "It descends from Pallava, with the earlier Tamil-Brahmi and Vatteluttu traditions behind it, and was substantially reformed by Periyar E. V. Ramasamy in 1935 and again officially in 1978 to regularize vowel signs for typewriters and printing. For Sanskrit loanwords that need the missing consonants, the Grantha letters ஜ ஷ ஸ ஹ are borrowed back in.",
       "Tamil is one of the world's longest continuously written languages, with a literary record running from the Sangam poems of the early centuries AD, and it is an official language in India, Sri Lanka and Singapore.",
     ],
     source: "https://en.wikipedia.org/wiki/Tamil_script",
@@ -497,7 +497,7 @@ export const brahmicScripts: ScriptNode[] = [
     tagline: "Grantha's fullest development, with the largest letter inventory in India.",
     detail: [
       "Malayalam developed from the Grantha script and retains the full Sanskrit consonant inventory, giving it one of the largest letter repertoires of any Indian script — well over fifty basic characters plus an elaborate system of conjuncts. Its rounded forms come from palm-leaf writing.",
-      "A significant reform in 1971 simplified the conjunct system for printing and typewriters, splitting many stacked ligatures into sequences with an explicit vowel-cancelling mark. Both the old and new orthographies remain in circulation, which occasionally causes friction in digital text.",
+      "A significant reform in 1971 simplified the conjunct system for printing and typewriters, splitting many stacked ligatures into sequences with an explicit vowel-canceling mark. Both the old and new orthographies remain in circulation, which occasionally causes friction in digital text.",
     ],
     source: "https://en.wikipedia.org/wiki/Malayalam_script",
   },
@@ -521,10 +521,10 @@ export const brahmicScripts: ScriptNode[] = [
     sample: "ක ඛ ග ඝ ඞ ච ඡ ජ",
     sampleNote: "ka kha ga gha ṅa ca cha ja",
     fontHint: "'Noto Serif Sinhala', serif",
-    tagline: "Sri Lanka's rounded script, with prenasalised consonants unique in the family.",
+    tagline: "Sri Lanka's rounded script, with prenasalized consonants unique in the family.",
     detail: [
       "Sinhala descends from the southern Brahmic line by way of Pallava and Grantha influence, and is notable for its almost entirely curvilinear letterforms — a palm-leaf adaptation carried further than anywhere else. The oldest Brahmi inscriptions on the island, at Anuradhapura, are dated 450–350 BC, which makes Sri Lanka important evidence for Brahmi's own early history.",
-      "The script has dedicated letters for prenasalised stops (ඟ ඬ ඳ ඹ), a feature specific to Sinhala phonology and found in no other Brahmic script. Its full inventory divides into the śuddha (pure) letters needed for Sinhala and the miśra (mixed) set retained for Pali and Sanskrit.",
+      "The script has dedicated letters for prenasalized stops (ඟ ඬ ඳ ඹ), a feature specific to Sinhala phonology and found in no other Brahmic script. Its full inventory divides into the śuddha (pure) letters needed for Sinhala and the miśra (mixed) set retained for Pali and Sanskrit.",
     ],
     source: "https://en.wikipedia.org/wiki/Sinhala_script",
   },
@@ -583,7 +583,7 @@ export const brahmicScripts: ScriptNode[] = [
     tagline: "Attributed to King Ram Khamhaeng in 1283, and tonally ingenious.",
     detail: [
       "Tradition credits King Ram Khamhaeng with creating Thai writing in 1283. Scholars debate the date of the inscription and the role of Khmer models in the writing used at Sukhothai.",
-      "Thai's cleverest feature is tonal. Rather than marking all five tones with diacritics, the script sorts consonants into three classes (high, mid, low) which, combined with syllable structure, vowel length and four tone marks, determine the tone — an economical solution, though it means Thai spelling encodes historical rather than current pronunciation and must largely be memorised. The script has 44 consonant letters for 21 consonant sounds, keeps Sanskrit and Pali letters that are now homophonous, writes vowels before, after, above and below the consonant, and uses no spaces between words.",
+      "Thai's cleverest feature is tonal. Rather than marking all five tones with diacritics, the script sorts consonants into three classes (high, mid, low) which, combined with syllable structure, vowel length and four tone marks, determine the tone — an economical solution, though it means Thai spelling encodes historical rather than current pronunciation and must largely be memorized. The script has 44 consonant letters for 21 consonant sounds, keeps Sanskrit and Pali letters that are now homophonous, writes vowels before, after, above and below the consonant, and uses no spaces between words.",
     ],
     facts: [
       { label: "Traditional date", value: "AD 1283, Ram Khamhaeng inscription" },
@@ -718,7 +718,7 @@ export const brahmicScripts: ScriptNode[] = [
     sample: "ꦏ ꦑ ꦒ ꦔ",
     sampleNote: "ka kha ga nga",
     fontHint: "'Noto Sans Javanese', serif",
-    tagline: "Named for the first four letters of a sentence about two quarrelling messengers.",
+    tagline: "Named for the first four letters of a sentence about two quarreling messengers.",
     detail: [
       "The Javanese script is called Hanacaraka after its traditional letter order, which spells out a legend: Hana caraka, data sawala, padha jayanya, maga bathanga — 'there were two messengers, they fell out, they were equally strong, both became corpses.' The whole alphabet is a sentence.",
       "It was the general script of Java until Dutch colonial schooling and then Indonesian independence made Latin universal. Since the 2000s Yogyakarta and Central Java have promoted revival through school curricula, signage and Unicode support, though everyday use remains limited.",
@@ -802,7 +802,7 @@ export const brahmicScripts: ScriptNode[] = [
     tagline: "Designed in 1925 so Santali would not have to be written in anyone else's alphabet.",
     detail: [
       "Raghunath Murmu created Ol Chiki in 1925 for Santali, an Austroasiatic language that had been written variously in Bengali, Odia, Devanagari and Latin, none of which fitted its phonology — particularly its checked consonants. He designed 30 letters, each shape referring to an object or action whose name begins with that sound, and unusually for South Asia made it a true alphabet rather than an abugida.",
-      "The script became a focus of Santal cultural assertion, and its adoption was formalised when Santali was added to the Eighth Schedule of the Indian Constitution in 2003. It is now taught in schools across four states.",
+      "The script became a focus of Santal cultural assertion, and its adoption was formalized when Santali was added to the Eighth Schedule of the Indian Constitution in 2003. It is now taught in schools across four states.",
     ],
     facts: [{ label: "Created", value: "1925, by Raghunath Murmu" }],
     source: "https://en.wikipedia.org/wiki/Ol_Chiki_script",

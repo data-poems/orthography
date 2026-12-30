@@ -115,16 +115,16 @@ export default function CharacterInventory({
 
   useEffect(() => {
     if (!open || inventory !== undefined) return;
-    let cancelled = false;
+    let canceled = false;
     // This Unicode-derived sheet (3.0 MB of source; a 1.7 MB chunk, 0.54 MB
     // gzipped) is deliberately a separate Vite chunk; a reader who only
     // follows the tree never pays to download the world's ideographs. It is
     // fetched only when the accordion opens.
     import("@/data/inventories").then(({ inventories }) => {
-      if (!cancelled) setInventory(inventories[scriptId] ?? null);
+      if (!canceled) setInventory(inventories[scriptId] ?? null);
     });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [open, inventory, scriptId]);
 

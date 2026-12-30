@@ -8,10 +8,10 @@ import { currentTheme, switchTheme } from "@/lib/theme";
 
 export default function ThemeSwitch({ variant }: { variant: "rail" | "icon" }) {
   const midnight = currentTheme() === "midnight";
-  const label = midnight ? "Paper ground" : "Midnight ground";
+  const label = midnight ? "Light mode" : "Dark mode";
   if (variant === "rail") {
     return (
-      <button type="button" onClick={switchTheme} aria-label={label} title={label} className="rail-btn">
+      <button type="button" onClick={switchTheme} aria-label={label} title={label} className="rail-btn [@media(pointer:coarse)]:!h-11 [@media(pointer:coarse)]:!w-11">
         {midnight ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
       </button>
     );

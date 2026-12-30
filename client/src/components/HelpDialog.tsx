@@ -22,14 +22,14 @@ export default function HelpDialog({
             How to read this chart
           </DialogTitle>
           <DialogDescription className="text-[14.5px] italic text-[var(--ink-mid)]">
-            A radial genealogy. The centre is the moment of invention; each ring
+            A radial genealogy. The center is the moment of invention; each ring
             outward is one step of descent.
           </DialogDescription>
         </DialogHeader>
 
         <div className="quire-scroll max-h-[60vh] overflow-y-auto pr-1 text-[15.5px] leading-[1.62]">
           <p className="mb-3">
-            The dark point at the centre is not a script. It stands for the act of
+            The dark point at the center is not a script. It stands for the act of
             invention itself. The scripts on the innermost ring — cuneiform,
             Egyptian hieroglyphs, the Shang oracle bones, the Mesoamerican
             systems, and the handful of later inventions such as Cherokee and
@@ -38,12 +38,12 @@ export default function HelpDialog({
             something already written.
           </p>
           <p className="mb-3">
-            <span className="text-[var(--rubric)]">Hovering</span> a node
-            illuminates its full line of descent back to the centre in vermilion,
-            the way a reader traces a genealogy with a finger. Clicking commits:
-            the leaf on the right carries the specimen, the dates, and the
-            history. Every node in the leaf is clickable, so you can walk a
-            lineage entry by entry.
+            <span className="text-[var(--rubric)]">A plus</span> marks what
+            opens: click a tinted slice, its name on the rim, or a script with
+            a plus, and that branch becomes the whole wheel. A named script with nothing below it opens its leaf:
+            the specimen, the dates, and the history. The name in the middle
+            opens the leaf of the branch you are in, and the ring around it
+            goes back up.
           </p>
           <div className="specimen mb-4 px-4 py-3">
             <div className="caption mb-2">Reading the marks</div>
@@ -77,7 +77,7 @@ export default function HelpDialog({
             Keyboard: <span style={{ fontFamily: "var(--font-mono)" }}>/</span> to
             search, <span style={{ fontFamily: "var(--font-mono)" }}>?</span> for
             this note, <span style={{ fontFamily: "var(--font-mono)" }}>Esc</span>{" "}
-            to close the leaf. Drag to pan, scroll to zoom.
+            to close the leaf. Choose a branch to open it as the whole wheel; the middle, Escape or a scroll back goes up.
           </p>
         </div>
 

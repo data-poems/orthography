@@ -28,8 +28,8 @@ export const semiticScripts: ScriptNode[] = [
     detail: [
       "The entire corpus is small — some thirty to forty inscriptions and fragments from Serabit el-Khadim in the Sinai, where Egyptian expeditions mined turquoise beside a temple to Hathor, plus two from Wadi el-Hol in Middle Egypt. Together with about twenty Proto-Canaanite inscriptions this material is collectively called Early Alphabetic.",
       "Its principle is acrophony. A scribe took an Egyptian hieroglyph, kept its picture, discarded its Egyptian sound, and assigned it the first consonant of the Canaanite word for the thing pictured. The hieroglyph for pr, \"house\" (Gardiner O1), became the sign for /b/ because the Canaanite word was baytu — and it is still with us as bet, beta and B. The ox-head, ʾalp, became the sign for the glottal stop; tipped over and eventually inverted, it is the letter A. The head of a man, raʾš, became resh and R.",
-      "Dating decides authorship. An early date around 1850 BC places the invention inside Egypt, among Semitic-speaking workers in an Egyptian institution; a late date around 1550 BC places it in Canaan. The Wadi el-Hol inscriptions, dated roughly 1900–1800 BC and cut beside a desert road linking Thebes and Abydos deep in literate Egypt, favour the early Egyptian scenario.",
-      "The finds were made in stages: E. H. Palmer copied inscriptions in Wadi Magharah in the winter of 1868–69, Hilda and Flinders Petrie excavated Serabit el-Khadim in 1904–05, and Alan Gardiner numbered and analysed the material in 1916. Gardiner's breakthrough was recognising the recurring word bʿlt, \"to the Lady\" — Hathor — confirmed by a parallel hieroglyphic text reading \"Beloved of Hathor, Lady of Turquoise.\" John and Deborah Darnell found the Wadi el-Hol texts in 1999.",
+      "Dating decides authorship. An early date around 1850 BC places the invention inside Egypt, among Semitic-speaking workers in an Egyptian institution; a late date around 1550 BC places it in Canaan. The Wadi el-Hol inscriptions, dated roughly 1900–1800 BC and cut beside a desert road linking Thebes and Abydos deep in literate Egypt, favor the early Egyptian scenario.",
+      "The finds were made in stages: E. H. Palmer copied inscriptions in Wadi Magharah in the winter of 1868–69, Hilda and Flinders Petrie excavated Serabit el-Khadim in 1904–05, and Alan Gardiner numbered and analyzed the material in 1916. Gardiner's breakthrough was recognizing the recurring word bʿlt, \"to the Lady\" — Hathor — confirmed by a parallel hieroglyphic text reading \"Beloved of Hathor, Lady of Turquoise.\" John and Deborah Darnell found the Wadi el-Hol texts in 1999.",
     ],
     facts: [
       { label: "Corpus", value: "~30–40 inscriptions, plus 2 at Wadi el-Hol" },
@@ -42,7 +42,7 @@ export const semiticScripts: ScriptNode[] = [
   {
     id: "proto-canaanite",
     fontHint: "'Noto Sans Phoenician', serif",
-    sampleNote: "Not encoded in Unicode. Shown in Phoenician, the standardised form this early Canaanite writing settled into.",
+    sampleNote: "Not encoded in Unicode. Shown in Phoenician, the standardized form this early Canaanite writing settled into.",
     sample: "𐤀𐤅𐤈",
     name: "Proto-Canaanite",
     parent: "proto-sinaitic",
@@ -59,7 +59,7 @@ export const semiticScripts: ScriptNode[] = [
     tagline: "The Late Bronze Age stage between the Sinai inscriptions and Phoenician.",
     detail: [
       "Proto-Canaanite is the label for Early Alphabetic writing once it is in Canaan proper, in the Late Bronze Age. The letterforms are still variable and the direction still unfixed — texts run right to left, left to right, vertically, and boustrophedon. The Khirbet Qeiyafa ostracon, around the tenth century BC, and the bronze arrowheads from al-Khader near Bethlehem, around 1100 BC, sit at the transition to Phoenician proper.",
-      "The distinction between Proto-Canaanite and early Phoenician is conventional rather than substantive: the same tradition, before and after the letterforms and the writing direction stabilised. The Late Bronze Age collapse of 1200–1150 BC falls in the middle of this development, and it is precisely as the palace scribal bureaucracies died that the small, learnable alphabet spread.",
+      "The distinction between Proto-Canaanite and early Phoenician is conventional rather than substantive: the same tradition, before and after the letterforms and the writing direction stabilized. The Late Bronze Age collapse of 1200–1150 BC falls in the middle of this development, and it is precisely as the palace scribal bureaucracies died that the small, learnable alphabet spread.",
     ],
     source: "https://en.wikipedia.org/wiki/Proto-Canaanite_alphabet",
   },
@@ -86,7 +86,7 @@ export const semiticScripts: ScriptNode[] = [
       "Twenty-two letters along the Levantine coast, later adapted for Greek.",
     detail: [
       "Phoenician was the first script with a fixed writing direction: horizontal, right to left. Everything before it had been multidirectional. Twenty-two letters, all consonants, no vowels — a system small enough that a merchant could learn it, which is precisely the point. Where cuneiform and hieroglyphs required a trained scribal class, the alphabet did not.",
-      "The conventional starting date of 1050 BC reflects an epigraphic gap rather than an event; the oldest securely dated inscriptions are of the tenth century BC, with the Ahiram sarcophagus at Byblos showing a fully developed script by about 1000 BC. From the ninth century the script travelled with Phoenician shipping, and was borrowed by the Greeks, by the peoples of Asia Minor, and across Italy. Herodotus credited the Phoenician prince Cadmus with bringing the phoinikeia grammata, \"Phoenician letters,\" to Greece.",
+      "The conventional starting date of 1050 BC reflects an epigraphic gap rather than an event; the oldest securely dated inscriptions are of the tenth century BC, with the Ahiram sarcophagus at Byblos showing a fully developed script by about 1000 BC. From the ninth century the script traveled with Phoenician shipping, and was borrowed by the Greeks, by the peoples of Asia Minor, and across Italy. Herodotus credited the Phoenician prince Cadmus with bringing the phoinikeia grammata, \"Phoenician letters,\" to Greece.",
       "Punic, its Carthaginian form, remained in use in North Africa into the Roman period, with a cursive Neo-Punic hand persisting after the fall of Carthage. The earliest Aramaic inscriptions look much like Phoenician. Scholars disagree over whether scribes borrowed directly from Phoenician or drew on related Canaanite models.",
       "The Phoenician alphabet was inscribed on UNESCO's Memory of the World register in 2005, on Lebanon's nomination, for the collection in the National Museum of Beirut.",
     ],
@@ -120,7 +120,7 @@ export const semiticScripts: ScriptNode[] = [
     tagline: "The original Hebrew script, displaced by Aramaic but not quite killed.",
     detail: [
       "A distinctively Hebrew variant of Proto-Canaanite emerged around 800 BC and served the kingdoms of Israel and Judah; the Siloam inscription of about 700 BC is a well-known example, and the tenth-century Gezer calendar sits just before the split, with scholars divided over whether its language is Hebrew or Phoenician.",
-      "After the Babylonian exile Jews increasingly wrote Hebrew in the Imperial Aramaic script, and from the third century BC in its stylised square form. Paleo-Hebrew never entirely vanished: it was used for coin legends as a nationalist gesture during the Hasmonean period and both Jewish revolts, and for the divine name in some Dead Sea Scrolls. The Samaritans, who did not go into exile, kept it — their script is the direct continuation.",
+      "After the Babylonian exile Jews increasingly wrote Hebrew in the Imperial Aramaic script, and from the third century BC in its stylized square form. Paleo-Hebrew never entirely vanished: it was used for coin legends as a nationalist gesture during the Hasmonean period and both Jewish revolts, and for the divine name in some Dead Sea Scrolls. The Samaritans, who did not go into exile, kept it — their script is the direct continuation.",
     ],
     source: "https://en.wikipedia.org/wiki/Paleo-Hebrew_alphabet",
   },
@@ -225,12 +225,12 @@ export const semiticScripts: ScriptNode[] = [
     tagline: "An abugida invented in fourth-century Aksum, still written every day.",
     detail: [
       "Ge'ez, called fidäl, began as a consonantal abjad derived from Ancient South Arabian — 26 letters against South Arabian's 29, with 24 direct correspondences. The earliest Semitic inscriptions in Eritrea date to the ninth century BC; the oldest known Ge'ez text is the Hawulti obelisk at Matara in Eritrea. Where South Arabian was boustrophedon, Old Ge'ez settled on right-to-left, and modern Ge'ez runs left to right.",
-      "The decisive event is the vocalisation of the fourth century AD. The first fully vocalised texts are the inscriptions of King Ezana of Aksum, with a single vocalised letter appearing on a coin of his predecessor Wazeba some thirty years earlier. Each consonant acquired seven forms for the seven vowel orders (ä, u, i, a, e, ə, o), plus labiovelar eighth forms — turning an abjad into an abugida in what was, by the standards of script history, an instant.",
+      "The decisive event is the vocalization of the fourth century AD. The first fully vocalized texts are the inscriptions of King Ezana of Aksum, with a single vocalized letter appearing on a coin of his predecessor Wazeba some thirty years earlier. Each consonant acquired seven forms for the seven vowel orders (ä, u, i, a, e, ə, o), plus labiovelar eighth forms — turning an abjad into an abugida in what was, by the standards of script history, an instant.",
       "How that happened is debated. Kobishchanov, Peter T. Daniels and others have suggested Indian influence, since Aksum sat on the trade route between India and the Greco-Roman world and Brahmic scripts already worked this way. Ethiopian church tradition credits Frumentius — Abba Selama — and Aksumite scholars, in the same fourth century that saw Ezana's conversion to Christianity.",
       "Today the script carries Amharic, Tigrinya, Tigre and several Gurage languages, with Ge'ez itself surviving as the liturgical language of the Ethiopian and Eritrean Orthodox churches. Since 1991 several Ethiopian languages, including Oromo and Somali, have moved to the Latin alphabet.",
     ],
     facts: [
-      { label: "Vocalised", value: "4th century AD, under Ezana of Aksum" },
+      { label: "Vocalized", value: "4th century AD, under Ezana of Aksum" },
       { label: "Vowel orders", value: "7 (plus labiovelar 8th forms)" },
       { label: "Sort order", value: "halähamä, not abgad" },
     ],
@@ -259,8 +259,8 @@ export const semiticScripts: ScriptNode[] = [
     tagline: "The Berber script: ancient Libyco-Berber, kept alive by the Tuareg and now official in Morocco.",
     detail: [
       "The Libyco-Berber script appears in Numidian inscriptions from around the third century BC, most famously in the bilingual Punic-Libyan dedication from Dougga. Its geometric letterforms — dots, lines, circles, crosses — are probably derived from a transitional Proto-Canaanite or Old Phoenician stage; Werner Pichler places the borrowing at 1000–800 BC.",
-      "Among the Tuareg the script survived continuously as Tifinagh, used for personal messages, poetry, jewellery inscriptions and rock graffiti, and taught largely by women. Its direction is famously unfixed, running vertically, horizontally, or in boustrophedon depending on the writer and surface.",
-      "In 2003 Morocco adopted a standardised Neo-Tifinagh, developed by the Institut Royal de la Culture Amazighe, as the official script for Tamazight — an ancient script returned to state use, now on school books and public signage.",
+      "Among the Tuareg the script survived continuously as Tifinagh, used for personal messages, poetry, jewelry inscriptions and rock graffiti, and taught largely by women. Its direction is famously unfixed, running vertically, horizontally, or in boustrophedon depending on the writer and surface.",
+      "In 2003 Morocco adopted a standardized Neo-Tifinagh, developed by the Institut Royal de la Culture Amazighe, as the official script for Tamazight — an ancient script returned to state use, now on school books and public signage.",
     ],
     facts: [{ label: "Official in Morocco", value: "since 2003 (Neo-Tifinagh, IRCAM standard)" }],
     source: "https://en.wikipedia.org/wiki/Tifinagh",
@@ -289,13 +289,13 @@ export const semiticScripts: ScriptNode[] = [
     tagline:
       "An administrative hand used from Egypt to the Indus.",
     detail: [
-      "The earliest Aramaic letters closely resemble Phoenician ones. Scholars have proposed both direct borrowing and development from related Canaanite models. A distinct Aramaic hand emerged by the eighth century BC. What made it dominant was politics rather than design. Aramaic became the administrative lingua franca of the Neo-Assyrian and Neo-Babylonian empires — displacing Akkadian and, with it, cuneiform — and then of the Achaemenid Empire, where after Darius I's conquests a highly standardised Imperial Aramaic was used from Egypt to the Indus.",
+      "The earliest Aramaic letters closely resemble Phoenician ones. Scholars have proposed both direct borrowing and development from related Canaanite models. A distinct Aramaic hand emerged by the eighth century BC. What made it dominant was politics rather than design. Aramaic became the administrative lingua franca of the Neo-Assyrian and Neo-Babylonian empires — displacing Akkadian and, with it, cuneiform — and then of the Achaemenid Empire, where after Darius I's conquests a highly standardized Imperial Aramaic was used from Egypt to the Indus.",
       "Two glyph styles developed: a conservative lapidary hand for stone and a cursive for leather and papyrus. The cursive won, and the lapidary style had largely disappeared by the third century BC. When the empire fell in 331 BC the standard fragmented, and each region's cursive went its own way — which is exactly why the descendant scripts are so numerous and so visually distinct.",
       "Those descendants include the Jewish square script that became modern Hebrew, Syriac, Palmyrene, Nabataean and hence Arabic, Mandaic, the Pahlavi script of Middle Persian, and the Sogdian cursive that led through Old Uyghur to Mongolian and Manchu. Kharosthi derives from Aramaic. The extent of Aramaic influence on Brahmi is disputed.",
       "The conventional division of the alphabet's spread runs along this line: Mediterranean scripts (Anatolia, Greece, Italy) were adapted from Phoenician around the eighth century BC, while eastern scripts (Levant, Persia, Central Asia, India) were adapted from Imperial Aramaic around the sixth.",
     ],
     facts: [
-      { label: "Standardised", value: "c. 500 BC as Imperial Aramaic, under Darius I" },
+      { label: "Standardized", value: "c. 500 BC as Imperial Aramaic, under Darius I" },
       { label: "Replaced", value: "Akkadian cuneiform, and Paleo-Hebrew" },
       { label: "Descendant scripts", value: "Hebrew, Syriac, Arabic, Mongolian and more" },
     ],
@@ -323,14 +323,14 @@ export const semiticScripts: ScriptNode[] = [
     fontHint: "'Noto Serif Hebrew', serif",
     tagline: "The Aramaic square script, adopted for Hebrew and never given up.",
     detail: [
-      "The modern Hebrew alphabet is a stylised form of Imperial Aramaic, which Jewish tradition acknowledged by calling it Ktav Ashuri, \"Assyrian script,\" since its origins in Mesopotamia were known. Twenty-two letters, no case, right to left, with five letters taking distinct final forms. Jews began using it after the Babylonian exile, adopted the square form during the third century BC, and had settled on it entirely by the first century BC.",
-      "It began as a pure abjad and became what Peter Daniels calls an impure abjad: the weak consonants aleph, he, waw and yod double as matres lectionis marking vowels, and scribes later devised full pointing systems. Several competing systems existed; the Tiberian vocalisation prevailed, refined and transmitted by Aaron ben Moses ben Asher and his family, and it carries both vowel points (niqqud) and cantillation marks for chanting. The Aleppo Codex of the tenth century is its canonical witness. Everyday modern Hebrew omits the points entirely and relies on root patterns.",
+      "The modern Hebrew alphabet is a stylized form of Imperial Aramaic, which Jewish tradition acknowledged by calling it Ktav Ashuri, \"Assyrian script,\" since its origins in Mesopotamia were known. Twenty-two letters, no case, right to left, with five letters taking distinct final forms. Jews began using it after the Babylonian exile, adopted the square form during the third century BC, and had settled on it entirely by the first century BC.",
+      "It began as a pure abjad and became what Peter Daniels calls an impure abjad: the weak consonants aleph, he, waw and yod double as matres lectionis marking vowels, and scribes later devised full pointing systems. Several competing systems existed; the Tiberian vocalization prevailed, refined and transmitted by Aaron ben Moses ben Asher and his family, and it carries both vowel points (niqqud) and cantillation marks for chanting. The Aleppo Codex of the tenth century is its canonical witness. Everyday modern Hebrew omits the points entirely and relies on root patterns.",
       "The script was adapted for the languages of the diaspora — Yiddish (where it functions as a true alphabet, spelling out vowels), Ladino, Judeo-Arabic, Judeo-Persian, Karaim — and returned to everyday use with the revival of Hebrew as a spoken language in the nineteenth and twentieth centuries. It is used informally in Israel to write Levantine Arabic, particularly among Druze.",
       "One archaeological curiosity: Iron Age abecedaries such as the Zayit Stone and the Izbet Sartah ostracon show letter orders differing from the modern one, including a pe-ayin sequence. Chapters 2 to 4 of the Book of Lamentations are acrostics in that older order, which is used as evidence that they were composed soon after the events they describe.",
     ],
     facts: [
       { label: "Letters", value: "22, with 5 final forms" },
-      { label: "Vocalisation", value: "Tiberian niqqud, perfected by the ben Asher family" },
+      { label: "Vocalization", value: "Tiberian niqqud, perfected by the ben Asher family" },
       { label: "Revived as spoken", value: "19th–20th century" },
     ],
     source: "https://en.wikipedia.org/wiki/Hebrew_alphabet",
@@ -358,7 +358,7 @@ export const semiticScripts: ScriptNode[] = [
     detail: [
       "Syriac is the Aramaic cursive of Edessa, and became the script and language of Eastern Christianity. Three principal hands developed: Estrangela, the oldest and most angular, still used for headings; Serto or West Syriac, used by the Syriac Orthodox and Maronite churches; and Madnhaya or East Syriac, used by the Chaldean and Assyrian churches. It is fully cursive, with letters joining and taking contextual forms.",
       "Syriac Christianity carried the script extraordinarily far. Missionary networks took it along the Silk Road as far as Xi'an, where the Nestorian Stele of 781 carries Syriac alongside Chinese, and to India, where Suriyani Malayalam was written in Syriac letters. Arabic written in Syriac script is called Garshuni.",
-      "Its vocalisation systems are historically important in their own right: East Syriac dots and West Syriac Greek-derived vowel signs are widely thought to have influenced the development of Arabic and Hebrew pointing. Syriac remains the liturgical language of several churches, and Neo-Aramaic dialects are still written in it.",
+      "Its vocalization systems are historically important in their own right: East Syriac dots and West Syriac Greek-derived vowel signs are widely thought to have influenced the development of Arabic and Hebrew pointing. Syriac remains the liturgical language of several churches, and Neo-Aramaic dialects are still written in it.",
     ],
     facts: [{ label: "Principal hands", value: "Estrangela, Serto (West), Madnhaya (East)" }],
     source: "https://en.wikipedia.org/wiki/Syriac_alphabet",
@@ -434,8 +434,8 @@ export const semiticScripts: ScriptNode[] = [
     languages: ["Nabataean Aramaic", "Old Arabic"],
     tagline: "Petra's cursive, which ligatured itself into the Arabic alphabet.",
     detail: [
-      "The Nabataeans were northern Arab tribes who established a kingdom centred on Petra; their inscriptions, from the second and first centuries BC onwards, are in the Aramaic language with growing Arabic features. The script split into a formal monumental hand and a cursive papyrus hand in which letters increasingly joined up.",
-      "That cursive is the direct ancestor of the Arabic alphabet. The transition can be followed through fourth- to sixth-century inscriptions such as those at Namara and Zabad, in which the letterforms shift progressively from Nabataean towards recognisable Arabic. The majority scholarly view derives Arabic from Nabataean; a minority favours a Syriac route.",
+      "The Nabataeans were northern Arab tribes who established a kingdom centered on Petra; their inscriptions, from the second and first centuries BC onwards, are in the Aramaic language with growing Arabic features. The script split into a formal monumental hand and a cursive papyrus hand in which letters increasingly joined up.",
+      "That cursive is the direct ancestor of the Arabic alphabet. The transition can be followed through fourth- to sixth-century inscriptions such as those at Namara and Zabad, in which the letterforms shift progressively from Nabataean towards recognizable Arabic. The majority scholarly view derives Arabic from Nabataean; a minority favors a Syriac route.",
     ],
     source: "https://en.wikipedia.org/wiki/Nabataean_alphabet",
   },
@@ -462,8 +462,8 @@ export const semiticScripts: ScriptNode[] = [
     tagline: "The second most widely used script on earth, and the most thoroughly cursive.",
     detail: [
       "Arabic is the second most widely used alphabetic writing system after Latin, and the second by number of countries. It is obligatorily cursive: every letter has isolated, initial, medial and final forms, and the script has no case. Twenty-eight letters, right to left, with short vowels written only optionally as diacritics — an abjad in Arabic, though when adapted for Kurdish, Uyghur or Kashmiri, where vowel marking became mandatory, it functions as a true alphabet.",
-      "Its skeletal structure, the rasm, distinguishes far fewer shapes than letters; the i'jām dots that separate b from t from th, and the vowel signs, were added systematically in the seventh and eighth centuries as the Qur'anic text was standardised. The great calligraphic hands — Kufic, Naskh, Thuluth, Nastaliq, Diwani — turned that structure into the central visual art of Islamic civilisation, in a culture where figural representation was constrained.",
-      "The script travelled with Islam and was adapted with additional letters almost everywhere it went: Persian added پ چ ژ گ; Urdu developed the hanging Nastaliq style; Ottoman Turkish, Chagatai, Kazakh, Tatar and Uyghur all had Arabic orthographies; Jawi wrote Malay, Pegon wrote Javanese, Ajami wrote Hausa, Yoruba and Swahili, Sorabe wrote Malagasy, Arwi wrote Tamil, and Aljamiado wrote Spanish and Ladino in Iberia.",
+      "Its skeletal structure, the rasm, distinguishes far fewer shapes than letters; the i'jām dots that separate b from t from th, and the vowel signs, were added systematically in the seventh and eighth centuries as the Qur'anic text was standardized. The great calligraphic hands — Kufic, Naskh, Thuluth, Nastaliq, Diwani — turned that structure into the central visual art of Islamic civilization, in a culture where figural representation was constrained.",
+      "The script traveled with Islam and was adapted with additional letters almost everywhere it went: Persian added پ چ ژ گ; Urdu developed the hanging Nastaliq style; Ottoman Turkish, Chagatai, Kazakh, Tatar and Uyghur all had Arabic orthographies; Jawi wrote Malay, Pegon wrote Javanese, Ajami wrote Hausa, Yoruba and Swahili, Sorabe wrote Malagasy, Arwi wrote Tamil, and Aljamiado wrote Spanish and Ladino in Iberia.",
       "The twentieth century saw major reversals: Turkey replaced the Arabic script with Latin in 1928 under Atatürk, and Soviet Central Asia moved through Latin to Cyrillic. Persian, Urdu, Pashto, Sindhi, Kashmiri, Uyghur and Kurdish still use it.",
     ],
     facts: [
@@ -652,7 +652,7 @@ export const semiticScripts: ScriptNode[] = [
     languages: ["Sogdian"],
     tagline: "The Silk Road's commercial cursive, and the hinge to Inner Asia.",
     detail: [
-      "Sogdian merchants dominated Silk Road trade in late antiquity, and their Aramaic-derived cursive travelled with them from Samarkand to Dunhuang. The Ancient Letters found in a watchtower near Dunhuang, written around AD 313, are among the earliest documents, and Sogdian manuscripts survive in Buddhist, Manichaean and Christian contexts.",
+      "Sogdian merchants dominated Silk Road trade in late antiquity, and their Aramaic-derived cursive traveled with them from Samarkand to Dunhuang. The Ancient Letters found in a watchtower near Dunhuang, written around AD 313, are among the earliest documents, and Sogdian manuscripts survive in Buddhist, Manichaean and Christian contexts.",
       "Its structural importance is that at some point Sogdian began to be written in vertical columns rather than horizontal lines — a rotation that carried into Old Uyghur and then into Mongolian and Manchu, and is why the Mongolian script still runs top to bottom today. The Manichaean script is a closely related, more calligraphic offshoot.",
     ],
     source: "https://en.wikipedia.org/wiki/Sogdian_alphabet",

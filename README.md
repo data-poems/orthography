@@ -4,7 +4,7 @@ An interactive atlas of **164 documented writing systems**. The project traces p
 
 | Plate | Purpose |
 |---|---|
-| **Plate I: Radial Genealogy** | A zoomable radial tree; lineage certainty, date filtering, search, and node-level detail. |
+| **Plate I: Radial Genealogy** | A radial tree whose branches open as the whole wheel; lineage certainty, date filtering, search, and node-level detail. |
 | **Plate II: Specimen Sheet** | A poster-like gallery of 148 Unicode-renderable examples, arrangeable by descent, date, or typology. |
 | **Plate III: Geographic Origins** | A full-screen historical atlas that marks 160 scripts with their own first letter at a documented site, regional centroid, or broad cultural zone, and lists four as unpinned because a single point would overstate the evidence. *Origins by year* runs from 3400 BCE to today: a script appears at its recorded start and turns hollow once it has fallen out of use. Crowded marks collapse into clusters that zoom to their region. Ancestry is listed with dates and certainty, and drawn on the map only on request. A ten-route register separates documented transmission, qualified proposals, and cultural adaptation. Only the title, the year bar and a tool rail sit on the map; search, each script's record, the key and the corridor list open on request. |
 
@@ -94,9 +94,9 @@ Records include source links; the geographic and transmission policies explain h
 The atlas has two grounds, and a switch on every page changes between them:
 
 - **Midnight** is the World Languages navy and the default everywhere: the
-  tree's fine coloured lines need a dark ground.
+  tree's fine colored lines need a dark ground.
 - **Cream** is the light look, one tap away on the sun and moon button. It is
-  matched to Diachronica in colour and type only; boxes, rules and sizes are
+  matched to Diachronica in color and type only; boxes, rules and sizes are
   the same as on Midnight.
 
 Vellum, the earlier paper look (Cormorant, EB Garamond and JetBrains Mono on a
