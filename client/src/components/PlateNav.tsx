@@ -51,7 +51,7 @@ export function PageSwitch({ className = "" }: { className?: string }) {
   return (
     <nav
       aria-label="The Tree of Writing"
-      className={`flex shrink-0 overflow-hidden rounded-full border border-border ${className}`}>
+      className={`-my-px flex shrink-0 overflow-hidden rounded-full border border-border ${className}`}>
       {PAGES.map((p) => {
         const on = path === p.href;
         return (
@@ -82,7 +82,8 @@ export default function PlateNav({ pages = "auto" }: { pages?: "auto" | "elsewhe
   useEffect(() => {
     if (!open) return;
     const away = (e: Event) => {
-      if (!bar.current?.contains(e.target as Node)) setOpen(null);
+      const group = bar.current?.querySelector(`button[data-group="${open}"]`)?.parentElement;
+      if (!group?.contains(e.target as Node)) setOpen(null);
     };
     const key = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -144,7 +145,7 @@ export default function PlateNav({ pages = "auto" }: { pages?: "auto" | "elsewhe
                 <ul
                   id={`dia-${g.name}`}
                   hidden={!shown}
-                  className={`absolute left-0 top-[calc(100%+6px)] z-50 m-0 min-w-[220px] list-none rounded-[12px] border border-[var(--ink-faint)] bg-[var(--vellum-deep)] p-1.5 shadow-[0_14px_34px_rgba(0,0,0,0.4)] ${here ? "max-sm:left-auto max-sm:right-0" : ""}`}>
+                  className={`absolute left-0 top-[calc(100%+6px)] z-50 m-0 min-w-[220px] list-none rounded-[12px] border border-[var(--ink-mid)] bg-card p-1.5 shadow-[0_14px_34px_rgba(0,0,0,0.4)] ${here ? "max-sm:left-auto max-sm:right-0" : ""}`}>
                   {g.items.map(([label, to]) => {
                     const on = label === "Tree of Writing";
                     return (

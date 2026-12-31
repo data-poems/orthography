@@ -110,7 +110,12 @@ export default function OriginHelp({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="grain max-w-2xl border-border bg-card">
+      <DialogContent
+        className="grain max-w-2xl border-border bg-card"
+        onCloseAutoFocus={(e) => {
+          e.preventDefault();
+          document.querySelector<HTMLElement>('button[aria-label="How to read this map"]')?.focus();
+        }}>
         <DialogHeader>
           <DialogTitle className="text-[1.6rem] leading-tight">How to read this map</DialogTitle>
           <DialogDescription className="text-[14.5px] italic text-[var(--ink-mid)]">

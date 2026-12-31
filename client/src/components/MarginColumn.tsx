@@ -82,7 +82,7 @@ function Chip({
       style={{
         borderColor: on ? "var(--rubric)" : "transparent",
         color: on ? "var(--ink)" : "var(--ink-faint)",
-        background: on ? "oklch(0.512 0.176 32 / 0.055)" : "transparent",
+        background: on ? "color-mix(in oklab, var(--rubric) 6%, transparent)" : "transparent",
         transition: "all 150ms var(--ease-out)",
       }}>
       {swatch && (
@@ -187,7 +187,7 @@ export default function MarginColumn({
             value={filters.query}
             onChange={(e) => setFilters({ ...filters, query: e.target.value })}
             placeholder="Phoenician, abugida, Kerala…"
-            className="w-full border-0 border-b border-[var(--ink)]/30 bg-transparent py-1.5 pl-8 pr-7 text-[15px] italic placeholder:not-italic placeholder:text-[var(--ink-faint)]/65 focus:border-[var(--rubric)]"
+            className="w-full border-0 border-b border-[var(--ink)]/30 bg-transparent py-1.5 pl-8 pr-7 text-[15px] italic placeholder:not-italic placeholder:text-[var(--ink-faint)] focus:border-[var(--rubric)]"
             style={{ transition: "border-color 150ms var(--ease-out)" }}
           />
           {filters.query && (
@@ -267,7 +267,7 @@ export default function MarginColumn({
               key={f}
               coarse={coarse}
               on={filters.families.size === 0 || filters.families.has(f)}
-              swatch={familyColors[f]}
+              swatch={`var(--family-${f}, ${familyColors[f]})`}
               onClick={() =>
                 setFilters({ ...filters, families: toggle(filters.families, f) })
               }>

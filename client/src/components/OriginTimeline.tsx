@@ -15,8 +15,10 @@ import {
   YEAR_MIN,
   YEAR_STEP,
   atlasFamilyColors,
+  atlasFamilyGlow,
   formatYear,
 } from "@/lib/origin-atlas";
+import { currentTheme } from "@/lib/theme";
 
 const SPAN = YEAR_MAX - YEAR_MIN;
 const TICKS = [-3000, -2000, -1000, 0, 1000, 2000];
@@ -36,6 +38,7 @@ export default function OriginTimeline({
   onPlayingChange: (playing: boolean) => void;
   compact?: boolean;
 }) {
+  const colors = currentTheme() === "midnight" ? atlasFamilyGlow : atlasFamilyColors;
   const yearRef = useRef(year);
   yearRef.current = year;
   const [reduced, setReduced] = useState(
@@ -118,7 +121,7 @@ export default function OriginTimeline({
                     if (!count) return null;
                     const h = (count / maxBin) * (height - 4);
                     y -= h;
-                    return <rect key={family} x={x} y={y} width={w} height={h} fill={atlasFamilyColors[family]} />;
+                    return <rect key={family} x={x} y={y} width={w} height={h} fill={colors[family]} />;
                   })}
                 </g>
               );

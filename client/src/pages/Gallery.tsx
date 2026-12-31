@@ -157,7 +157,7 @@ export default function Gallery() {
       .map(([k, items]) => ({
         key: k,
         label: familyLabels[k],
-        color: familyColors[k],
+        color: `var(--family-${k}, ${familyColors[k]})`,
         gloss: null,
         items: items.sort(byDate),
       }));
@@ -177,7 +177,7 @@ export default function Gallery() {
     <div className="grain min-h-screen bg-background">
       {/* ── Running head ─────────────────────────────────────────────────── */}
       <header className="dia-head sticky top-0 z-30 border-b border-border bg-[var(--vellum-deep)]/95 px-4 py-[5px] max-sm:px-2.5 backdrop-blur-sm print:hidden">
-        <div className="mx-auto flex max-w-[92rem] items-center gap-4">
+        <div className="flex items-center gap-4">
           <PlateNav />
         </div>
       </header>
@@ -255,7 +255,7 @@ export default function Gallery() {
                         aria-hidden
                         className="absolute left-0 top-0 h-[2px] w-0 group-hover:w-full"
                         style={{
-                          background: familyColors[s.family],
+                          background: `var(--family-${s.family}, ${familyColors[s.family]})`,
                           width: on ? "100%" : undefined,
                           transition: "width 260ms var(--ease-out)",
                         }}
