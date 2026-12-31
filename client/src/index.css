@@ -574,6 +574,11 @@
   background-image: radial-gradient(ellipse at 65% 38%, #23214a88, transparent 68%), radial-gradient(ellipse at 32% 55%, #12365355, transparent 70%);
 }
 [data-theme="midnight"] .grain::after { display: none; }
+/* The bar shared with Diachronica's other sections: the same ground, line and current item. */
+[data-theme="midnight"] .dia-head { --vellum: #070c1c; --vellum-deep: #070c1c; --border: #2a3558; --vellum-edge: #1a2341; --rubric: #6db1ff; --ink-mid: #aab2ca; }
+[data-theme="cream"] .dia-head { --vellum: #f6efe0; --vellum-deep: #f6efe0; --border: #e2d6bd; --vellum-edge: #f3ead7; --rubric: #c0341d; --ink-mid: #6b5d49; }
+/* Buttons have the corners Diachronica's do. */
+:is(.rail-btn, .phone-btn, .atlas-tool, .origin-play, .origin-toggle) { border-radius: 10px; }
 [data-theme="midnight"] .rail-btn { background: #10172fe8; color: var(--ink-mid); box-shadow: inset 0 0 0 1px var(--border); }
 [data-theme="midnight"] .rail-btn:hover { color: var(--rubric); background: #1a2541; }
 /* Cream: a light look in Diachronica's type and shapes (its cream, ink and red,
@@ -601,13 +606,15 @@
 [data-theme="cream"] :is(.atlas-leaf, .atlas-frame) { background-image: none; }
 [data-theme="cream"] .origin-frame { background: var(--vellum); }
 [data-theme="cream"] .origin-yearbar { background: linear-gradient(to top, #f6efe0f0 62%, #f6efe000); }
-/* Shapes are the atlas's own: square hairline boxes, no shadows, no pills. */
+/* Frames are the atlas's own: square hairline boxes, no shadows, no pills. */
 [data-theme="cream"] :is(.rail-btn, .phone-btn, .atlas-tool) { background: var(--vellum); box-shadow: inset 0 0 0 1px var(--border); }
 [data-theme="cream"] .rail-btn:hover { background: var(--vellum-deep); color: var(--rubric); }
 [data-theme="cream"] .origin-toggle.is-on { color: #fff; background: var(--rubric); border-color: var(--rubric); }
 [data-theme="cream"] :focus-visible { outline-color: #005fcc; }
 .theme-word { min-height: 24px; padding: 2px 8px; color: var(--ink-mid); border: 1px solid var(--border); border-radius: 3px; font: 0.8rem/1 var(--font-body); cursor: pointer; }
-.theme-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: -6px -6px -6px 0; flex-shrink: 0; color: var(--ink-mid); cursor: pointer; }
+.theme-icon { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin: 0 -4px 0 0; border-radius: 10px; flex-shrink: 0; color: var(--ink-mid); cursor: pointer; }
+.theme-icon:hover { color: var(--ink); background: var(--vellum-edge, var(--border)); }
+@media (pointer: coarse) { .theme-icon { width: 40px; height: 44px; } }
 .theme-word:hover { color: var(--rubric); border-color: var(--rubric); }
 
 /* ── Plate IV: origins atlas ──────────────────────────────────────── */

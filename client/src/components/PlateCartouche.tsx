@@ -54,7 +54,8 @@ export default function PlateCartouche({
           <span className="mr-1.5 text-[var(--rubric)]">¶</span>
           Invented from nothing
         </div>
-        <ul className="grid gap-[3px]">
+        {/* Where the wheel comes close, the place is dropped so the dates clear it. */}
+        <ul className="grid gap-[3px] max-[1399px]:w-[13.5rem]">
           {FOUR.map((f) => {
             const s = scriptById.get(f.id);
             if (!s) return null;
@@ -69,7 +70,7 @@ export default function PlateCartouche({
                     transition: "border-color 160ms var(--ease-out)",
                   }}>
                   <span
-                    className="w-[5.6rem] shrink-0 text-[12.5px] italic leading-tight text-[var(--ink-faint)]">
+                    className="w-[5.6rem] shrink-0 text-[12.5px] max-[1399px]:hidden italic leading-tight text-[var(--ink-faint)]">
                     {f.place}
                   </span>
                   <span
@@ -85,7 +86,7 @@ export default function PlateCartouche({
             );
           })}
         </ul>
-        <p className="gloss mt-2.5 text-[12.5px] italic leading-snug text-[var(--ink-faint)]">
+        <p className="gloss mt-2.5 text-[12.5px] max-[1399px]:w-[13.5rem] max-[1239px]:hidden italic leading-snug text-[var(--ink-faint)]">
           Whether Egypt invented or inherited the idea is still argued. Everything
           on the outer rings was learned from something already written.
         </p>

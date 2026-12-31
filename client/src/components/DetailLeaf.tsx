@@ -397,7 +397,7 @@ export default function DetailLeaf({
         <div className="shrink-0 border-t border-border bg-[var(--vellum)] px-5 py-2.5">
           <button
             onClick={() => onShowInTree(node.id)}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-[2px] border border-[var(--rubric)]/45 bg-[oklch(0.512_0.176_32/0.055)] active:scale-[0.98]"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-[10px] border border-[var(--rubric)]/45 bg-[oklch(0.512_0.176_32/0.055)] active:scale-[0.98]"
             style={{ transition: "transform 160ms var(--ease-out)" }}>
             <Network size={15} className="text-[var(--rubric)]" />
             <span
