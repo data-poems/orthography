@@ -215,16 +215,24 @@ export default function Home() {
     return () => document.removeEventListener("fullscreenchange", onFs);
   }, []);
 
+  /** Close the search panel and put the keyboard back on the button that opens it. */
+  const closeApparatus = useCallback(() => {
+    setApparatusOpen(false);
+    requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-focus-fallback]")?.focus());
+  }, []);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // The help window has already used this key to close itself.
+      if (e.defaultPrevented) return;
       const target = e.target as HTMLElement | null;
       const typing =
         !!target &&
         (target.isContentEditable ||
           ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
       if (e.key === "Escape") {
-        if (selectedId) closeScript();
-        else if (apparatusOpen) setApparatusOpen(false);
+        if (apparatusOpen) closeApparatus();
+        else if (selectedId) closeScript();
       }
       if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
@@ -239,15 +247,19 @@ export default function Home() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [selectedId, apparatusOpen, closeScript]);
+  }, [selectedId, apparatusOpen, closeApparatus, closeScript]);
 
   /* ── Apparatus rail: hairline, vertical, hugging the right edge ────── */
   const rail = (
     <div
-      className="pointer-events-auto absolute right-4 top-4 z-20 flex flex-col gap-1">
+      className="pointer-events-auto absolute right-4 top-4 z-20 flex flex-col gap-1 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2">
       <button
-        onClick={() => setApparatusOpen(true)}
+        onClick={() => {
+          setApparatusOpen(true);
+          requestAnimationFrame(() => document.getElementById("script-search")?.focus());
+        }}
         aria-label="Search and filter"
+        aria-expanded={apparatusOpen}
         data-focus-fallback
         className="rail-btn">
         <Search size={15} />
@@ -261,7 +273,7 @@ export default function Home() {
           <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[var(--rubric)]" />
         )}
       </button>
-      <span className="my-0.5 h-px w-5 bg-border" />
+      <span className="my-0.5 h-px w-5 bg-border [@media(max-height:500px)]:hidden" />
       <button
         onClick={() => upId && openBranch(upId)}
         disabled={!upId}
@@ -278,7 +290,7 @@ export default function Home() {
         className="rail-btn disabled:opacity-35">
         <Crosshair size={15} />
       </button>
-      <span className="my-0.5 h-px w-5 bg-border" />
+      <span className="my-0.5 h-px w-5 bg-border [@media(max-height:500px)]:hidden" />
       <button
         onClick={toggleFullscreen}
         aria-label={fullscreen ? "Exit full screen" : "Full screen"}
@@ -313,8 +325,9 @@ export default function Home() {
             <PlateNav pages="elsewhere" />
           </div>
 
-          {/* Search is a first-class control on a phone, not buried in a sheet. */}
-          <div className="flex items-center gap-2 px-3 pb-1.5">
+          {/* Search is a first-class control on a phone, not buried in a sheet. While it is in
+              use it takes the page switch's room, so the words typed can be read. */}
+          <div className="flex min-h-[52px] items-center gap-2 px-3 pb-1.5 max-[559px]:[&:has(input:focus)>nav]:hidden max-[374px]:[&:has(input:not(:placeholder-shown))>nav]:hidden">
             <PageSwitch />
             <div className="relative min-w-0 flex-1">
               <Search
@@ -328,11 +341,12 @@ export default function Home() {
                   setFilters((f) => ({ ...f, query: e.target.value }))
                 }
                 placeholder="Search scripts"
-                className="h-11 w-full rounded-[10px] border border-border bg-[var(--vellum-deep)] pl-8 pr-9 text-[0.88rem] focus:border-[var(--rubric)]"
+                className={`peer h-11 w-full rounded-[10px] border border-border bg-[var(--vellum-deep)] pl-8 pr-9 text-[0.88rem] focus:border-[var(--rubric)] ${anyFilter ? "focus:pr-[6.75rem]" : ""}`}
                 style={{ fontFamily: "var(--font-body)" }}
               />
+              {/* Only while the field is in use, when it has the row to itself. */}
               {anyFilter && (
-                <span className="caption pointer-events-none absolute right-10 top-1/2 -translate-y-1/2 text-[9px]">
+                <span className="caption pointer-events-none absolute right-10 top-1/2 hidden -translate-y-1/2 text-[9px] peer-focus:block">
                   {matchCount ?? CORPUS_COUNT} of {CORPUS_COUNT}
                 </span>
               )}
@@ -348,6 +362,7 @@ export default function Home() {
             <button
               onClick={() => setApparatusOpen(true)}
               aria-label="Filters"
+              data-focus-fallback
               className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-border bg-[var(--vellum-deep)] active:scale-[0.97]"
               style={{ transition: "transform 160ms var(--ease-out)" }}>
               <SlidersHorizontal size={16} />
@@ -408,7 +423,7 @@ export default function Home() {
           <>
             <button
               aria-label="Close filters"
-              onClick={() => setApparatusOpen(false)}
+              onClick={closeApparatus}
               className="fixed inset-0 z-30 bg-[oklch(0.28_0.022_55)]/25"
               style={{ animation: "fade-in 160ms var(--ease-out)" }}
             />
@@ -423,7 +438,7 @@ export default function Home() {
                 <span className="caption">Apparatus</span>
                 <span className="field-rule mb-[3px] flex-1" />
                 <button
-                  onClick={() => setApparatusOpen(false)}
+                  onClick={closeApparatus}
                   aria-label="Close"
                   className="phone-btn -my-1.5">
                   <X size={16} />
@@ -511,7 +526,7 @@ export default function Home() {
         )}
 
         {isDesktop && !selected && (
-          <div className="pointer-events-none absolute bottom-6 left-6 max-w-[20rem]">
+          <div data-plate-foot className="pointer-events-none absolute bottom-6 left-6 max-w-[20rem]">
             <p
               className="settle text-[1.26rem] leading-[1.28]"
               style={{
@@ -533,7 +548,7 @@ export default function Home() {
         <>
           <button
             aria-label="Close apparatus"
-            onClick={() => setApparatusOpen(false)}
+            onClick={closeApparatus}
             className="fixed inset-0 z-30 bg-[oklch(0.28_0.022_55)]/15"
             style={{ animation: "fade-in 160ms var(--ease-out)" }}
           />
@@ -545,7 +560,7 @@ export default function Home() {
               <span className="caption">Apparatus</span>
               <span className="field-rule mb-[3px] flex-1" />
               <button
-                onClick={() => setApparatusOpen(false)}
+                onClick={closeApparatus}
                 aria-label="Close"
                 className="rail-btn -my-1">
                 <X size={15} />

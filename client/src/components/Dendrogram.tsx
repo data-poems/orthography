@@ -900,8 +900,10 @@ export default function Dendrogram({
               const living = n.data.status === "living";
               const lt = labelTransform(n, r + px(6));
               const room = arcPx(n);
+              // The center of an open branch is named there, not beside its mark as well.
               const showLabel =
                 showLabels &&
+                n.data.id !== layout.focusId &&
                 !st.future &&
                 (st.isActive ||
                   st.inLineage ||
@@ -1155,7 +1157,7 @@ export default function Dendrogram({
           <div className="flex items-baseline gap-2">
             <span
               className="h-2 w-2 shrink-0 rounded-full"
-              style={{ background: familyColors[tip.node.family] }}
+              style={{ background: `var(--family-${tip.node.family}, ${familyColors[tip.node.family]})` }}
             />
             <span style={{ fontFamily: "var(--font-display)" }} className="text-[15px] font-semibold leading-tight">
               {tip.node.name}
@@ -1203,7 +1205,7 @@ export default function Dendrogram({
           className={`absolute top-3 z-10 flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[0.8rem] ${
             compact
               ? "left-3 max-w-[calc(100%-1.5rem)]"
-              : "left-1/2 w-max max-w-[calc(100%-9rem)] -translate-x-1/2 justify-center md:top-4 min-[1100px]:max-w-[calc(100%-44rem)]"
+              : "left-1/2 w-max max-w-[calc(100%-9rem)] max-[1099px]:[@media(max-height:500px)]:max-w-[calc(100%-14rem)] -translate-x-1/2 justify-center md:top-4 min-[1100px]:max-w-[calc(100%-44rem)]"
           }`}
           style={{ fontFamily: "var(--font-body)" }}>
           <button type="button" className="trail-btn" onClick={() => onOpen(ROOT_ID)}>

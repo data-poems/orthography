@@ -174,7 +174,7 @@ export default function Origins() {
       const target = event.target as HTMLElement | null;
       const typing = !!target && (target.tagName === "INPUT" || target.tagName === "SELECT" || target.tagName === "TEXTAREA");
       const plain = !event.metaKey && !event.ctrlKey && !event.altKey;
-      if (helpOpen) return;
+      if (helpOpen || event.defaultPrevented) return;
       if (event.key === "/" && !typing && plain) {
         event.preventDefault();
         openSearch();
@@ -259,7 +259,7 @@ export default function Origins() {
 
   /* ── Instrument rail, as on the tree ─────────────────────────── */
   const rail = (
-    <nav aria-label="Map tools" className="absolute top-3 z-20 flex flex-col gap-1" style={{ right: `calc(${panelRight} + 0.75rem)` }}>
+    <nav aria-label="Map tools" className="absolute top-3 z-20 flex flex-col gap-1 [@media(max-height:500px)]:grid [@media(max-height:500px)]:grid-cols-2" style={{ right: `calc(${panelRight} + 0.75rem)` }}>
       <button ref={searchButtonRef} type="button" onClick={openSearch} aria-label="Search scripts" aria-expanded={searchOpen} className="rail-btn">
         <Search size={15} aria-hidden="true" />
       </button>
@@ -272,7 +272,7 @@ export default function Origins() {
         className={`rail-btn ${showCorridors ? "text-[var(--rubric)]" : ""}`}>
         <RouteIcon size={15} aria-hidden="true" />
       </button>
-      <span className="my-0.5 h-px w-5 self-center bg-border" />
+      <span className="my-0.5 h-px w-5 self-center bg-border [@media(max-height:500px)]:hidden" />
       <button type="button" onClick={() => mapRef.current?.zoomBy(1.6)} aria-label="Zoom in" className="rail-btn">
         <Plus size={15} aria-hidden="true" />
       </button>
@@ -282,7 +282,7 @@ export default function Origins() {
       <button type="button" onClick={() => mapRef.current?.reset()} aria-label="World view" title="World view" className="rail-btn">
         <Crosshair size={15} aria-hidden="true" />
       </button>
-      <span className="my-0.5 h-px w-5 self-center bg-border" />
+      <span className="my-0.5 h-px w-5 self-center bg-border [@media(max-height:500px)]:hidden" />
       {!isPhone && (
         <button type="button" onClick={toggleFullscreen} aria-label={fullscreen ? "Exit full screen" : "Full screen"} className="rail-btn">
           {fullscreen ? <Minimize2 size={15} aria-hidden="true" /> : <Maximize2 size={15} aria-hidden="true" />}
@@ -385,7 +385,7 @@ export default function Origins() {
   return (
     <div className="flex h-[100dvh] w-full flex-col bg-background">
     <header className="dia-head z-30 shrink-0 border-b border-border bg-[var(--vellum-deep)]/95 px-4 py-[5px] max-sm:px-2.5">
-      <div className="mx-auto flex max-w-[92rem] items-center gap-4">
+      <div className="flex items-center gap-4">
         <PlateNav />
       </div>
     </header>

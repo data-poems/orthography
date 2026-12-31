@@ -1,7 +1,12 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { scriptById } from "@/data";
 
-
+/** What the space beside the wheel allows, from everything to the title alone. */
+const ALL = 0;
+const NO_PLACES = 1;
+const NO_NOTE = 2;
+const TITLE = 3;
 
 const FOUR = [
   { id: "cuneiform", place: "Mesopotamia", year: "c. 3400 BC" },
@@ -19,8 +24,47 @@ export default function PlateCartouche({
   activeId: string | null;
   corpusCount: number;
 }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [{ w, h, fit }, setSpace] = useState({ w: 0, h: 0, fit: ALL });
+
+  // Start again from everything when the plate changes size or its type arrives.
+  useLayoutEffect(() => {
+    const plate = box.current?.offsetParent;
+    if (!plate) return;
+    let live = true;
+    const start = () => live && setSpace({ w: plate.clientWidth, h: plate.clientHeight, fit: ALL });
+    start();
+    const ro = new ResizeObserver(start);
+    ro.observe(plate);
+    document.fonts?.ready.then(start);
+    return () => {
+      live = false;
+      ro.disconnect();
+    };
+  }, []);
+
+  // The wheel's rim is a circle 32px inside the shorter side, with the branch
+  // names just outside it. Drop one thing at a time until no line of words
+  // reaches them, or the sentence at the foot of the plate.
+  useLayoutEffect(() => {
+    const main = box.current?.offsetParent;
+    const plate = main?.getBoundingClientRect();
+    if (!plate || !w || fit === TITLE) return;
+    const cx = plate.left + w / 2;
+    const cy = plate.top + h / 2;
+    const rim = Math.min(w, h) / 2 - 12;
+    const foot = (main!.querySelector("[data-plate-foot]")?.getBoundingClientRect().top ?? Infinity) - 8;
+    const crosses = Array.from(box.current!.querySelectorAll("[data-beside]")).some((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return Array.from(range.getClientRects()).some((r) =>
+        r.bottom > foot || Math.hypot(cx - Math.min(cx, r.right), cy - Math.max(r.top, Math.min(cy, r.bottom))) < rim);
+    });
+    if (crosses) setSpace((now) => ({ ...now, fit: now.fit + 1 }));
+  }, [w, h, fit]);
+
   return (
-    <div className="pointer-events-none absolute left-7 top-6 max-w-[19.5rem]">
+    <div ref={box} className="pointer-events-none absolute left-7 top-6 max-w-[19.5rem]">
       <div
         className="settle pointer-events-auto"
         style={{ ["--delay" as string]: "260ms" }}>
@@ -44,18 +88,17 @@ export default function PlateCartouche({
           <br />
           world's writing systems
         </h1>
-        <div className="field-rule mt-2.5 w-full" />
+        <div className={`field-rule mt-2.5 ${fit === ALL ? "w-full" : "w-[13.5rem]"}`} />
       </div>
 
-      <div
+      {fit < TITLE && <div
         className="settle pointer-events-auto mt-3"
         style={{ ["--delay" as string]: "420ms" }}>
         <div className="caption mb-1.5 text-[10px]">
           <span className="mr-1.5 text-[var(--rubric)]">¶</span>
           Invented from nothing
         </div>
-        {/* Where the wheel comes close, the place is dropped so the dates clear it. */}
-        <ul className="grid gap-[3px] max-[1399px]:w-[13.5rem]">
+        <ul data-beside className={`grid gap-[3px] ${fit === ALL ? "" : "w-[13.5rem]"}`}>
           {FOUR.map((f) => {
             const s = scriptById.get(f.id);
             if (!s) return null;
@@ -69,10 +112,10 @@ export default function PlateCartouche({
                     borderColor: on ? "var(--rubric)" : "transparent",
                     transition: "border-color 160ms var(--ease-out)",
                   }}>
-                  <span
-                    className="w-[5.6rem] shrink-0 text-[12.5px] max-[1399px]:hidden italic leading-tight text-[var(--ink-faint)]">
+                  {fit === ALL && <span
+                    className="w-[5.6rem] shrink-0 text-[12.5px] italic leading-tight text-[var(--ink-faint)]">
                     {f.place}
-                  </span>
+                  </span>}
                   <span
                     className="text-[14.5px] leading-tight group-hover:text-[var(--rubric)]"
                     style={{ color: on ? "var(--rubric)" : undefined }}>
@@ -86,11 +129,11 @@ export default function PlateCartouche({
             );
           })}
         </ul>
-        <p className="gloss mt-2.5 text-[12.5px] max-[1399px]:w-[13.5rem] max-[1239px]:hidden italic leading-snug text-[var(--ink-faint)]">
+        {fit < NO_NOTE && <p data-beside className={`gloss mt-2.5 text-[12.5px] italic leading-snug text-[var(--ink-faint)] ${fit === ALL ? "" : "w-[13.5rem]"}`}>
           Whether Egypt invented or inherited the idea is still argued. Everything
           on the outer rings was learned from something already written.
-        </p>
-      </div>
+        </p>}
+      </div>}
     </div>
   );
 }

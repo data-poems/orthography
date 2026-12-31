@@ -151,7 +151,7 @@ export default function ScriptIndex({
                   <span
                     className="h-[7px] w-[7px] shrink-0 rounded-full"
                     style={{
-                      background: familyColors[g.family],
+                      background: `var(--family-${g.family}, ${familyColors[g.family]})`,
                       opacity: on ? 1 : 0.55,
                     }}
                   />
@@ -196,7 +196,7 @@ export default function ScriptIndex({
           <div className="sticky top-0 z-10 flex items-baseline gap-2 border-b border-border bg-[var(--vellum)]/94 px-4 py-2 backdrop-blur-[2px]">
             <span
               className="h-2 w-2 shrink-0 rounded-full"
-              style={{ background: familyColors[g.family] }}
+              style={{ background: `var(--family-${g.family}, ${familyColors[g.family]})` }}
             />
             <span className="caption text-[9.5px]">
               {familyLabels[g.family] ?? g.family}
@@ -243,7 +243,7 @@ export default function ScriptIndex({
                         aria-hidden
                         title="No specimen: unencoded or undeciphered">
                         <span className="h-px w-4 bg-[var(--ink-faint)]/45" />
-                        <span className="ml-1 text-[9px] italic text-[var(--ink-faint)]/70">
+                        <span className="ml-1 text-[9px] italic text-[var(--ink-faint)]">
                           n.e.
                         </span>
                       </span>

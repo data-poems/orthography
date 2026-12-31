@@ -12,6 +12,7 @@ import {
   ancestorChain,
   atlasEntries,
   atlasFamilyColors,
+  atlasFamilyGlow,
   childrenAt,
   formatYear,
   precisionWords,
@@ -20,6 +21,11 @@ import {
   yearStateText,
   type AtlasEntry,
 } from "@/lib/origin-atlas";
+import { currentTheme } from "@/lib/theme";
+
+/** The map's own colors: brighter ones on the dark ground. */
+const familyColor = (family: keyof typeof atlasFamilyColors) =>
+  (currentTheme() === "midnight" ? atlasFamilyGlow : atlasFamilyColors)[family];
 
 /* ── Glyph chip ────────────────────────────────────────────────────── */
 
@@ -34,7 +40,7 @@ export function GlyphChip({
   size?: number;
   year?: number;
 }) {
-  const color = atlasFamilyColors[entry.family];
+  const color = familyColor(entry.family);
   const state = year == null ? "in-use" : stateAt(entry, year);
   const show = !!entry.glyph && !!renderable?.has(entry.id);
   const precision = entry.precision;
@@ -127,7 +133,7 @@ export function OriginSearch({
           ))}
         </select>
         {family !== "all" && (
-          <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full" style={{ background: atlasFamilyColors[family] }} />
+          <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full" style={{ background: familyColor(family) }} />
         )}
       </div>
       <p id="origin-search-count" role="status" className="caption mt-2 text-[9px]">

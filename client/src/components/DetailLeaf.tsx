@@ -103,7 +103,7 @@ export default function DetailLeaf({
             <div className="caption flex items-center gap-2">
               <span
                 className="inline-block h-2 w-2 rounded-full"
-                style={{ background: familyColors[node.family] }}
+                style={{ background: `var(--family-${node.family}, ${familyColors[node.family]})` }}
               />
               {familyLabels[node.family]}
               {node.iso && <span className="text-[var(--ink-faint)]">· {node.iso}</span>}
@@ -371,7 +371,7 @@ export default function DetailLeaf({
                   style={{ transition: "all 160ms var(--ease-out)" }}>
                   <span
                     className="h-1.5 w-1.5 rounded-full"
-                    style={{ background: familyColors[c.family] }}
+                    style={{ background: `var(--family-${c.family}, ${familyColors[c.family]})` }}
                   />
                   <span className="group-hover:text-[var(--rubric)]">{c.name}</span>
                 </button>
