@@ -384,7 +384,7 @@ export default function Origins() {
 
   return (
     <div className="flex h-[100dvh] w-full flex-col bg-background">
-    <header className="z-30 shrink-0 border-b border-border bg-[var(--vellum-deep)]/95 px-4 py-[5px] max-sm:px-2.5">
+    <header className="dia-head z-30 shrink-0 border-b border-border bg-[var(--vellum-deep)]/95 px-4 py-[5px] max-sm:px-2.5">
       <div className="mx-auto flex max-w-[92rem] items-center gap-4">
         <PlateNav />
       </div>

@@ -43,7 +43,7 @@ const address = (to: string) => {
 const SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
 
 const ITEM =
-  "inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] px-[11px] text-[14px] leading-[1.2] hover:text-[var(--ink)] [@media(pointer:coarse)]:min-h-[44px]";
+  "inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] px-[11px] max-sm:px-[7px] text-[14px] max-[374px]:gap-[3px] max-[374px]:!px-[5px] max-[374px]:text-[13px] leading-[1.2] hover:text-[var(--ink)] [@media(pointer:coarse)]:min-h-[44px]";
 
 /** Tree, Index and Origins: the same switch the Language History Explorer uses. */
 export function PageSwitch({ className = "" }: { className?: string }) {
@@ -106,12 +106,12 @@ export default function PlateNav({ pages = "auto" }: { pages?: "auto" | "elsewhe
         <a
           href={address("/")}
           aria-label="Diachronica"
-          className="inline-flex min-h-[38px] shrink-0 items-center whitespace-nowrap text-[18px] leading-none text-[var(--ink)] max-sm:min-w-[30px] max-sm:justify-center"
+          className="inline-flex min-h-[38px] shrink-0 items-center whitespace-nowrap text-[18px] leading-none text-[var(--ink)] max-sm:min-w-[32px] max-sm:justify-center"
           style={{ fontFamily: '"Iowan Old Style", Palatino, Georgia, serif', fontWeight: 700 }}>
           <span aria-hidden="true" className="text-[var(--rubric)]">✦</span>
           <span className="max-sm:sr-only">&nbsp;Diachronica</span>
         </a>
-        <nav aria-label="Diachronica" className="flex min-w-0 flex-1 items-center gap-0.5">
+        <nav aria-label="Diachronica" className="flex min-w-0 flex-1 items-center gap-0.5 max-sm:gap-0">
           <a
             href={address("/")}
             className={ITEM}
@@ -137,7 +137,7 @@ export default function PlateNav({ pages = "auto" }: { pages?: "auto" | "elsewhe
                     background: here || shown ? "var(--vellum-edge, var(--border))" : undefined,
                   }}>
                   {g.name}
-                  <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                  <svg className="max-[374px]:w-2 max-[339px]:hidden" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                     <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
                   </svg>
                 </button>

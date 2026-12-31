@@ -307,7 +307,7 @@ export default function Home() {
         className="grain relative flex h-[100dvh] w-full flex-col overflow-hidden bg-background">
         {/* Fixed head: the shared header. Always present, so a phone
             visitor is never lost inside a zoomed chart. */}
-        <header className="relative z-20 shrink-0 border-b border-border bg-[var(--vellum)]/95 backdrop-blur-[2px]">
+        <header className="dia-head relative z-20 shrink-0 border-b border-border bg-[var(--vellum)]/95 backdrop-blur-[2px]">
           <h1 className="sr-only">The Tree of Writing</h1>
           <div className="px-2.5 py-[5px]">
             <PlateNav pages="elsewhere" />
@@ -328,7 +328,7 @@ export default function Home() {
                   setFilters((f) => ({ ...f, query: e.target.value }))
                 }
                 placeholder="Search scripts"
-                className="h-11 w-full rounded-[2px] border border-border bg-[var(--vellum-deep)] pl-8 pr-9 text-[0.88rem] focus:border-[var(--rubric)]"
+                className="h-11 w-full rounded-[10px] border border-border bg-[var(--vellum-deep)] pl-8 pr-9 text-[0.88rem] focus:border-[var(--rubric)]"
                 style={{ fontFamily: "var(--font-body)" }}
               />
               {anyFilter && (
@@ -348,7 +348,7 @@ export default function Home() {
             <button
               onClick={() => setApparatusOpen(true)}
               aria-label="Filters"
-              className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-border bg-[var(--vellum-deep)] active:scale-[0.97]"
+              className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-border bg-[var(--vellum-deep)] active:scale-[0.97]"
               style={{ transition: "transform 160ms var(--ease-out)" }}>
               <SlidersHorizontal size={16} />
               {anyFilter && (
@@ -482,7 +482,7 @@ export default function Home() {
     <div
       ref={shellRef}
       className="grain relative flex h-[100dvh] w-full flex-col overflow-hidden bg-background">
-      <header className="z-30 shrink-0 border-b border-border bg-[var(--vellum-deep)]/95 px-4 py-[5px] max-sm:px-2.5">
+      <header className="dia-head z-30 shrink-0 border-b border-border bg-[var(--vellum-deep)]/95 px-4 py-[5px] max-sm:px-2.5">
         <PlateNav />
       </header>
       <main className="relative min-h-0 flex-1">
